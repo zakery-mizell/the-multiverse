@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2305060a%22/%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M7%2016%20H15%22%20stroke%3D%22%23e8eaf2%22/%3E%3Cpath%20d%3D%22M15%2016%20C21%2016%2022%207%2027%206%22%20stroke%3D%22%236fd3ff%22/%3E%3Cpath%20d%3D%22M15%2016%20H27%22%20stroke%3D%22%23ffc36b%22/%3E%3Cpath%20d%3D%22M15%2016%20C21%2016%2022%2025%2027%2026%22%20stroke%3D%22%23b48cff%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2216%22%20r%3D%222.1%22%20fill%3D%22%23ffc36b%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Multiverse</title>
+<meta name="description" content="Three foundational papers on the quantum multiverse — Deutsch–Hayden 1999, Deutsch 2001, Kuypers–Deutsch 2020 — in full plain language, with interactive figures.">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home-hero.css">
+<script defer src="vendor/katex.min.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site">
+  <a class="brand" href="index.html"><span class="spark">&#9670;</span>&nbsp;The Multiverse</a>
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="information-flow.html">Information Flow</a></li>
+    <li><a href="structure-of-multiverse.html">Structure of the Multiverse</a></li>
+    <li><a href="relative-states.html">Relative States</a></li>
+    <li><a href="foundations.html">Foundations</a></li>
+    <li><a href="big-picture.html">Big Picture</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="hero" data-viz="hero">
+  <div class="hero-scene" id="hero-scene" aria-hidden="true"></div>
+  <figure class="viz-fallback hero-fallback" hidden>
+    <div class="hero-fallback-art" aria-hidden="true"></div>
+    <figcaption>One structure, many slicings: filaments of information flow braid into the histories we call universes. (Your browser can’t show the animated scene; this is a still impression.)</figcaption>
+  </figure>
+  <div class="hero-copy">
+    <p class="hero-eyebrow">An explorable explanation</p>
+    <h1 class="hero-title">The Structure of<br>the Multiverse</h1>
+    <p class="hero-thesis">“The structure of the multiverse is determined by <em>information flow</em>.”</p>
+    <p class="hero-attrib">— David Deutsch, <cite>The Structure of the Multiverse</cite> (2001)</p>
+    <a class="hero-scroll" href="#read">Begin reading<span class="hero-scroll-arrow" aria-hidden="true">↓</span></a>
+  </div>
+  <div class="chapter-cite hero-cite">
+    <span>Grounding:</span>
+    <a href="https://arxiv.org/abs/quant-ph/9906007" target="_blank" rel="noopener external">Deutsch &amp; Hayden 1999 ↗</a>
+    <a href="https://arxiv.org/abs/quant-ph/0104033" target="_blank" rel="noopener external">Deutsch 2001 ↗</a>
+    <a href="https://arxiv.org/abs/2008.02328" target="_blank" rel="noopener external">Kuypers &amp; Deutsch 2020 ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="orientation" id="read">
+    <p>
+      Quantum theory, read literally, describes a <em>multiverse</em>: physical
+      reality is far larger than the single history of events we each observe,
+      and it contains many such histories at once. That is not an optional gloss
+      on the equations. The papers presented here take the equations at
+      their word and then ask the productive question: <em>what exactly is the
+      structure of this larger reality, and how does information move around
+      inside it?</em>
+    </p>
+    <p>
+      Deutsch and Hayden&rsquo;s 1999
+      paper shows that when quantum systems are described in the Heisenberg
+      picture &mdash; tracking each system&rsquo;s observables rather than one global
+      state vector &mdash; every qubit carries a complete local description, and all
+      information flow in entangled systems, including in the famous
+      Einstein&ndash;Podolsky&ndash;Rosen and teleportation experiments, is
+      entirely local. Quantum systems can carry information that is
+      <em>locally inaccessible</em> &mdash; present in a system, affecting what it will
+      do later, yet unreadable by any measurement on that system alone &mdash; and
+      that single idea dissolves the appearance of nonlocal magic. Bell&rsquo;s
+      theorem, correctly understood, rules out hidden single-universe theories;
+      it says nothing against quantum theory itself, which is local.
+    </p>
+    <p>
+      Deutsch&rsquo;s 2001 paper turns the same tool &mdash; information flow &mdash; on
+      reality as a whole. The multiverse is not a featureless crowd of parallel
+      worlds: it has structure. Some regions behave like ensembles of parallel
+      classical universes; elsewhere, universes lose their separate identities
+      as quantum interference makes their histories re-fuse. Which parts of the
+      multiverse deserve the name &ldquo;universe&rdquo; at all is determined by
+      where information can and cannot flow.
+    </p>
+    <p>
+      Kuypers and Deutsch&rsquo;s 2020 paper closes the circle with Everett&rsquo;s
+      original insight. Everett showed in 1957 that observers and their
+      measurement records live inside the quantum formalism as <em>relative
+      states</em> &mdash; no collapse required. Carrying that construction into the
+      Heisenberg picture yields a fully local account of Everettian branching:
+      universes, and the quasi-classical experience of a single history, emerge
+      from the local descriptions of physical systems.
+    </p>
+    <p>
+      Each paper page contains the <strong>complete text</strong> of its paper in a
+      careful plain-language rendering &mdash; nothing summarized, nothing skipped &mdash;
+      interleaved with interactive figures that let you drive the constructions
+      yourself. The <a href="foundations.html">Foundations</a> page collects the
+      background: qubits and observables, the Heisenberg picture, Everett&rsquo;s
+      relative states, and the wider multiverse worldview. Formulas are typeset
+      throughout.
+    </p>
+    <p>
+      Start with any paper &mdash; they are self-contained &mdash; or with Foundations if
+      the formalism is new to you.
+    </p>
+  </section>
+
+  <section class="cards" aria-label="Papers">
+    <a class="card card--dh" href="information-flow.html">
+      <span class="card-kicker">Paper &middot; 1999</span>
+      <h3>Information Flow in Entangled Quantum Systems</h3>
+      <p>Deutsch &amp; Hayden. All quantum information flows locally: EPR, teleportation,
+         and locally inaccessible information in the Heisenberg picture &mdash; and why
+         Bell&rsquo;s theorem implies no nonlocality.</p>
+      <span class="card-meta">9 sections &middot; interactive gate &amp; descriptor figures</span>
+    </a>
+    <a class="card card--mv" href="structure-of-multiverse.html">
+      <span class="card-kicker">Paper &middot; 2001</span>
+      <h3>The Structure of the Multiverse</h3>
+      <p>Deutsch. Information flow determines the multiverse&rsquo;s structure:
+         parallel classical universes, waves of differentiation, and the quantum
+         computations in which universes merge and split.</p>
+      <span class="card-meta">6 sections &middot; branching &amp; interference visuals</span>
+    </a>
+    <a class="card card--rs" href="relative-states.html">
+      <span class="card-kicker">Paper &middot; 2020</span>
+      <h3>Everettian Relative States in the Heisenberg Picture</h3>
+      <p>Kuypers &amp; Deutsch. Everett&rsquo;s relative-state construction, rebuilt with
+         local descriptors: how universes and quasi-classical histories emerge
+         without collapse and without nonlocality.</p>
+      <span class="card-meta">8 sections &middot; relative-state constructions</span>
+    </a>
+    <a class="card card--fd" href="foundations.html">
+      <span class="card-kicker">Supplement</span>
+      <h3>Foundations</h3>
+      <p>The background you need: qubits and observables, Schr&ouml;dinger vs
+         Heisenberg pictures, Everett&rsquo;s 1957 idea, descriptor clarifications,
+         superdense coding, shadows and fungibility.</p>
+      <span class="card-meta">Prerequisites &middot; worked examples</span>
+    </a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>The Multiverse &mdash; full plain-language texts with interactive figures. Everything on this site is served locally; no network access is required.</p>
+</footer>
+
+</body>
+</html>

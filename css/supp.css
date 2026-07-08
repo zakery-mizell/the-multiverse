@@ -1,0 +1,301 @@
+/* ==========================================================================
+   supp.css — styles specific to foundations.html (supplemental page).
+   Linked only from foundations.html. Retuned to the reference DESIGN DNA:
+     · ONE dark palette, THREE fixed-meaning accents
+         --amber  information / records / accessible
+         --cyan   branches / universes / observers / active state
+         --violet entanglement / interference / inaccessible
+     · depth = translucency + additive glow + 1px hairlines — NO box-shadows.
+   Uses the shared tokens from site.css; the kit.js helpers draw the glows.
+   ========================================================================== */
+
+/* Supplemental badge in the page header */
+.supp-badge {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--amber);
+  background: var(--amber-wash);
+  border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  margin: 0 0 var(--space-3);
+}
+
+/* ---------- Shared widget chrome ---------- */
+.supp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  color: var(--ink-dim);
+  margin-bottom: var(--space-2);
+}
+.supp-controls .grow { flex: 1 1 auto; }
+
+.supp-btn {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.38rem 0.85rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+/* Active / hover state is CYAN (the DNA "active" accent). */
+.supp-btn:hover { border-color: var(--cyan-border); color: var(--ink); }
+.supp-btn:disabled { opacity: 0.4; cursor: default; }
+.supp-btn:disabled:hover { border-color: var(--line); color: var(--ink); }
+.supp-btn[aria-pressed="true"], .supp-btn.active {
+  background: var(--cyan-wash);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* Toggle group (bit choosers, mode pickers) */
+.supp-toggle-group { display: inline-flex; gap: 0; }
+.supp-toggle-group .supp-btn { border-radius: 0; margin-left: -1px; }
+.supp-toggle-group .supp-btn:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.supp-toggle-group .supp-btn:last-child { border-radius: 0 8px 8px 0; }
+
+.supp-label {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+input[type="range"].supp-range {
+  accent-color: var(--cyan);
+  vertical-align: middle;
+  max-width: 14rem;
+}
+
+/* Live readout rows under a figure panel */
+.supp-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: var(--ink-dim);
+  margin-top: var(--space-2);
+  align-items: baseline;
+}
+.supp-readout .val { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.supp-readout .val.val--amber { color: var(--amber); }
+.supp-readout .val.val--cyan { color: var(--cyan); }
+.supp-readout .val.val--violet { color: var(--violet); }
+.supp-readout .katex { font-size: 1em; }
+
+/* A live-readout produced by kit.makeReadout() */
+.live-readout { font-family: var(--font-ui); font-size: 0.88rem; color: var(--ink-dim); }
+.live-readout .readout-value { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* Narrative step text inside a panel (shadows, relative-state) */
+.supp-step-note {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.9rem;
+  margin-top: var(--space-2);
+  min-height: 3.4rem;
+}
+.supp-step-note em { color: var(--amber); font-style: normal; font-weight: 650; }
+.supp-step-note.note--branch { border-left-color: var(--cyan); }
+.supp-step-note.note--branch em { color: var(--cyan); }
+.supp-step-note.note--ent { border-left-color: var(--violet); }
+.supp-step-note.note--ent em { color: var(--violet); }
+
+/* Side-by-side picture panels */
+.supp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.supp-col {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  min-width: 0;
+}
+.supp-col h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.supp-col .pic-line {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  color: var(--ink-dim);
+  margin: 0.35rem 0 0;
+}
+.supp-col .pic-line .katex { color: var(--ink); }
+@media (max-width: 700px) {
+  .supp-cols { grid-template-columns: 1fr; }
+}
+
+/* Descriptor slot chips (descriptors + superdense) */
+.supp-desc-table {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+}
+.supp-desc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.supp-desc-row .who {
+  min-width: 4.6rem;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.supp-desc-row.q1 .who { color: var(--cyan); }
+.supp-desc-row.q2 .who { color: var(--violet); }
+.supp-desc-row.q3 .who { color: var(--ink-faint); }
+.slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.28rem 0.6rem;
+  transition: border-color 200ms ease, background 200ms ease;
+  white-space: nowrap;
+}
+.slot .slot-tag { font-size: 0.68rem; color: var(--ink-faint); letter-spacing: 0.06em; }
+/* No box-shadows: state is a coloured border + a faint wash, per the DNA. */
+.slot.carry-i, .slot.carry-j { border-color: var(--violet); background: var(--violet-wash); }
+.slot.unlocked { border-color: var(--amber); background: var(--amber-wash); }
+.slot.changed { border-color: var(--amber); background: var(--amber-wash); }
+.slot .katex { font-size: 0.95em; }
+
+/* SVG helpers */
+.viz-panel svg text {
+  font-family: var(--font-ui);
+  fill: var(--ink-dim);
+}
+.viz-panel svg .svg-ink { fill: var(--ink); }
+.viz-panel svg .svg-faint { fill: var(--ink-faint); }
+
+/* Branch rows in the relative-state widget */
+.supp-branch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.8rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, opacity 300ms ease;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+}
+.supp-branch:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.supp-branch .b-dot { width: 0.72rem; height: 0.72rem; border-radius: 50%; flex: none; }
+.supp-branch.branch-a .b-dot { background: var(--cyan); }
+.supp-branch.branch-b .b-dot { background: var(--violet); }
+.supp-branch.selected.branch-a { border-color: var(--cyan); background: var(--cyan-wash); }
+.supp-branch.selected.branch-b { border-color: var(--violet); background: var(--violet-wash); }
+.supp-branch.dimmed { opacity: 0.3; }
+.supp-branch .katex { font-size: 0.98em; }
+
+/* Canvas sizing */
+.viz-panel canvas.supp-canvas {
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  touch-action: none;
+}
+
+/* Legend spacing tweak inside panels */
+.viz-panel .legend { margin-top: var(--space-2); }
+
+/* Provable "money-shot" verdict panel (superdense recovery diff, locality) */
+.supp-verdict {
+  margin-top: var(--space-2);
+  padding: 0.7rem 0.9rem;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+}
+.supp-verdict .diff-row { font-family: var(--font-mono); }
+.supp-verdict .verdict-line { margin-top: 0.5rem; font-weight: 600; }
+.supp-verdict .verdict-line.ok { color: var(--cyan); }
+.supp-verdict .verdict-line.bad { color: var(--violet); }
+.supp-bits {
+  display: inline-flex; gap: 0.3rem; align-items: center;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+}
+.supp-bit {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.5rem; padding: 0.15rem 0.35rem;
+  border: 1px solid var(--line); border-radius: 5px;
+  color: var(--ink); font-weight: 700;
+}
+.supp-bit.match { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-wash); }
+
+/* --- Fungibility / wave-of-differentiation widget (supp-fungibility.js) --- */
+.supp-fung { display: flex; flex-direction: column; gap: 10px; }
+.supp-btn[aria-selected="true"] {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--cyan-wash);
+}
+.supp-fung-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.supp-btn-ghost { margin-left: auto; }
+.supp-fung-hint {
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  min-height: 2.6em;
+}
+.supp-fung-stage {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 10px);
+  padding: 6px;
+}
+.supp-fung-stage canvas { display: block; width: 100%; touch-action: none; }
+.supp-fung-legend {
+  display: flex; flex-wrap: wrap; gap: 6px 16px;
+  color: var(--ink-dim); font-size: 0.85rem;
+}
+.supp-fung-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.supp-fung-legend i {
+  width: 14px; height: 10px; border-radius: 2px; display: inline-block;
+}
+.supp-fung-legend i.supp-fung-front {
+  width: 3px; height: 14px; border-radius: 1px;
+  background: var(--amber);
+}
+@media (max-width: 480px) {
+  .supp-btn-ghost { margin-left: 0; }
+}

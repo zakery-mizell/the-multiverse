@@ -1,0 +1,758 @@
+/* ==========================================================================
+   The Multiverse Papers — shared design system (v2 foundation)
+   Rebuilt to the "Structure of the Multiverse" reference DNA, fully offline.
+
+   Aesthetic law:
+     - ONE dark observatory palette; backgrounds are faint RADIAL gradients,
+       never flat.  Depth = translucency + additive glow + 1px hairlines.
+       NO box-shadows anywhere.
+     - THREE fixed-meaning accents used consistently everywhere:
+         amber  #ffc36b  information / records / "locally accessible"
+         cyan   #6fd3ff  branches / universes / observers / active state
+         violet #b48cff  entanglement / interference / "locally inaccessible"
+     - Tri-font split: display serif (titles + ghost numerals),
+       reading serif (prose, ~62ch, 1.75), UI sans (labels/controls/canvas).
+       Web fonts are NOT loaded — offline system-font stacks only.
+     - KaTeX (vendored) is kept for real equations.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Reference palette (canonical names) ---- */
+  --bg-0: #05060a;          /* page base — near-black, faint blue */
+  --bg-1: #0b0e17;          /* panels, viz canvas fill */
+  --bg-2: #121627;          /* buttons, selects, chips */
+
+  --ink: #e8eaf2;           /* primary text, headings */
+  --ink-dim: #98a0b5;       /* secondary text, captions, control labels */
+  --ink-faint: #5c6478;     /* eyebrows, numerals, hints */
+
+  --amber: #ffc36b;         /* information / records / accessible */
+  --cyan: #6fd3ff;          /* branches / universes / observers / active */
+  --violet: #b48cff;        /* entanglement / interference / inaccessible */
+
+  --line: rgba(232, 234, 242, 0.08);   /* all hairlines & dividers */
+
+  /* Accent washes / glows (translucency-first; no shadows) */
+  --amber-wash: rgba(255, 195, 107, 0.10);
+  --cyan-wash: rgba(111, 211, 255, 0.10);
+  --violet-wash: rgba(180, 140, 255, 0.10);
+  --cyan-border: rgba(111, 211, 255, 0.45);
+
+  /* ---- Backward-compat ALIASES ----
+     Existing visuals reference the old token names; they resolve onto the
+     new palette so nothing breaks until each figure is rebuilt.            */
+  --bg: var(--bg-0);
+  --bg-raised: var(--bg-1);
+  --bg-panel: var(--bg-1);
+  --bg-inset: #080b12;
+  --edge: var(--line);
+  --edge-strong: rgba(232, 234, 242, 0.16);
+
+  --ink-muted: var(--ink-dim);
+
+  --accent: var(--amber);
+  --accent-soft: var(--amber-wash);
+  --link: var(--cyan);
+
+  --qubit-1: var(--cyan);                 /* qubit / system 1  → cyan  */
+  --qubit-2: var(--violet);               /* qubit / system 2  → violet */
+  --branch-a: var(--cyan);                /* branch / universe A → cyan */
+  --branch-b: var(--violet);              /* branch / universe B → violet */
+  --accessible-info: var(--amber);        /* locally accessible → amber */
+  --locally-inaccessible-info: var(--violet); /* inaccessible   → violet */
+
+  --ok: var(--cyan);
+  --warn: var(--amber);
+  --bad: #ff8a8a;
+
+  /* ---- Typography (offline system stacks) ---- */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter", "SF Pro Text", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-base: 1.125rem;    /* long-form body */
+  --leading-body: 1.75;
+  --measure: 62ch;          /* editorial reading measure */
+
+  --step-h2: clamp(1.6rem, 3.4vw, 2.4rem);
+  --step-h3: clamp(1.2rem, 2.2vw, 1.5rem);
+
+  /* ---- Rhythm ---- */
+  --space-1: 0.5rem;
+  --space-2: 0.9rem;
+  --space-3: 1.4rem;
+  --space-4: 2.6rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+
+  --radius: 8px;
+  --radius-lg: 10px;
+
+  --nav-h: 3.25rem;
+  --toc-w: 15.5rem;
+  --toc-rail: 2.6rem;       /* collapsed TOC width (desktop) */
+  --content-max: 44rem;     /* article column; prose caps at 62ch within */
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+html {
+  /* TOC jumps are animated in JS (site.js chaseTo), which re-measures the
+     target every frame so lazy-init panels growing the page can't make the
+     jump land short. CSS smooth-scroll would fight that per-frame scroll, so
+     the base behaviour is auto; scroll-padding-top helps native anchors. */
+  scroll-behavior: auto;
+  scroll-padding-top: calc(var(--nav-h) + 1.5rem);
+  background: var(--bg-0);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  /* Never flat: a faint radial pool of light behind the whole page. */
+  background:
+    radial-gradient(120% 80% at 50% -8%, var(--bg-1) 0%, var(--bg-0) 62%),
+    var(--bg-0);
+  background-attachment: fixed;
+}
+
+.visually-hidden { display: none; }
+[hidden] { display: none !important; }
+
+::selection { background: rgba(111, 211, 255, 0.25); }
+
+a {
+  color: var(--cyan);
+  text-decoration-color: rgba(111, 211, 255, 0.35);
+  text-underline-offset: 3px;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+a:hover { color: var(--cyan); text-decoration-color: var(--cyan); }
+
+/* Headings: light-weight serif at large size = "quiet authority". */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 380; margin: 0 0 var(--space-3); }
+h2 { font-size: var(--step-h2); font-weight: 380; margin: var(--space-5) 0 var(--space-3); }
+h3 { font-size: var(--step-h3); font-weight: 420; margin: var(--space-4) 0 var(--space-2); }
+h4 { font-size: 1.05rem; font-weight: 500; font-family: var(--font-ui); margin: var(--space-3) 0 var(--space-1); }
+
+p { margin: 0 0 1.4em; max-width: var(--measure); }
+em { font-style: italic; }
+strong { font-weight: 600; color: var(--ink); }
+
+code, pre { font-family: var(--font-mono); font-size: 0.9em; }
+pre {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  overflow-x: auto;
+}
+
+/* Eyebrows / kickers — uppercase tracked caps in UI sans. */
+.eyebrow {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.5rem;
+}
+
+/* Semantic inline spans recolour key terms in running prose. */
+.term { color: var(--amber); font-style: normal; }
+.term-branch { color: var(--cyan); font-style: normal; }
+.term-ent { color: var(--violet); font-style: normal; }
+
+/* Giant ghost numerals / display type — reusable. */
+.ghost-numeral {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink-faint);
+  opacity: 0.12;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---------- Top navigation ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  background: color-mix(in srgb, var(--bg-0) 78%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-ui);
+}
+.site-nav .brand {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.site-nav .brand .spark { color: var(--cyan); }
+.site-nav ul {
+  display: flex;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.site-nav ul::-webkit-scrollbar { display: none; }
+.site-nav ul a {
+  display: block;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius);
+  font-size: 0.84rem;
+  color: var(--ink-dim);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 200ms ease, background 200ms ease;
+}
+.site-nav ul a:hover { color: var(--ink); background: var(--cyan-wash); }
+.site-nav ul a[aria-current="page"] {
+  color: var(--cyan);
+  background: var(--cyan-wash);
+}
+
+/* ---------- Page layout: sticky TOC + article ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: var(--toc-w) minmax(0, 1fr);
+  gap: var(--space-5);
+  max-width: calc(var(--toc-w) + var(--content-max) + 14rem);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+.layout > .content { min-width: 0; max-width: var(--content-max); }
+
+.toc {
+  position: sticky;
+  top: calc(var(--nav-h) + 1.5rem);
+  align-self: start;
+  max-height: calc(100vh - var(--nav-h) - 3rem);
+  overflow-y: auto;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  padding-right: var(--space-2);
+}
+.toc .toc-title {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+  margin: 0 0 var(--space-2);
+}
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0; }
+.toc a {
+  display: block;
+  padding: 0.34rem 0.7rem;
+  border-left: 2px solid var(--line);
+  color: var(--ink-dim);
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.toc a:hover { color: var(--ink); border-left-color: var(--cyan-border); }
+.toc a.active {
+  color: var(--cyan);
+  border-left-color: var(--cyan);
+  background: linear-gradient(90deg, var(--cyan-wash), transparent 82%);
+}
+
+/* ---------- Collapsible TOC ----------
+ * Toggle + header are injected by site.js (initTocCollapse), so no per-page
+ * markup changes. Collapsed: the sidebar shrinks to a thin rail on desktop
+ * (a vertical "Sections" label re-expands it) and to a header-only accordion
+ * on mobile. State persists in localStorage. */
+.layout { transition: grid-template-columns 0.28s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+.toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: var(--space-2);
+}
+.toc-head .toc-title { margin: 0; }
+
+.toc-toggle {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  color: var(--ink-faint);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.toc-toggle:hover { color: var(--ink); border-color: var(--cyan-border); background: var(--cyan-wash); }
+.toc-toggle svg { width: 0.85rem; height: 0.85rem; transition: transform 0.22s ease; }
+.layout.toc-collapsed .toc-toggle svg { transform: rotate(180deg); }
+
+/* Hidden entries when collapsed (both layouts). */
+.layout.toc-collapsed .toc ol { display: none; }
+
+/* Vertical rail label — desktop collapsed only. */
+.toc-vlabel {
+  display: none;
+  margin: 0.7rem auto 0;
+  padding: 0.2rem;
+  writing-mode: vertical-rl;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.toc-vlabel:hover { color: var(--cyan); }
+
+@media (min-width: 901px) {
+  .layout.toc-collapsed { grid-template-columns: var(--toc-rail) minmax(0, 1fr); }
+  .layout.toc-collapsed .toc { padding-right: 0; overflow: visible; text-align: center; }
+  .layout.toc-collapsed .toc-head { justify-content: center; margin-bottom: 0; }
+  .layout.toc-collapsed .toc-head .toc-title { display: none; }
+  .layout.toc-collapsed .toc-vlabel { display: inline-block; }
+}
+
+/* ---------- Paper article ---------- */
+.paper-head { margin-bottom: var(--space-5); }
+.paper-head .byline { color: var(--ink-dim); font-style: italic; font-family: var(--font-ui); font-size: 0.95rem; }
+.abstract-head { font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+
+.paper-section { margin-bottom: var(--space-5); }
+.paper-section h2 .sec-eyebrow,
+.sec-eyebrow {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.35rem;
+}
+.para { max-width: var(--measure); }
+
+/* ---------- Visualization components ---------- */
+figure.viz { margin: var(--space-4) 0; max-width: 100%; }
+
+/* The instrument reads as one bordered object: stage + controls + caption
+   share a hairline-divided panel.  bg-1 fill, 10px radius, 1px line. */
+.viz-panel {
+  position: relative;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  overflow: hidden;
+}
+.viz-panel canvas, .viz-panel svg { display: block; max-width: 100%; }
+
+.viz-stage { position: relative; width: 100%; }
+.viz-stage canvas, .viz-stage svg { display: block; width: 100%; height: auto; }
+
+.viz-hint {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  color: var(--ink-faint);
+  margin: var(--space-2) 0 0;
+}
+
+.viz-caption, figure.viz figcaption {
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--ink-dim);
+  margin-top: var(--space-2);
+  max-width: var(--measure);
+}
+.viz-caption strong, figure.viz figcaption strong { color: var(--ink); font-weight: 600; }
+
+/* Controls row inside the panel, separated by a hairline top border. */
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  margin-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+}
+.viz-controls label { display: inline-flex; align-items: center; gap: 0.5em; color: var(--ink-dim); }
+
+/* Fallback shown when WebGL/module init fails: panel dims, caption stays. */
+.viz-failed .viz-panel { min-height: 6rem; }
+.viz-fallback-note {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--amber);
+  padding: var(--space-2) 0 0;
+}
+.viz-fallback { margin: 0; padding: var(--space-3); color: var(--ink-dim); font-family: var(--font-ui); font-size: 0.86rem; line-height: 1.6; }
+.viz-fallback[hidden] { display: none; }
+
+/* Legend chips for the semantic colours */
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-dim); margin-top: var(--space-2); }
+.legend .chip { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend .chip::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 3px; background: var(--chip, var(--ink-faint)); }
+.chip--qubit-1 { --chip: var(--cyan); }
+.chip--qubit-2 { --chip: var(--violet); }
+.chip--branch-a { --chip: var(--cyan); }
+.chip--branch-b { --chip: var(--violet); }
+.chip--accessible { --chip: var(--amber); }
+.chip--inaccessible { --chip: var(--violet); }
+.chip--info { --chip: var(--amber); }
+.chip--branch { --chip: var(--cyan); }
+.chip--entangle { --chip: var(--violet); }
+
+/* ---------- Controls (buttons / range / select) ---------- */
+button, .btn, .supp-btn {
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.5em 1em;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+button:hover, .supp-btn:hover { border-color: var(--cyan-border); }
+button[aria-pressed="true"], button.is-active, .supp-btn[aria-pressed="true"], .supp-btn.is-active {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--cyan-wash);
+}
+button:disabled, .supp-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* Segmented button groups fuse their borders. */
+.ctl-group { display: inline-flex; }
+.ctl-group button { border-radius: 0; margin-left: -1px; }
+.ctl-group button:first-child { border-radius: var(--radius) 0 0 var(--radius); margin-left: 0; }
+.ctl-group button:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+
+input[type="range"] { accent-color: var(--cyan); }
+select {
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  color: var(--ink);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.45em 0.7em;
+}
+
+/* Live readouts never jitter as digits animate. */
+.readout, .live-readout {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* State badge / callout — recolours to the semantic palette. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3em 0.7em;
+  border-radius: 999px;
+  border: 1px solid var(--badge-c, var(--line));
+  color: var(--badge-c, var(--ink-dim));
+  background: var(--badge-wash, transparent);
+  transition: color 300ms ease, border-color 300ms ease, background 300ms ease;
+}
+.badge--info    { --badge-c: var(--amber);  --badge-wash: var(--amber-wash); }
+.badge--branch  { --badge-c: var(--cyan);   --badge-wash: var(--cyan-wash); }
+.badge--entangle{ --badge-c: var(--violet); --badge-wash: var(--violet-wash); }
+
+.callout {
+  border-left: 3px solid var(--callout-c, var(--violet));
+  background: var(--callout-wash, var(--violet-wash));
+  padding: var(--space-2) var(--space-3);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--ink-dim);
+  margin: var(--space-3) 0;
+  max-width: var(--measure);
+}
+.callout .callout-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--callout-c, var(--violet));
+  margin-bottom: 0.3rem;
+}
+
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- Formula block ---------- */
+.formula-block {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  margin: var(--space-3) 0;
+  max-width: var(--measure);
+  overflow-x: auto;
+}
+.formula-block .katex-display { margin: 0.25em 0; }
+.formula-block .formula-label {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+  margin-bottom: 0.4rem;
+}
+.katex { font-size: 1.05em; }
+
+/* ---------- Citations ---------- */
+.chapter-cite {
+  max-width: var(--measure);
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  line-height: 1.7;
+}
+.chapter-cite a { color: var(--ink-dim); }
+.chapter-cite a:hover { color: var(--cyan); }
+
+/* ---------- Landing page ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: min(88svh, 720px);
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 8%, var(--bg-1) 0%, var(--bg-0) 68%);
+}
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.82;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: clamp(4rem, 12vh, 7rem) var(--space-4);
+  text-align: center;
+}
+/* Soft radial scrim so the copy stays legible over the filament scene. */
+.hero-inner::before {
+  content: "";
+  position: absolute;
+  inset: -6% -8%;
+  z-index: -1;
+  background: radial-gradient(58% 62% at 50% 46%, rgba(5, 6, 10, 0.86) 0%, rgba(5, 6, 10, 0.62) 46%, transparent 80%);
+  pointer-events: none;
+}
+/* Giant serif title with a ghost-numeral treatment behind it. */
+.hero-title-wrap { position: relative; display: inline-block; }
+.hero-ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -54%);
+  font-size: clamp(9rem, 26vw, 20rem);
+  z-index: 0;
+  white-space: nowrap;
+}
+.hero h1.hero-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 340;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+  max-width: 18ch;
+  margin: 0 auto;
+  /* the one flashy type moment: ink → cyan → violet previews the palette */
+  background: linear-gradient(115deg, var(--ink) 52%, var(--cyan) 82%, var(--violet) 108%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.hero .lede {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  line-height: 1.65;
+  color: var(--ink-dim);
+  max-width: 42ch;
+  margin: var(--space-4) auto 0;
+}
+.hero .lede em { color: var(--amber); font-style: italic; }
+.hero .hero-attrib { margin-top: var(--space-3); }
+
+.orientation {
+  position: relative;
+  z-index: 1;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) 0;
+}
+
+/* Semantic-coloured cards for the paper pages + foundations. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-3);
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color 200ms ease, transform 200ms ease, background 200ms ease;
+}
+/* accent hairline that ignites on hover, tinted to the card's meaning */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--card-tint, var(--cyan));
+  opacity: 0.35;
+  transition: opacity 200ms ease;
+}
+.card:hover {
+  border-color: color-mix(in srgb, var(--card-tint, var(--cyan)) 45%, transparent);
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--card-tint, var(--cyan)) 5%, var(--bg-1));
+}
+.card:hover::before { opacity: 1; }
+.card .card-kicker { font-family: var(--font-ui); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--card-tint, var(--cyan)); }
+.card h3 { margin: 0; font-size: 1.15rem; font-family: var(--font-display); font-weight: 460; }
+.card p { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--ink-dim); font-family: var(--font-ui); max-width: none; }
+.card .card-meta { margin-top: auto; padding-top: 0.5rem; font-family: var(--font-ui); font-size: 0.76rem; color: var(--ink-faint); }
+.card--dh { --card-tint: var(--cyan); }
+.card--mv { --card-tint: var(--violet); }
+.card--rs { --card-tint: var(--cyan); }
+.card--fd { --card-tint: var(--amber); }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+}
+.site-footer p { max-width: 46em; margin: 0 auto 0.6em; }
+
+/* Scaffold placeholder blocks */
+.stub {
+  border: 1px dashed var(--edge-strong);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  color: var(--ink-dim);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  max-width: var(--measure);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-3) var(--space-6);
+  }
+  .toc {
+    position: static;
+    max-height: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    background: var(--bg-1);
+  }
+  .site-nav { padding: 0 var(--space-3); gap: var(--space-2); }
+  :root { --text-base: 1.05rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-inner { padding: 3.5rem var(--space-3); }
+  .cards { padding: var(--space-5) var(--space-3); }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card { transition: none; }
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}

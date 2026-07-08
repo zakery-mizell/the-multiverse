@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2305060a%22/%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M7%2016%20H15%22%20stroke%3D%22%23e8eaf2%22/%3E%3Cpath%20d%3D%22M15%2016%20C21%2016%2022%207%2027%206%22%20stroke%3D%22%236fd3ff%22/%3E%3Cpath%20d%3D%22M15%2016%20H27%22%20stroke%3D%22%23ffc36b%22/%3E%3Cpath%20d%3D%22M15%2016%20C21%2016%2022%2025%2027%2026%22%20stroke%3D%22%23b48cff%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2216%22%20r%3D%222.1%22%20fill%3D%22%23ffc36b%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Big Picture — The Multiverse</title>
+<meta name="description" content="A guided, mostly-visual tour of the main conclusions of the multiverse papers: differentiation spreads as a wave, branches recombine and interfere, records make histories, and information is always local — with hands-on interactives.">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/big-picture.css">
+<link rel="stylesheet" href="css/reference.css">
+<script defer src="vendor/katex.min.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site">
+  <a class="brand" href="index.html"><span class="spark">&#9670;</span>&nbsp;The Multiverse</a>
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="information-flow.html">Information Flow</a></li>
+    <li><a href="structure-of-multiverse.html">Structure of the Multiverse</a></li>
+    <li><a href="relative-states.html">Relative States</a></li>
+    <li><a href="foundations.html">Foundations</a></li>
+    <li><a href="big-picture.html">Big Picture</a></li>
+  </ul>
+</nav>
+
+<main class="reffmt">
+  <header class="page-intro">
+    <p class="chapter-eyebrow">The main conclusions &middot; one idea at a time</p>
+    <h1 class="page-title">The Big Picture</h1>
+    <p class="page-lede">Three dense papers reach a single conclusion, which Deutsch states in one sentence:
+      <em>the structure of the multiverse is determined by information flow.</em> This tour unpacks what that
+      means &mdash; the biggest ideas, built to be <em>watched</em> rather than read. The first eight sections give
+      the shape of the argument; the rest are longer, hands-on explorations, one per idea.</p>
+  </header>
+
+<section class="chapter" id="bp-1">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">01</span>
+    <p class="chapter-eyebrow">The one-sentence conclusion</p>
+    <h2 class="chapter-title">The whole thing in one sentence</h2>
+  </div>
+  <div class="prose">
+    <p class="bp-lead">Take quantum theory literally and reality is a <strong>multiverse</strong>: not one world
+          but a vast, connected quantum whole. The surprise of these papers is what gives that whole its shape.
+          It is not carved into worlds by some extra ingredient added on top. It is carved into worlds by
+          <strong>information</strong> alone &mdash; by where information sits, where it gets copied, and which way it
+          is allowed to flow.</p>
+    <p>Where information can move one way but not back, where it is trapped, where it is shared &mdash; that pattern
+          <em>is</em> the division of the multiverse into universes, branches and histories. Change nothing about the
+          information flow and you have changed nothing about the structure; there is nothing else there to change.</p>
+  </div>
+  <div class="bp-takeaway" data-accent="cyan">
+          <span class="bp-tk-label">The big idea</span>
+          <span>The multiverse is not made of universes that then exchange information. The <strong>flow of information
+            is what makes the universes.</strong></span>
+        </div>
+  <blockquote class="bp-quote">&ldquo;The structure of the multiverse is determined by information flow.&rdquo;
+          <cite>&mdash; David Deutsch, <em>The Structure of the Multiverse</em> (2001), the entire abstract.</cite></blockquote>
+  <figure class="viz bp-viz bp-viz--tall" id="fig-bp1">
+          <div class="viz-panel" data-viz="bp-structure3d"></div>
+          <p class="viz-fallback" hidden>A three-dimensional structure of worldlines that repeatedly split apart and,
+            in places, merge back together &mdash; one connected quantum whole whose branches are carved out by where
+            information flows.</p>
+          <figcaption class="viz-caption"><strong>Interactive &mdash; the multiverse is one structure, not a stack.</strong>
+            Drag to orbit. Threads of history split where information differentiates and re-fuse where it recombines;
+            the &ldquo;worlds&rdquo; are features of this one object, not separate sheets laid side by side.</figcaption>
+        </figure>
+</section>
+<section class="chapter" id="bp-2">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">02</span>
+    <p class="chapter-eyebrow">Kuypers &amp; Deutsch 2020</p>
+    <h2 class="chapter-title">Differentiation spreads like a wave</h2>
+  </div>
+  <div class="prose">
+    <p class="bp-lead">When a quantum event has several possible outcomes, the world does not split all at once.
+          The split <strong>starts at one tiny system and spreads outward</strong>. A single qubit is measured; now the
+          detector differs between the outcomes; a moment later the lab wall differs; light bouncing off it and air
+          molecules striking it carry the difference further; about one and a quarter seconds later it reaches the Moon.</p>
+    <p>Deutsch&rsquo;s image is literal: &ldquo;the environment of every ordinary object &mdash; the light bouncing
+          off it, the air molecules striking it &mdash; is ceaselessly copying out&rdquo; its state. Every thing the
+          difference touches joins the branching. And it can never outrun light: the growing region of a split is
+          always finite, expanding at the speed of the interactions that carry it.</p>
+  </div>
+  <div class="bp-takeaway" data-accent="cyan">
+          <span class="bp-tk-label">The big idea</span>
+          <span>Branching is a <strong>local, physical process that propagates</strong> &mdash; a wave of
+            differentiation moving outward at the speed of light or less &mdash; not a single cosmic flash.</span>
+        </div>
+  <blockquote class="bp-quote">&ldquo;The Everett multiplicity can only spread at the speed of light or less&hellip;
+          an Everett universe is always a spatially finite, growing region, not an unbounded duplicate of the cosmos.&rdquo;
+          <cite>&mdash; Kuypers &amp; Deutsch, <em>Everettian Relative States in the Heisenberg Picture</em> (2020).</cite></blockquote>
+  <figure class="viz bp-viz bp-viz--tall" id="fig-bp2">
+          <div class="viz-panel" data-viz="bp-decoherence3d"></div>
+          <p class="viz-fallback" hidden>A measurement at a central qubit differentiates it; the difference then spreads
+            outward in shells &mdash; detector, lab wall, Earth, Moon &mdash; each reached in turn as light and matter
+            carry it, never faster than light.</p>
+          <figcaption class="viz-caption"><strong>Interactive &mdash; the wave of differentiation.</strong>
+            Fire a measurement and watch the split spread from the qubit to the detector, the lab, the Earth and the
+            Moon, arriving later the farther out you go. Fire events at several places at once. Ahead of the front the
+            world is still single; behind it, it has branched.</figcaption>
+        </figure>
+</section>
+<section class="chapter" id="bp-3">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">03</span>
+    <p class="chapter-eyebrow">Recombination &amp; interference</p>
+    <h2 class="chapter-title">Sometimes the branches rejoin</h2>
+  </div>
+  <div class="prose">
+    <p class="bp-lead">Splitting is not a one-way law of nature. If the spreading difference can be perfectly
+          gathered back up &mdash; if <strong>nothing has irreversibly recorded which outcome happened</strong> &mdash;
+          the branches can recombine, and where they meet they <strong>interfere</strong>. This is exactly what a
+          quantum computer arranges on purpose.</p>
+    <p>In Deutsch&rsquo;s description of a quantum algorithm, the parallel worlds &ldquo;condense out of, and
+          dissolve back into, episodes of quantum motion in which there are no separate worlds at all.&rdquo; And this
+          happens <em>locally</em>, at many places and times &mdash; not on one universal clock. What decides whether a
+          branch is truly separate is whether its outcome has been <strong>recorded</strong>: once the record exists in
+          enough of the surroundings, gathering it back is hopeless, and the branch is a world of its own.</p>
+  </div>
+  <div class="bp-takeaway" data-accent="violet">
+          <span class="bp-tk-label">The big idea</span>
+          <span>A branch becomes a separate world only once its difference has been <strong>recorded beyond
+            recall</strong>. Until then it can rejoin its siblings and interfere.</span>
+        </div>
+  <figure class="viz bp-viz" id="fig-bp3">
+          <div class="viz-panel" data-viz="bp-recombine"></div>
+          <figcaption class="viz-caption"><strong>Interactive &mdash; record, and you cannot go back.</strong>
+            Two branches spread apart and then meet again: with no record they re-fuse and an interference pattern
+            returns; switch on a single environmental record and recombination fails &mdash; the branches stay
+            separate. Trigger splits at more than one place to see it is a local affair.</figcaption>
+        </figure>
+</section>
+<section class="chapter" id="bp-4">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">04</span>
+    <p class="chapter-eyebrow">Decoherence</p>
+    <h2 class="chapter-title">Why the everyday world looks single</h2>
+  </div>
+  <div class="prose">
+    <p class="bp-lead">If branches can rejoin, why do we only ever <em>see</em> one outcome? Because recording is
+          relentless and, in practice, impossible to undo. To recombine two branches you would have to
+          <strong>un-copy the outcome from every photon, molecule and speck of dust</strong> that learned it &mdash; a
+          number that grows astronomically the instant the wave of differentiation starts moving.</p>
+    <p>Here is Deutsch&rsquo;s twist on decoherence, the constant &ldquo;measuring&rdquo; of everything by its
+          surroundings. It does not <em>destroy</em> the many-worlds structure &mdash; it is what makes the worlds sharp
+          and stable: &ldquo;constant environmental monitoring does not disturb the ensemble of classical worlds. It is,
+          if anything, what pins it in place.&rdquo; The single classical world you perceive is one branch of that
+          &ldquo;great decoherence-stabilized ensemble&hellip; the branch from inside which we are looking.&rdquo;</p>
+  </div>
+  <div class="bp-takeaway" data-accent="amber">
+          <span class="bp-tk-label">The big idea</span>
+          <span>Decoherence is not the enemy of the multiverse. The relentless <strong>copying of records</strong> is
+            what makes the worlds definite, stable, and practically impossible to recombine.</span>
+        </div>
+  <figure class="viz bp-viz" id="fig-bp4">
+          <div class="viz-panel" data-viz="bp-irreversible"></div>
+          <figcaption class="viz-caption"><strong>Interactive &mdash; the cost of going back.</strong>
+            As the difference spreads, watch the count of records that would have to be un-copied to reverse the split.
+            Drag the wave outward &mdash; the number climbs past anything that could ever be undone. That runaway, not a
+            law of collapse, is why an outcome feels final.</figcaption>
+        </figure>
+</section>
+<section class="chapter" id="bp-5">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">05</span>
+    <p class="chapter-eyebrow">Deutsch 2001</p>
+    <h2 class="chapter-title">Atoms are multiversal objects</h2>
+  </div>
+  <div class="prose">
+    <p class="bp-lead">Almost everything, everywhere, is sliced into classical worlds &mdash; but not quite
+          everything. Deutsch names the exceptions outright: &ldquo;some small regions such as the
+          <strong>interiors of atoms</strong> and of quantum computers.&rdquo; Inside an atom, the wave of
+          differentiation never completes.</p>
+    <p>The electron is not sitting at one definite place in each of many worlds. It occupies a genuinely quantum,
+          <strong>un-sliced</strong> state &mdash; a superposition that no environment is copying out into separate
+          records. What we draw as the electron&rsquo;s orbital, and the very stability of matter, <em>is</em> that whole
+          multiversal object seen at once. The atom holds together precisely <strong>because</strong> it is not a
+          classical thing living in a single world.</p>
+  </div>
+  <div class="bp-takeaway" data-accent="violet">
+          <span class="bp-tk-label">The big idea</span>
+          <span>An atom&rsquo;s structure is a standing <strong>multiversal pattern</strong>. Matter is stable because,
+            inside it, the worlds never fully separate.</span>
+        </div>
+  <figure class="viz bp-viz bp-viz--tall" id="fig-bp5">
+          <div class="viz-panel" data-viz="bp-atom3d"></div>
+          <p class="viz-fallback" hidden>An electron shown as a swarm of instances spread across many universes around a
+            nucleus; individually scattered, together they form the smooth, stable orbital cloud of a single atom.</p>
+          <figcaption class="viz-caption"><strong>Interactive &mdash; an atom, resolved into worlds.</strong>
+            Drag to orbit. Pull the slider from &ldquo;one world&rdquo; toward the full multiverse: a single point
+            becomes a swarm of electron-instances that together <em>are</em> the orbital. The stable atom is the whole
+            swarm, not any one of its members.</figcaption>
+        </figure>
+</section>
+<section class="chapter" id="bp-6">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">06</span>
+    <p class="chapter-eyebrow">Deutsch &amp; Hayden 1999</p>
+    <h2 class="chapter-title">Nothing jumps: information stays local</h2>
+  </div>
+  <div class="prose">
+    <p class="bp-lead">The oldest worry about quantum theory is &ldquo;spooky action at a distance&rdquo; &mdash; the
+          idea that measuring one particle instantly changes its distant entangled partner. Deutsch and Hayden proved
+          this is simply <strong>wrong</strong>. Every piece of quantum information sits in a definite place, and touching
+          one particle leaves its faraway partner &ldquo;genuinely, literally unaffected.&rdquo;</p>
+    <p>Bell&rsquo;s famous theorem does <em>not</em> imply nonlocality. Write quantum theory in the Heisenberg
+          picture &mdash; where the observables move and the state stands still &mdash; and you can watch each piece of
+          information stay put and travel only through local contact; it &ldquo;never jumps.&rdquo; In the EPR
+          experiment and in teleportation, the quantum information actually rides <strong>inside the ordinary classical
+          message</strong> that is physically carried from one place to the other.</p>
+  </div>
+  <div class="bp-takeaway" data-accent="amber">
+          <span class="bp-tk-label">The big idea</span>
+          <span>Entanglement is not a telephone line. Information always travels <strong>locally</strong>, carried by
+            things that move &mdash; never instantaneously, never faster than light.</span>
+        </div>
+  <blockquote class="bp-quote">&ldquo;Ever since, Bell&rsquo;s theorem has been almost universally taken to mean
+          that quantum physics is non-local&hellip; That conclusion is wrong.&rdquo;
+          <cite>&mdash; Deutsch &amp; Hayden, <em>Information Flow in Entangled Quantum Systems</em> (1999).</cite></blockquote>
+  <figure class="viz bp-viz bp-viz--tall" id="fig-bp6">
+          <div class="viz-panel" data-viz="bp-locality3d"></div>
+          <p class="viz-fallback" hidden>Two entangled particles carried apart in three dimensions; when one is measured,
+            a token of information travels only along the physical message sent between them, never leaping across the
+            gap.</p>
+          <figcaption class="viz-caption"><strong>Interactive &mdash; watch the information, not the mystery.</strong>
+            Drag to orbit. Measure one half of an entangled pair: nothing happens to the distant half until a real
+            message is carried across. Toggle the mythical &ldquo;instant influence&rdquo; to see the arrow that the
+            Heisenberg picture shows never actually exists.</figcaption>
+        </figure>
+</section>
+<section class="chapter" id="bp-7">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">07</span>
+    <p class="chapter-eyebrow">Quantum computation</p>
+    <h2 class="chapter-title">Computing across the multiverse</h2>
+  </div>
+  <div class="prose">
+    <p class="bp-lead">All of this structure is what a quantum computer puts to work. Deutsch&rsquo;s picture of a
+          quantum algorithm runs in three acts. It begins as a single ensemble holding the input. A quantum step blurs
+          it into a region with <strong>no separate worlds at all</strong>. Out of that condenses a set of
+          <strong>parallel classical computations</strong>, running side by side across branches.</p>
+    <p>Then a final quantum step folds the branches back together, and <strong>interference</strong> makes the
+          branches carrying wrong answers cancel while the right answer reinforces itself. The result is read from a
+          single ensemble again. The machine literally computes in many worlds and then recombines them &mdash;
+          quantum parallelism seen at full resolution.</p>
+  </div>
+  <div class="bp-takeaway" data-accent="cyan">
+          <span class="bp-tk-label">The big idea</span>
+          <span>Quantum speed-up is many computations happening in <strong>differentiated branches</strong>, then
+            interfering on the way back so the answer survives and the rest cancels.</span>
+        </div>
+  <figure class="viz bp-viz bp-viz--tall" id="fig-bp7">
+          <div class="viz-panel" data-viz="bp-computation3d"></div>
+          <p class="viz-fallback" hidden>A computation that starts as one strand, fans out into many parallel branches
+            each doing part of the work, then folds back together so that interference cancels the wrong answers and
+            leaves the right one.</p>
+          <figcaption class="viz-caption"><strong>Interactive &mdash; parallelism, then interference.</strong>
+            Step through the three acts: a single ensemble holding the input; the parallel classical branches that
+            condense out of a world-less quantum blur (the violet zone); and the final fold where wrong-answer branches
+            cancel and the answer reinforces. The power is in the recombination, not just the spreading.</figcaption>
+        </figure>
+</section>
+<section class="chapter" id="bp-8">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">08</span>
+    <p class="chapter-eyebrow">What a universe is</p>
+    <h2 class="chapter-title">So, what is a universe?</h2>
+  </div>
+  <div class="prose">
+    <p class="bp-lead">Put the tour together and a &ldquo;universe&rdquo; turns out not to be a fundamental thing.
+          It is an <strong>approximate</strong>, spatially finite, growing region &mdash; a branch of the
+          decoherence-stabilised ensemble, fully quantum on the inside, that carries the sharp classical world of
+          everyday life as one layer within it. The division into universes is &ldquo;never mathematically exact.&rdquo;</p>
+    <p>Slicing the one multiverse into universes by information flow is, Deutsch suggests, the same kind of act as
+          slicing spacetime into moments of time &mdash; and in a deeper theory uniting quantum physics with gravity the
+          two may be one and the same, so that &ldquo;a moment is a kind of universe.&rdquo; A universe, in the end, is a
+          <strong>point of view</strong>: the branch from inside which we happen to be looking.</p>
+  </div>
+  <div class="bp-takeaway" data-accent="cyan">
+          <span class="bp-tk-label">The big idea</span>
+          <span>A universe is a <strong>point of view</strong> &mdash; a branch carved out of one quantum whole by the
+            flow of information, the way a &ldquo;moment&rdquo; is carved out of spacetime.</span>
+        </div>
+  <figure class="viz bp-viz" id="fig-bp8">
+          <div class="viz-panel" data-viz="bp-foliation"></div>
+          <figcaption class="viz-caption"><strong>Interactive &mdash; one whole, many slicings.</strong>
+            The same quantum structure can be cut into &ldquo;universes&rdquo; in more than one way, just as spacetime
+            can be cut into &ldquo;moments&rdquo; in more than one way. Drag the slice: the worlds are how the whole
+            looks from where you stand, not seams built into reality.</figcaption>
+        </figure>
+</section>
+
+<section class="chapter" id="ch-shadows" data-chapter="shadows" data-viz="ref-shadows">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">09</span>
+    <p class="chapter-eyebrow">The Fabric of Reality, ch. 2</p>
+    <h2 class="chapter-title">Shadows</h2>
+  </div>
+  <div class="prose">
+    <p>In <em>The Fabric of Reality</em>, David Deutsch opens his case for the multiverse with an apparatus barely more elaborate than Faraday&rsquo;s candle: an electric torch in a dark room. There is no controversy about the results of the experiments it makes possible &mdash; yet some are still hard to believe, and they involve nothing but casting shadows. The patterns an ordinary torch can cast are very strange, and explaining them, Deutsch argues, first reveals the existence of parallel universes.</p>
+    <p>Move far enough from the torch and its beam does not fade smoothly to nothing &mdash; it breaks up. A frog&rsquo;s eye, or a photomultiplier, would register not uniform dimness but flickers at irregular intervals, each flicker exactly as bright as any other. Light is not infinitely malleable: there is an ultimate lump, the <strong>photon</strong>. A faint beam is not a weaker beam but a sparser one &mdash; the same photons, farther apart, with empty space between them.</p>
+    <p>Now pass light of a single colour through narrow slits in an opaque barrier. If light travelled only in straight lines, its shadow would be a silhouette: bright slit-images, sharp edges, darkness everywhere else. Instead, the light spreads out after each slit and &ldquo;frays&rdquo;, and the shadow becomes an intricate pattern of bright and dark bands with no sharp edges at all.</p>
+    <p>Here is the hinge of the argument. With one slit open, a broad, smooth band of light falls on the screen, and the location marked <span class="mark-x">&times;</span> in the demonstration below sits comfortably inside it, receiving photons steadily. Open a second slit &mdash; admit <em>more</em> light &mdash; and &times; goes dark. (Deutsch runs the same argument from two slits to four; the structure is identical.) Opening new slits has <em>removed</em> light from places that previously received it. Something coming through the second slit must be interfering with the light from the first.</p>
+  </div>
+
+  <div class="viz-panel">
+    <div class="viz-stage">
+      <canvas id="sh-canvas" role="img" aria-label="Single-photon two-slit experiment: a lamp fires photons one at a time through a barrier with one or two slits; each photon lands as one amber dot on a screen, and the dots accumulate into a diffraction pattern. A location marked with a cross is bright with one slit open and dark with two."></canvas>
+    </div>
+    <p class="viz-hint">Let the dots accumulate, then switch between one and two slits and watch the spot marked &times;.</p>
+    <div class="viz-controls">
+      <span class="ctl-group" role="group" aria-label="Number of open slits">
+        <button type="button" id="sh-one" aria-pressed="false">One slit</button>
+        <button type="button" id="sh-two" aria-pressed="true">Two slits</button>
+      </span>
+      <label for="sh-sep">Slit separation
+        <input type="range" id="sh-sep" min="6" max="18" step="0.5" value="10" aria-label="Slit separation">
+      </label>
+      <label for="sh-rate">Emission rate
+        <input type="range" id="sh-rate" min="1" max="300" step="1" value="90" aria-label="Photon emission rate">
+      </label>
+      <button type="button" id="sh-reveal" aria-pressed="false">Reveal shadow photons</button>
+      <button type="button" id="sh-reset">Reset screen</button>
+    </div>
+    <p class="viz-caption">Each amber dot is one photon; its landing position is sampled from the intensity computed for the current geometry &mdash; a single-slit diffraction envelope, multiplied by cos&sup2; fringes when both slits are open. The location marked &times; receives photons with one slit open and goes dark when the second slit opens; the violet paths are the unobservable partners passing through the other slit.</p>
+    <figure class="viz-fallback" hidden>
+      <p>A lamp on the left fires photons one at a time toward a barrier containing one or two narrow slits; each photon lands as a single amber dot on a screen at the right, and a histogram tallies the landings. With one slit open, the dots build a single broad, smooth band. With two slits open, the same accumulation develops regularly spaced dark gaps &mdash; interference fringes &mdash; including at a marked location &times; that received photons steadily when only one slit was open. In &ldquo;reveal&rdquo; mode, violet ghost-paths through the other slit show the unobservable partners that Deutsch names shadow photons.</p>
+      <figcaption>Static description: the interactive single-photon two-slit experiment could not be started in this browser.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <p>The natural suspicion is that photons deflect one another, like colliding billiard balls. So dim the source until only one photon is in the apparatus at a time. However sparse the photons are, the pattern is unchanged: with both slits open, no photon is <em>ever</em> observed to arrive at &times;; close one slit, and the flickering there resumes. Nor do photons split: place a detector at each slit and at most one ever registers. Each photon passes through a single slit &mdash; and yet where it may land depends on which <em>other</em> slits are open.</p>
+    <p>Take stock, as Deutsch does. Each photon passes through one of the slits, and then something interferes with it, deflecting it in a way that depends on what other slits are open; the interfering entities have passed through the other slits; and they behave exactly like photons &mdash; obstructed by whatever obstructs light, transmitted by whatever passes it &mdash; <em>except that they cannot be seen</em>. Deutsch calls them <strong>shadow photons</strong>. Each tangible photon travels with a retinue of them &mdash; the experiments bound it below at a trillion per tangible one. The &ldquo;reveal&rdquo; toggle above draws these partners in violet, on the paths through the slit the tangible photon did not take; when that slit is blocked, they are stopped, and the interference disappears with them.</p>
+    <p>The argument does not stop at photons. Shadow photons are stopped by opaque barriers, yet the tangible atoms of the barrier are not what stops them: measured, those atoms neither absorb energy nor change state unless struck by tangible photons. So there must be shadow barriers, made of shadow atoms. And the shadow particles turn out to be partitioned among themselves exactly as tangible matter is partitioned from them: grouped into <strong>parallel universes</strong>, within each of which particles interact just as they do in ours, while each universe affects the others only weakly, through interference. Tangible particles, collectively, are what we have been calling the universe. The whole of physical reality &mdash; of which interference gives us the first glimpse &mdash; is the <strong>multiverse</strong>.</p>
+    <p>Notice what this account never needed: no observer, and no collapse. Deutsch is explicit that the phrase &ldquo;observation destroys interference&rdquo; misleads three times over &mdash; there is no psychokinetic effect of consciousness; the interference is not destroyed, only made much harder to detect; and it is not observation but <em>any</em> path-dependent effect of the photon on its surroundings that does it. And &ldquo;tangible&rdquo; turns out to be a word like &ldquo;here&rdquo;: each photon is tangible in one universe and a shadow in all the others. Hosts of shadow Davids, Deutsch notes, were writing that very sentence too.</p>
+  </div>
+
+  <div class="chapter-cite">
+    David Deutsch, <a href="https://en.wikipedia.org/wiki/The_Fabric_of_Reality" rel="external"><em>The Fabric of Reality</em></a> (Penguin, 1997), ch.&nbsp;2, &ldquo;Shadows&rdquo;. All experimental claims &mdash; single-photon interference, the darkening of previously bright locations when slits are opened, the properties and count of the interfering entities &mdash; follow Deutsch&rsquo;s argument in that chapter.
+  </div>
+</section>
+<section class="chapter" id="ch-differentiation" data-chapter="differentiation" data-viz="ref-differentiation">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">10</span>
+    <p class="chapter-eyebrow">The Beginning of Infinity, ch. 11</p>
+    <h2 class="chapter-title">The Wave of Differentiation</h2>
+  </div>
+  <div class="prose">
+    <p>Two things can be exact copies of each other — same mass, same shape, same history — and still be two things. Deutsch asks us to entertain something stranger: entities that are <em class="term-branch">fungible</em>, identical in literally every way except that there are two of them. The word is borrowed from law, where dollar bills are merely <em>deemed</em> interchangeable; physical fungibility is not about deeming. If your electronic bank account holds one dollar and the bank adds a second as a loyalty bonus, then later withdraws one in charges, there is no such thing as <em>which</em> dollar was withdrawn — not merely no way to know, but nothing to know. Photons in a laser cavity are fungible in exactly this sense. And so, in the quantum multiverse, are entire universes.</p>
+
+    <p>Fungibility matters because of a counter-intuitive fact: objects that are merely identical, obeying deterministic laws that make no distinction between them, can never become different. Fungible objects can. A law of physics may say that a tiny voltage surge occurs <em>in half the universes</em> without saying which half — precisely because, the instances being fungible, there is no “which”. When such an event happens, previously identical instances acquire different attributes. Deutsch calls this <em class="term">differentiation</em>, and it is what a quantum event is.</p>
+
+    <p>Differentiation is local. The surge happens in one transporter room, not everywhere at once. But the region of difference grows. People move differently in the differentiated universes; light bounces off them differently and escapes through the portholes; heat radiates from every point of the hull. A <em class="term">wave of differentiation</em> spreads outward in all directions — and since information travelling in any universe cannot exceed the speed of light, neither can the wave. At its leading edge it moves at nearly that speed, so the farther it travels the more nearly spherical it becomes: Deutsch calls it a <em>sphere of differentiation</em>. A measurement here does not instantly split distant galaxies. Beyond the front, the instances of every object remain strictly fungible — not approximately alike, but identical.</p>
+
+    <p>Even inside the sphere, differentiation is sparse. Quantum theory adjudicates in favour of the discrete: each physical quantity has a smallest possible change it can undergo, so the typical response of a large object to a very small influence is that most of its atoms remain <em>strictly unchanged</em> while a few make a relatively large jump of one whole quantum. The stars still shine; the planets keep the same continents.</p>
+
+    <p>And the waves compound. Trigger a second event far from the first, and a second sphere expands. Where the two spheres overlap, universes that had differentiated into two kinds differentiate again into four — the surge happened in the first event only, in the second only, in both, or in neither. Four histories, each occupying a definite proportion of the multiverse. This is what the multiverse’s history-structure is made of: not one grand bifurcation of everything at once, but countless finite-speed waves of differentiation — spreading, crossing, compounding.</p>
+
+    <p>In the lattice below, every site is a stack of four fungible instances drawn in perfect coincidence — you see one object because they differ in nothing. Set off an event and watch the difference travel.</p>
+  </div>
+
+  <div class="viz-panel">
+    <div class="viz-stage" data-diff-stage></div>
+    <p class="viz-hint">Click any site (or press “Trigger event” — the amber marker shows where it will fire) to differentiate it, then watch the front expand. Drag to rotate. Fire a second event elsewhere and look for the region where the fronts cross.</p>
+    <div class="viz-controls">
+      <button type="button" data-diff-trigger>Trigger event</button>
+      <label>Wavefront speed
+        <input type="range" data-diff-speed min="0.5" max="6" step="0.1" value="2" aria-label="Wavefront speed in lattice cells per second">
+      </label>
+      <button type="button" data-diff-reset>Reset to fungible</button>
+    </div>
+    <p class="viz-caption">A field of systems whose instances are fungible — literally identical, shown coinciding as one cyan object per site. A triggered event differentiates its site into distinct variants, and the differentiation spreads as a wavefront at the finite speed you set; sites beyond the front stay identical, and where two fronts overlap the variants split again, into four.</p>
+    <figure class="viz-fallback" hidden>
+      <div class="diff-fallback-art" aria-hidden="true"></div>
+      <figcaption>Static impression of the scene: a uniform cyan lattice of fungible instances, with one amber-rimmed sphere of differentiation expanding around a triggered event — split, two-toned sites inside the front, untouched identical sites beyond it. Interactive 3D requires WebGL, which is unavailable here.</figcaption>
+    </figure>
+  </div>
+
+  <div class="chapter-cite">
+    Source: David Deutsch, <a href="https://en.wikipedia.org/wiki/The_Beginning_of_Infinity" rel="external"><cite>The Beginning of Infinity</cite></a>, ch. 11, “The Multiverse” — fungibility, differentiation, and waves (spheres) of differentiation, including the bank-account model of fungible dollars and the overlap of two spheres yielding four histories.
+  </div>
+</section>
+<section class="chapter" id="ch-relative-states" data-chapter="relative-states" data-viz="ref-relative-states">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">11</span>
+    <p class="chapter-eyebrow">Everett 1957 &middot; Kuypers &amp; Deutsch 2020</p>
+    <h2 class="chapter-title">Relative States</h2>
+  </div>
+  <div class="prose">
+    <p>Quantum theory, as usually taught, carries an exception written into its core. Systems evolve smoothly, reversibly, information-preservingly — until a measurement happens, at which point the state is said to collapse onto a single outcome. Nothing in the theory says when or where this exception applies; it would have to act everywhere at once; and it hands human observers a special role in fundamental physics. Everett’s move, in 1957, was to delete the exception and take the remaining theory literally. Treat the measuring instrument — and, ultimately, the physicist reading it — as quantum systems like any other, and analyse the measurer and the measured <em>jointly</em>, as a single unitarily evolving system.</p>
+    <p>What follows is that a measurement is not a collapse; it is <em class="term-ent">entanglement</em>. Everett put it plainly: it is not so much the system that is affected by an observation as the <em>observer</em>, who becomes correlated — entangled — with it. After the interaction, the joint system decomposes into <em>relative states</em>: for each outcome, a version of the observer whose record is correlated with that outcome of the system. Relative to the observer who saw up, the system is up. Relative to the observer who saw down, it is down. Neither version is privileged, nothing is deleted, and provided the two components do not subsequently interfere, each evolves independently — each carries on as if it were the whole world. That independence is what entitles each component to be called a universe.</p>
+  </div>
+
+  <div class="viz-panel">
+    <div class="viz-stage" tabindex="0" role="group" aria-label="Steppable diagram: measurement as entanglement and the decomposition into relative states">
+      <canvas class="rs-canvas" role="img" aria-label="Diagram showing a system S and observer O entangling, then decomposing into two relative states connected by a residual overlap that never reaches zero"></canvas>
+    </div>
+    <p class="viz-hint">Step through with the buttons or the ← → arrow keys; after the split, inhabit each observer and watch the overlap readout.</p>
+    <div class="viz-controls">
+      <button type="button" class="rs-prev" disabled>← Prev</button>
+      <button type="button" class="rs-next">Measure</button>
+      <span class="rs-step-label" aria-live="polite">Step 1 of 4 — S in superposition; O unentangled</span>
+      <span class="rs-flex-gap" aria-hidden="true"></span>
+      <button type="button" class="rs-view-a1" aria-pressed="false" disabled>View as observer A₁</button>
+      <button type="button" class="rs-view-a2" aria-pressed="false" disabled>View as observer A₂</button>
+      <button type="button" class="rs-view-both" aria-pressed="true" disabled>Both branches</button>
+      <span class="rs-overlap-readout" aria-hidden="true"></span>
+    </div>
+    <p class="rs-persp-note" aria-live="polite"></p>
+    <p class="viz-caption">Measurement entangles the observer with the observed; the joint system then decomposes into two relative states — both fully real, neither privileged. The violet bridge is their residual overlap: it decays, but the division into universes is never mathematically exact.</p>
+    <figure class="viz-fallback" hidden>
+      <svg viewBox="0 0 640 200" role="img" aria-label="Static diagram: S and O entangle, then decompose into two relative states joined by a faint overlap bridge">
+        <circle cx="70" cy="100" r="34" fill="none" stroke="var(--violet)" opacity="0.8"/>
+        <text x="70" y="106" text-anchor="middle" fill="var(--violet)" font-size="15">S ↑↓</text>
+        <circle cx="170" cy="100" r="34" fill="none" stroke="var(--cyan)" opacity="0.8"/>
+        <text x="170" y="106" text-anchor="middle" fill="var(--cyan)" font-size="15">O</text>
+        <text x="250" y="105" fill="var(--ink-faint)" font-size="16">→</text>
+        <rect x="300" y="30" width="300" height="58" rx="12" fill="none" stroke="var(--cyan)" opacity="0.7"/>
+        <text x="450" y="65" text-anchor="middle" fill="var(--cyan)" font-size="14">A₁ — O saw ↑ · S is ↑</text>
+        <rect x="300" y="112" width="300" height="58" rx="12" fill="none" stroke="var(--cyan)" opacity="0.5"/>
+        <text x="450" y="147" text-anchor="middle" fill="var(--cyan)" opacity="0.8" font-size="14">A₂ — O saw ↓ · S is ↓</text>
+        <rect x="443" y="88" width="14" height="24" fill="var(--violet)" opacity="0.35"/>
+        <text x="466" y="104" fill="var(--violet)" opacity="0.8" font-size="11">overlap ≠ 0</text>
+      </svg>
+      <figcaption>Static view: measurement entangles S and O; the joint system decomposes into two relative states — O₁ with S↑ and O₂ with S↓ — linked by a residual overlap that decays without ever reaching exactly zero.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <h3>Four properties, made manifest</h3>
+    <p>In 2020, Kuypers and Deutsch reconstructed Everett’s procedure in the Heisenberg picture — the formulation in which the observables evolve and the state stays fixed, the one in which the earlier results about information flow and the structure of the multiverse were obtained. The translation was blocked for decades by genuine conceptual and technical problems, and solving them paid off: the Heisenberg construction makes manifest four properties that Everett’s original formulation leaves hidden. First, <em class="term-branch">locality</em>: splitting happens to particular systems in particular places and spreads no faster than light. A measurement does not slice up the whole multiverse — only the observer changes, becoming correlated with the nearby system; nothing happens to remote systems at all. Second, the multiplicity is inherently <em>approximative</em>: the division into universes is never mathematically exact. The autonomy of the branches depends on records being exactly preserved, and real dynamics only ever approximately preserves them — universes are real, but their boundaries are like the boundaries of a bank of fog: objectively there, perfectly serviceable, and not infinitely precise. Third, the multiplicity originates in <em class="term-ent">entanglement</em> — a specific, physical kind of correlation, not an extra postulate. Fourth, it is connected to <em class="term">locally inaccessible information</em>: information present in the entangled pair yet undetectable by any measurement on either system alone, retrievable only through an interference experiment that brings the branches back into contact.</p>
+    <p>That last point corrects the most common picture of what a “branch” is. An Everett universe is a fully quantum system — with its own algebra of observables, its own capacity for superposition and entanglement, its own hidden information — not a little classical world. The familiar layer of definite, everyday facts is a quasi-classical structure <em>inside</em> an Everett universe, never the whole of it. In the diagram above, that is why the two rows never become perfectly disjoint: the overlap between them decays, and decays, and does not reach zero.</p>
+  </div>
+
+  <div class="chapter-cite">
+    <p>Grounding: S. Kuypers &amp; D. Deutsch, “Everettian Relative States in the Heisenberg Picture” (2020), <a href="https://arxiv.org/abs/2008.02328">arXiv:2008.02328</a> · H. Everett III, “‘Relative State’ Formulation of Quantum Mechanics”, <a href="https://doi.org/10.1103/RevModPhys.29.454">Rev. Mod. Phys. 29, 454 (1957)</a>.</p>
+  </div>
+</section>
+<section class="chapter" id="ch-information-flow" data-chapter="information-flow" data-viz="ref-information-flow">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">12</span>
+    <p class="chapter-eyebrow">Deutsch &amp; Hayden 1999</p>
+    <h2 class="chapter-title">Where the Information Lives</h2>
+  </div>
+  <div class="prose">
+    <p>In 1964, John Bell proved that the coordinated statistics of entangled particles cannot be produced by particles that each carry a complete set of ordinary local instructions fixed in advance. Ever since, his theorem has been almost universally read as proof that quantum physics is <em>nonlocal</em> &mdash; that doing something to one particle somehow instantly affects its distant, entangled partner. Deutsch and Hayden showed that this conclusion is wrong. All information in quantum systems is, despite Bell&rsquo;s theorem, <strong>localized</strong>: every piece of it sits in particular physical systems, in particular places, and measuring a system &mdash; or interacting with it in any other way &mdash; has no effect on distant systems that are dynamically isolated from it, even ones entangled with it.</p>
+    <p>The tool that makes this visible is the Heisenberg picture. Quantum theory can be written down in two equivalent ways: in the Schr&ouml;dinger picture the state changes while the measurable quantities stay fixed; in the Heisenberg picture the observables change while the state stays fixed forever. Done the Heisenberg way, each system carries its own <strong>descriptor</strong> &mdash; B&eacute;dard&rsquo;s word for the evolving observables that track exactly where each piece of information sits at every moment. It never jumps. Descriptors also dissolve an old, false dilemma &mdash; reduced density matrices are local but incomplete; the global wave function is complete but nonlocal &mdash; by being both local <em>and</em> complete: even entangled systems admit a description that splits cleanly into one piece per part.</p>
+    <p>One more idea, and the ledger below will make sense. A qubit carries far more information than the single bit you can read out of it, and the extra information is real but <strong>locally inaccessible</strong>. An entangled pair stores its correlation as a joint property &mdash; present in the pair, readable in neither member alone (the violet bond below belongs to the <em>bond</em>, not to either particle). And once Alice chooses her angle &theta;, all of the information about &theta; is in her particle and nowhere else &mdash; yet every measurement on that particle alone has outcome probabilities completely independent of &theta;. Storing information in correlations is not even uniquely quantum: a one-time-pad cyphertext and its key are, each alone, random-looking bits, and the message lives only in the two together.</p>
+  </div>
+
+  <div class="viz-panel">
+    <div class="viz-stage">
+      <canvas id="if-canvas" role="img" aria-label="Two laboratories separated by a spatial gap, connected only by a classical channel. A steppable diagram traces where each piece of information sits during an EPR experiment and during quantum teleportation."></canvas>
+    </div>
+    <div class="if-panels">
+      <div class="info-ledger" role="status" aria-live="polite">
+        <h4>Where is the information?</h4>
+        <ul id="if-ledger"></ul>
+      </div>
+      <div class="descriptor-compare" id="if-desc" hidden>
+        <h4>Bob&rsquo;s particle &mdash; local description</h4>
+        <div class="desc-cols">
+          <div>
+            <h5>Before Alice measures</h5>
+            <pre id="if-desc-before"></pre>
+          </div>
+          <div>
+            <h5>After Alice measures</h5>
+            <pre id="if-desc-after"></pre>
+          </div>
+        </div>
+        <p class="desc-verdict" id="if-desc-verdict"></p>
+      </div>
+    </div>
+    <p class="viz-hint">Step through each scenario with one eye on the ledger &mdash; and, in EPR, on Bob&rsquo;s panel at step&nbsp;3.</p>
+    <div class="viz-controls">
+      <span class="ctl-group" role="group" aria-label="Scenario">
+        <button type="button" id="if-epr" aria-pressed="true">EPR pair</button>
+        <button type="button" id="if-tel" aria-pressed="false">Teleportation</button>
+      </span>
+      <button type="button" id="if-back">&#8592; Back</button>
+      <button type="button" id="if-fwd">Step &#8594;</button>
+      <button type="button" id="if-reset">Reset</button>
+      <span class="step-label" id="if-step" aria-live="polite"></span>
+    </div>
+    <p class="viz-caption">Nothing crosses the gap between the labs except what is drawn crossing it. In EPR, Bob&rsquo;s local description is rendered before and after Alice&rsquo;s measurement and is bit-for-bit identical; in teleportation, the amber quantum information rides <em>inside</em> the two classical bits, locally inaccessible until combined with Bob&rsquo;s half of the entangled pair.</p>
+    <figure class="viz-fallback" hidden>
+      <p>Two laboratories &mdash; Alice&rsquo;s on the left, Bob&rsquo;s on the right &mdash; are separated by a gap crossed only by a classical channel. In the EPR scenario, an entangled pair is created together (a violet bond marks correlation information present in the pair but readable in neither particle alone), the particles are separated to the labs, and Alice measures hers: Bob&rsquo;s particle&rsquo;s local description before and after her measurement is bit-for-bit identical. The correlation appears only when Alice&rsquo;s record is physically carried to Bob and compared with his. In the teleportation scenario, the quantum information &theta; travels from Alice to Bob inside two ordinary classical bits &mdash; unreadable en route &mdash; and is recovered only when combined with Bob&rsquo;s half of the entangled pair. A ledger states where every piece of information sits at each step.</p>
+      <figcaption>Static description: the interactive information-flow diagram could not be started in this browser.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <p>Watch closely, then, what Alice&rsquo;s measurement does to Bob&rsquo;s particle: <em>nothing</em>. Its descriptor is unchanged &mdash; no expectation value, no outcome probability, nothing measurable at Bob&rsquo;s lab differs by so much as a bit. The famous correlation, with its cos&sup2;(&frac12;(&theta;&minus;&phi;)) dependence on both angles, appears only at the final step, when Alice&rsquo;s record &mdash; an ordinary, stable, copyable bit &mdash; is physically carried to Bob and the two records are compared. The information about her setting rode along inside a physical object moving at ordinary speed through ordinary space. Nothing jumped.</p>
+    <p>Teleportation, traced the same way, is more startling still. The quantum information &mdash; the continuous angle &theta;, in all its detail &mdash; travels from Alice to Bob <em>inside the two classical bits</em> produced by her joint measurement. It is locally inaccessible en route: intercept the bits and measure them as often as you like &mdash; you learn nothing about &theta; and disturb nothing; the message even survives decoherence. This inverts the usual story. Bob&rsquo;s entanglement is not a mysterious channel through which the state slips &mdash; it is the <em>key</em>; the classical-looking message is the cyphertext carrying the actual cargo, and Bob&rsquo;s half of the pair unlocks it. Quantum information can be locally readable but fragile, or rugged and decoherence-proof but locally unreadable &mdash; and the rugged form is exactly the unreadable form.</p>
+    <p>What, then, does Bell&rsquo;s theorem actually rule out? Its proof assumes, in its very first step, that each measurement has a single actual outcome &mdash; a single-valued random variable at each lab. That is the premise the explicit local account refutes, not locality: no such variables occur in the Heisenberg description. All of the possible outcomes of a measurement really occur, and the appearance of a single random result is how that reality looks from inside &mdash; this is the door through which the multiverse enters. Bell&rsquo;s theorem rules out local <em>hidden variables</em>, which are only one way locality can be realized; it says nothing against locality itself. Nor does the verdict rest on one formalism: Brassard and Raymond-Robichaud&rsquo;s &ldquo;parallel lives&rdquo; model reaches the same conclusion by an independent, fully local-realistic route.</p>
+  </div>
+
+  <div class="chapter-cite">
+    David Deutsch &amp; Patrick Hayden, &ldquo;Information Flow in Entangled Quantum Systems&rdquo; (1999), <a href="https://arxiv.org/abs/quant-ph/9906007">arXiv:quant-ph/9906007</a> &middot; Charles Alexandre B&eacute;dard, &ldquo;The ABC of Deutsch&ndash;Hayden Descriptors&rdquo; (2021), <a href="https://arxiv.org/abs/2012.11189">arXiv:2012.11189</a> &middot; Gilles Brassard &amp; Paul Raymond-Robichaud, &ldquo;Parallel Lives: A Local-Realistic Interpretation of &lsquo;Nonlocal&rsquo; Boxes&rdquo; (2019), <a href="https://arxiv.org/abs/1709.10016">arXiv:1709.10016</a>.
+  </div>
+</section>
+<section class="chapter" id="ch-foliation" data-chapter="foliation" data-viz="ref-foliation">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">13</span>
+    <p class="chapter-eyebrow">Deutsch 2001</p>
+    <h2 class="chapter-title">Slicing the Multiverse</h2>
+  </div>
+  <div class="prose">
+    <p>Suppose the multiverse is real — quantum theory taken literally, as physical reality. Deutsch opens the 2001 paper with three observations showing it cannot be a mere stack of parallel classical worlds. First, the elements of a mere collection would be truly parallel — never meeting, never affecting one another — and so could not exhibit <em class="term-ent">quantum interference</em>. But interference is real and observed; the universes cannot be entirely walled off from each other. Second, a universe is a global construct, yet quantum interactions are <em>local</em>: it must in the first instance be local systems — qubits, instruments, observers — that multiply when outcomes multiply, and that multiplicity must propagate outward across the multiverse no faster than light. Third, the arena of quantum states, Hilbert space, provides <em>infinitely many</em> ways of slicing the multiverse into universes — one for each choice of basis, each a different menu of alternatives to describe things by.</p>
+
+    <p>That third observation is where the paper borrows an image from relativity. A four-dimensional spacetime can be sliced into a stack of three-dimensional spaces, each representing the whole of space at one moment. Such a slicing is called a <em class="term">foliation</em> — separating something into leaves, like a book — and relativity famously says that no single foliation is the right one, yet the spacetime they all slice up is one objective thing. The multiverse, Deutsch argues, is like that: one objective quantum reality, admitting many decompositions into universes, none of them privileged.</p>
+
+    <p>But not every slicing is a good one, and the criterion is not a matter of taste — it is a matter of where the information goes. A physical system, in the paper's working definition, is anything in which information can be stored and later retrieved; and a system is straightforwardly identifiable over time when it is <em class="term-branch">causally autonomous</em> — when its evolution depends on nothing outside itself. The branches of a classical ensemble have exactly this property: they cannot split or join, their number is conserved, and none of them affects the others, so each branch persists, can be followed, and qualifies as a physical system in its own right. <strong>That is what a universe is: a causally autonomous flow of information within the multiverse.</strong></p>
+
+    <p>Slice against the grain and the “universes” you have defined fail to stay themselves. Information flows across the grouping immediately downstream of wherever you drew it; the pieces exchange influence, have no identity from one moment to the next, and so are not universes at all. Deutsch shows this is not a defect of description but a fact about the structure: during fully quantum motion — inside a quantum computation, for instance — the multiverse simply does not consist of universes. And the same analysis says why our familiar quasi-classical worlds nevertheless span all of spacetime: the environment of every ordinary object ceaselessly copies out its classical degrees of freedom — decoherence — and that constant copying is precisely the kind of process that leaves the ensemble of parallel classical histories intact, pinning it in place. The universe we perceive is one branch of that decoherence-stabilized ensemble.</p>
+
+    <p>Below is one fixed braid of world-tubes — the multiverse’s information flows. The controls never touch the braid. They only change how it is grouped into universes; some groupings respect the flows, and one, deliberately, does not. That is the paper’s single-sentence abstract made visible: <em>the structure of the multiverse is determined by information flow.</em></p>
+  </div>
+
+  <div class="viz-panel">
+    <div class="viz-stage" data-fol-stage>
+      <span class="fol-axis-label" aria-hidden="true">time &#8594;</span>
+    </div>
+    <p class="viz-hint">Pick a slicing — the geometry never changes, only the coloring into “universes”. Under Slicing C, drag the plane along the time axis: a grouping defined by where the strands are at one moment fails to stay together anywhere else.</p>
+    <div class="viz-controls">
+      <button type="button" data-fol-slice="A" aria-pressed="true">Slicing A &middot; Along the flows</button>
+      <button type="button" data-fol-slice="B" aria-pressed="false">Slicing B &middot; Coarse pairing</button>
+      <button type="button" data-fol-slice="C" aria-pressed="false">Slicing C &middot; By position at the plane</button>
+      <label>Slicing plane
+        <input type="range" data-fol-plane min="0" max="1" step="0.01" value="0.35" aria-label="Slicing plane position along the time axis">
+      </label>
+      <span class="fol-status" data-fol-status role="status">causally autonomous</span>
+    </div>
+    <p class="viz-caption">One objective structure — a braid of world-tube strands flowing left to right in time — under different slicings into universes. Slicings that follow the braid’s families yield groups whose evolution depends on nothing outside themselves (causally autonomous, cyan); slicing by instantaneous position cuts across the grain, and the groups immediately re-mix downstream (not autonomous, violet).</p>
+    <figure class="viz-fallback" hidden>
+      <div class="fol-fallback-art" aria-hidden="true"></div>
+      <figcaption>Static impression of the scene: a horizontal braided bundle of world-tube strands. In a good slicing the strands resolve into cleanly separated cyan families; in a bad slicing the same strands, regrouped by momentary position, interleave and bleed violet where the groups exchange. Interactive 3D requires WebGL, which is unavailable here.</figcaption>
+    </figure>
+  </div>
+
+  <div class="chapter-cite">
+    Source: David Deutsch, “The Structure of the Multiverse” (2001), <a href="https://arxiv.org/abs/quant-ph/0104033" rel="external">arXiv:quant-ph/0104033</a> — the three introductory observations, the foliation analogy, causal autonomy as the criterion for universes, and decoherence as what pins the ensemble of quasi-classical universes in place.
+  </div>
+</section>
+<section class="chapter" id="ch-error-correction" data-chapter="error-correction" data-viz="ref-error-correction">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">14</span>
+    <p class="chapter-eyebrow">How histories stay histories</p>
+    <h2 class="chapter-title">Error Correction</h2>
+  </div>
+  <div class="prose">
+    <p>The chapter on relative states ended with a warning label: the split into universes is never exact. This one asks the opposite question — if branches are approximate, why are they so stubbornly <em>stable</em>? Why do histories stay histories? In the Kuypers–Deutsch analysis the answer is stated with unusual precision: the universes persist exactly as long as the entanglement-borne <em class="term">record</em> of the measured value persists, and not a moment longer. A gate that erases the measurer’s copy of the outcome — undoing the measurement — merges the universes back together. That, in fact, is what an interference experiment is.</p>
+    <p>So the stability of a history is the stability of its records. And here standard decoherence physics adds the decisive observation: record-making is not a delicate laboratory act; it is promiscuous. When an event happens — a photon takes the left slit, say — information about it is copied, uninvited, into whatever the system touches: photons that scattered off it, air molecules it nudged, the retina that absorbed it. Within moments the environment holds not one record but an enormous redundancy of them.</p>
+    <div class="aside ec-honesty"><strong>Honesty note.</strong> This redundancy-and-records framing is a standard-physics complement to the four papers this site is built on — it is not a claim those papers make. What the papers do claim is the previous chapter’s point: Everettian multiplicity is approximate, never exact (Kuypers–Deutsch), and that is why the door between histories never closes entirely.</div>
+  </div>
+
+  <div class="viz-panel">
+    <div class="viz-stage" role="group" aria-label="Interactive model: an event copied into two hundred environmental records, with adjustable noise and a consensus meter">
+      <canvas class="ec-canvas" role="img" aria-label="An amber event at the center of a field of cyan environment systems; records propagate outward, noise corrupts them, and a consensus meter shows whether the history is still inferable"></canvas>
+    </div>
+    <p class="viz-hint">Press “Make records”, then inject noise and push the slider past ~60% to watch the consensus fail and the histories re-mix.</p>
+    <div class="viz-controls">
+      <button type="button" class="ec-record">Make records</button>
+      <button type="button" class="ec-noise" disabled>Inject noise</button>
+      <label for="ec-noise-slider">noise level
+        <input type="range" id="ec-noise-slider" class="ec-slider" min="0" max="100" step="1" value="35">
+        <span class="ec-slider-val">35%</span>
+      </label>
+      <button type="button" class="ec-reset">Reset</button>
+      <span class="ec-flex-gap" aria-hidden="true"></span>
+      <span class="ec-readout">consensus: —</span>
+    </div>
+    <p class="ec-status" aria-live="polite">No records yet — the event has happened, but nothing else knows it.</p>
+    <p class="viz-caption">Amber marks are copies of one event — “the photon took the left slit” — written into ~200 environment systems. The meter shows how confidently a majority of surviving records reconstructs the history; only when the distinguishing records are nearly all gone does the violet re-mixing between the two alternatives appear.</p>
+    <figure class="viz-fallback" hidden>
+      <svg viewBox="0 0 640 200" role="img" aria-label="Static diagram: an amber event surrounded by environment systems holding amber record marks; a consensus meter reads full">
+        <circle cx="220" cy="100" r="16" fill="var(--amber)" opacity="0.85"/>
+        <text x="220" y="150" text-anchor="middle" fill="var(--ink-faint)" font-size="12">the event</text>
+        <g fill="var(--cyan)" opacity="0.8">
+          <circle cx="150" cy="60" r="5"/><circle cx="290" cy="55" r="5"/><circle cx="130" cy="120" r="5"/>
+          <circle cx="300" cy="130" r="5"/><circle cx="220" cy="40" r="5"/><circle cx="180" cy="160" r="5"/>
+          <circle cx="350" cy="90" r="5"/><circle cx="90" cy="90" r="5"/>
+        </g>
+        <g fill="var(--amber)">
+          <circle cx="150" cy="60" r="2"/><circle cx="290" cy="55" r="2"/><circle cx="130" cy="120" r="2"/>
+          <circle cx="300" cy="130" r="2"/><circle cx="220" cy="40" r="2"/><circle cx="180" cy="160" r="2"/>
+          <circle cx="350" cy="90" r="2"/><circle cx="90" cy="90" r="2"/>
+        </g>
+        <rect x="520" y="40" width="16" height="120" rx="6" fill="none" stroke="var(--ink-faint)"/>
+        <rect x="522" y="42" width="12" height="116" rx="5" fill="var(--amber)" opacity="0.8"/>
+        <text x="528" y="180" text-anchor="middle" fill="var(--ink-faint)" font-size="11">consensus</text>
+      </svg>
+      <figcaption>Static view: decoherence copies the event into many environment systems (amber marks in cyan dots). While enough records survive, the majority reconstruction of the history stays perfect; destroying nearly all of them would let the alternative histories interfere again.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <h3>Redundancy is stability</h3>
+    <p>Redundancy is what turns a record into a history. If the fact of the event is written in hundreds of independent places, corrupting some of them changes nothing that matters: the majority still tells one consistent story, and the past remains perfectly inferable. That is the sense in which a branch is a stable, self-consistent history — its identifying information is stored so redundantly that no local accident can erase it.</p>
+    <p>But push the destruction far enough — in the model above, past the point where the surviving records no longer outvote the corrupted ones — and something more interesting than mere ignorance happens. It is the records distinguishing <em>photon went left</em> from <em>photon went right</em> that keep those alternatives dynamically independent of each other. Destroy or recohere <em>all</em> of them and the distinctness of the branches themselves is undone: the previously separate alternatives can interfere again, exactly as the record-erasing gate in the Kuypers–Deutsch model shows in miniature. For a macroscopic event the records are so many and so widely scattered that undoing them all is a practical impossibility — which is why your past does not flicker. It is not, however, a mathematical impossibility. Histories are held together by information, not by decree.</p>
+  </div>
+
+  <div class="chapter-cite">
+    <p>Grounding: S. Kuypers &amp; D. Deutsch, “Everettian Relative States in the Heisenberg Picture” (2020), <a href="https://arxiv.org/abs/2008.02328">arXiv:2008.02328</a> — approximative multiplicity; universes persist as long as the entanglement-borne record persists. The redundancy/records framing above follows standard decoherence physics and is a complement to, not a claim of, the four papers.</p>
+  </div>
+</section>
+<section class="chapter" id="ch-free-will" data-chapter="free-will" data-viz="ref-free-will">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">15</span>
+    <p class="chapter-eyebrow">An interpretation</p>
+    <h2 class="chapter-title">Freewill</h2>
+  </div>
+  <div class="prose">
+    <div class="aside fw-label" role="note">
+      <strong>An interpretation — not a result</strong>
+      Everything in this chapter builds on the papers’ concepts — differentiation, approximate multiplicity, error-correction — but the thesis it assembles them into is the author’s own, from an essay in progress titled “When a Work of Art Is Yours”. The papers do not assert it.
+    </div>
+    <p>Start with what the physics does say. You are not one history. A person, like any physical system, <em class="term-branch">differentiates</em>: initially fungible instances of you become different as microscopic events — a photon absorbed here, a molecule deflected there — send waves of differentiation spreading outward at finite speed. Most of the differences are unimaginably small, and most never reach the scale of behaviour. But they are there: many versions of you, with slightly different microhistories, all equally real.</p>
+    <p>Two more ingredients come from the earlier chapters. The branch structure those versions live in is coarse-grained and <em>approximate</em> — Kuypers and Deutsch’s fog-bank boundaries, never mathematically exact — so “the same person, doing the same thing” is a coarse-grained statement, and a perfectly legitimate one. And a history holds together exactly as long as its records do: the previous chapter’s error-correction logic, by which redundant information keeps a branch one stable, self-consistent story.</p>
+  </div>
+
+  <div class="viz-panel">
+    <div class="viz-stage" role="group" aria-label="Interactive fan of person-versions: they differentiate, then error-correct toward a chosen number of decisions in a shaded choice band">
+      <canvas class="fw-canvas" role="img" aria-label="Many cyan version-strands fan out from one person and, at staggered times, error-correct toward decision points on the right; one decision is free will (amber), a few are competing clusters, many are noise"></canvas>
+    </div>
+    <p class="viz-hint">Choose how many decisions the versions settle on — <strong>1</strong> is free will (a new authored decision), a few are competing clusters, <strong>Noise</strong> is every version deciding differently. Drag self-correction for how tightly they converge; Replay re-runs it.</p>
+    <div class="viz-controls">
+      <span class="ctl-group" role="group" aria-label="Number of decisions">
+        <button type="button" class="fw-k" data-k="1" aria-pressed="true">1 · free will</button>
+        <button type="button" class="fw-k" data-k="2" aria-pressed="false">2</button>
+        <button type="button" class="fw-k" data-k="3" aria-pressed="false">3</button>
+        <button type="button" class="fw-k" data-k="0" aria-pressed="false">Noise</button>
+      </span>
+      <label for="fw-correction">self-correction
+        <input type="range" id="fw-correction" class="fw-slider" min="0" max="100" step="1" value="100">
+        <span class="fw-slider-val">1.00</span>
+      </label>
+      <button type="button" class="fw-replay">Replay</button>
+    </div>
+    <p class="viz-caption">One person&rsquo;s versions differentiate — fan out — and then, at their own staggered moments, error-correct toward the decisions in the shaded <em>choice</em> band on the right. Converge on a single <em>new</em> decision and that authored outcome is free will (amber); settle into two or three clusters and no one decision is yours; without self-correction every version decides differently — noise. The re-convergence (violet resolving through cyan, with an amber record-glow) is the previous section&rsquo;s error-correction applied to a person&rsquo;s own behaviour.</p>
+    <figure class="viz-fallback" hidden>
+      <svg viewBox="0 0 640 200" role="img" aria-label="Static diagram: strands fan out from one point; the upper set re-converges to a single line, the lower set stays scattered">
+        <g stroke="var(--cyan)" fill="none" opacity="0.7">
+          <path d="M20,60 C120,20 320,15 620,55"/>
+          <path d="M20,60 C120,40 320,30 620,57"/>
+          <path d="M20,60 C120,60 320,55 620,59"/>
+          <path d="M20,60 C120,80 320,85 620,61"/>
+          <path d="M20,60 C120,100 320,100 620,63"/>
+        </g>
+        <circle cx="620" cy="59" r="4" fill="var(--cyan)"/>
+        <text x="614" y="42" text-anchor="end" fill="var(--cyan)" font-size="12">choice — one act</text>
+        <g stroke="var(--cyan)" fill="none" opacity="0.35">
+          <path d="M20,150 C120,110 320,105 620,110"/>
+          <path d="M20,150 C120,130 320,125 620,135"/>
+          <path d="M20,150 C120,150 320,150 620,158"/>
+          <path d="M20,150 C120,170 320,175 620,178"/>
+          <path d="M20,150 C120,190 320,192 620,195"/>
+        </g>
+        <text x="614" y="126" text-anchor="end" fill="var(--ink-faint)" font-size="12">noise — scatter</text>
+      </svg>
+      <figcaption>Static view: person-histories fan out through differentiation. In the choice regime they error-correct back to the same act; in the noise regime they stay scattered and no act is authored.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <p>Now the interpretive step. Watch the fan of your versions across a stretch of time in which a decision is made. In one regime — call it <em>noise</em> — the versions scatter: tiny perturbations amplify, different versions drift into different acts, and nothing at the coarse grain deserves to be called a decision at all; whatever happens merely happens <em>to</em> you. In the other regime the versions fan out exactly as before, and then re-converge: perturbation after perturbation is corrected back, the way redundant records correct corrupted ones, until many — in the limit, all — of your versions arrive at the same act. The act sits at the narrow end of a funnel that your own self-correction built.</p>
+    <p>That convergence is the proposed criterion. A choice is <em>yours</em> when your differentiated versions error-correct back to the same behaviour, and when that behaviour cannot be found in, or explained by, anything other than you — not the perturbations, which pushed in every direction and cancelled out; not the coarse environment, which was the same for scatter and convergence alike. The regularity is genuinely new, created by the person it converges through, the way a work of art is its maker’s: not uncaused, but unfindable anywhere except in its author. On this reading, free will is not an exemption from physics; it is a particular, demanding pattern within it — differentiation, then reconvergence — visible only at the multiverse’s coarse grain.</p>
+    <p>To be explicit one last time: the papers supply differentiation, approximate multiplicity, and the record-keeping that stabilises histories. The criterion — that authorship is convergence which only you explain — is the author’s, built on those parts, and should be judged as interpretation, not as their claim.</p>
+  </div>
+
+  <div class="chapter-cite">
+    <p>An interpretation building on: S. Kuypers &amp; D. Deutsch, “Everettian Relative States in the Heisenberg Picture” (2020), <a href="https://arxiv.org/abs/2008.02328">arXiv:2008.02328</a> · D. Deutsch, <em>The Beginning of Infinity</em>, ch. 11, “The Multiverse” · the author’s essay “When a Work of Art Is Yours” (working title, unpublished).</p>
+  </div>
+</section>
+
+  <div class="page-intro">
+<div class="bp-closing">
+          <p>That is the whole argument in outline. For the real thing &mdash; the theorems, the descriptors and the
+            proofs behind each idea here &mdash; read the three papers:
+            <a href="information-flow.html">Information Flow in Entangled Quantum Systems</a>,
+            <a href="structure-of-multiverse.html">The Structure of the Multiverse</a>, and
+            <a href="relative-states.html">Everettian Relative States in the Heisenberg Picture</a>. New to the
+            machinery? Start with the <a href="foundations.html">Foundations</a>.</p>
+        </div>
+  </div>
+</main>
+
+<nav class="progress-nav" id="progress-nav" aria-label="Sections"></nav>
+
+<footer class="site-footer">
+  <p>The Multiverse &mdash; full plain-language texts with interactive figures. Everything on this site is served locally; no network access is required.</p>
+</footer>
+
+</body>
+</html>

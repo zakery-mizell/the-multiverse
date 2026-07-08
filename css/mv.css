@@ -1,0 +1,310 @@
+/* mv.css — page-specific styles for structure-of-multiverse.html only.
+   Linked ONLY from that page. Uses the shared design tokens from site.css and
+   the reference DESIGN DNA: dark radial surfaces, THREE fixed-meaning accents
+   (--amber = information/records, --cyan = branches/universes/active,
+   --violet = interference/entanglement), hairlines + additive glow, NO
+   box-shadows.  All colour comes from tokens — nothing is hard-coded here. */
+
+/* ---------- the instrument: stage surface ---------- */
+.viz-panel .viz-stage {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--bg-2) 0%, var(--bg-1) 55%, var(--bg-0) 100%);
+  overflow: hidden;
+}
+.viz-panel .viz-stage svg { display: block; width: 100%; height: auto; }
+
+/* ---------- apparatus stack (controls + notes + proofs + callouts) ---------- */
+.viz-apparatus { display: flex; flex-direction: column; }
+
+/* ---------- controls row (complements site.css .viz-controls) ---------- */
+.viz-controls .ctl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+.viz-controls .ctl-label { color: var(--ink-faint); }
+
+.viz-btn {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.32rem 0.72rem;
+  cursor: pointer;
+  transition: border-color 200ms ease, background 200ms ease, color 200ms ease;
+}
+.viz-btn:hover { border-color: var(--cyan-border); }
+.viz-btn[aria-pressed="true"] {
+  border-color: var(--cyan-border);
+  background: var(--cyan-wash);
+  color: var(--cyan);
+}
+.viz-btn:disabled { opacity: 0.4; cursor: default; }
+.viz-btn:focus-visible { outline: 2px solid var(--cyan-border); outline-offset: 2px; }
+
+/* segmented button group: fused borders */
+.ctl-seg { display: inline-flex; }
+.ctl-seg .viz-btn { border-radius: 0; margin-left: -1px; }
+.ctl-seg .viz-btn:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.ctl-seg .viz-btn:last-child { border-radius: 0 6px 6px 0; }
+
+.viz-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11rem;
+  max-width: 40vw;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--edge-strong);
+  outline: none;
+  cursor: pointer;
+  accent-color: var(--cyan);
+}
+.viz-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: var(--cyan);
+  border: 2px solid var(--bg-1);
+}
+.viz-slider::-moz-range-thumb {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--cyan);
+  border: 2px solid var(--bg-1);
+}
+
+/* ---------- live readouts (kit.makeReadout + legacy .viz-readout) ---------- */
+.viz-readout,
+.live-readout {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+  background: var(--bg-inset);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.24rem 0.55rem;
+  white-space: nowrap;
+}
+.live-readout .readout-label { color: var(--ink-faint); }
+.live-readout .readout-value { color: var(--amber); }
+.readout-value { font-variant-numeric: tabular-nums; }
+
+/* ---------- state badges (kit.makeBadge) ---------- */
+.badge {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--badge-c, var(--cyan));
+  color: var(--badge-c, var(--cyan));
+  background: var(--badge-wash, var(--cyan-wash));
+  transition: color 300ms ease, border-color 300ms ease, background 300ms ease;
+}
+.badge--info    { --badge-c: var(--amber);  --badge-wash: var(--amber-wash); }
+.badge--branch  { --badge-c: var(--cyan);   --badge-wash: var(--cyan-wash); }
+.badge--entangle{ --badge-c: var(--violet); --badge-wash: var(--violet-wash); }
+
+/* ---------- interpretation callout (kit.makeCallout) ---------- */
+.callout {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-dim);
+  border-left: 3px solid var(--callout-c, var(--violet));
+  background: var(--callout-wash, var(--violet-wash));
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 0.6rem 0.85rem;
+  margin: var(--space-2) 0 0;
+}
+.callout .callout-label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--callout-c, var(--violet));
+  margin-bottom: 0.3rem;
+}
+
+/* ---------- provable "money shot" diff panel (kit.diffChars) ---------- */
+.diff-panel {
+  margin-top: var(--space-2);
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-inset);
+}
+.diff-row { color: var(--ink-dim); }
+.diff-verdict { margin: 0.6em 0 0; }
+
+/* ---------- semantic legend chips ---------- */
+.mv-legend {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 0.2rem 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  color: var(--ink-dim);
+  margin: 0;
+}
+.mv-legend-chip {
+  display: inline-block;
+  width: 0.62rem; height: 0.62rem;
+  border-radius: 2px;
+  vertical-align: -1px;
+  background: var(--chip, var(--ink-faint));
+}
+.mv-legend--info { --chip: var(--amber); }
+.mv-legend--branch { --chip: var(--cyan); }
+.mv-legend--entangle { --chip: var(--violet); }
+.mv-legend-gap { display: inline-block; width: 0.6rem; }
+
+/* ---------- notes (secondary caption line for live narration) ---------- */
+.viz-note {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-dim);
+  margin: var(--space-2) 0 0;
+  max-width: var(--measure);
+  min-height: 1.2em;
+}
+.viz-note strong { color: var(--ink); }
+.viz-note .ok { color: var(--cyan); }
+.viz-note .bad { color: var(--bad); }
+.viz-note .info { color: var(--amber); }
+
+/* ---------- SVG text defaults inside mv panels ---------- */
+.viz-panel svg text { font-family: var(--font-ui); fill: var(--ink-dim); }
+.viz-panel svg .axis-label { font-size: 12px; fill: var(--ink-dim); font-style: italic; }
+.viz-panel svg .tick-label { font-size: 10px; fill: var(--ink-faint); }
+.viz-panel svg .bin-label  { font-family: var(--font-mono); font-size: 7px; fill: var(--ink-faint); }
+.viz-panel svg .band-label { font-size: 12px; font-style: italic; fill: var(--ink-dim); }
+.viz-panel svg .region-title { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.viz-panel svg .region-sub { font-size: 10px; fill: var(--ink-dim); }
+
+/* ---------- fungibility aid (mv-fungible) ---------- */
+.fungible-stage {
+  position: relative;
+  height: 16rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: radial-gradient(120% 90% at 50% 0%, var(--bg-2) 0%, var(--bg-1) 55%, var(--bg-0) 100%);
+  overflow: hidden;
+}
+.fungible-token {
+  position: absolute;
+  width: 3.1rem; height: 2.1rem;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--tok, var(--cyan)) 65%, transparent);
+  background: color-mix(in srgb, var(--tok, var(--cyan)) 16%, var(--bg-2));
+  color: var(--tok, var(--ink));
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 700ms cubic-bezier(.45,.05,.35,1);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fungible-token { transition: none; }
+}
+.fungible-hull {
+  position: absolute;
+  border: 1.5px dashed color-mix(in srgb, var(--tok, var(--cyan)) 70%, transparent);
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  pointer-events: none;
+}
+.fungible-hull.show { opacity: 1; }
+.fungible-hull .hull-tag {
+  position: absolute;
+  top: -0.78rem; left: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  color: var(--tok, var(--ink-dim));
+  background: var(--bg-1);
+  padding: 0 0.3rem;
+}
+
+/* ---------- info-flow map ---------- */
+.viz-panel svg .flow-region { cursor: pointer; }
+.viz-panel svg .flow-region rect { transition: filter 150ms ease; }
+.viz-panel svg .flow-region:hover rect,
+.viz-panel svg .flow-region.active rect { filter: brightness(1.32); }
+.viz-panel svg .flow-region:focus-visible { outline: none; }
+.viz-panel svg .flow-region:focus-visible rect { filter: brightness(1.32); }
+
+/* ---------- 3D branching scene (mv-branching3d) ---------- */
+.viz-panel[data-viz="mv-branching3d"] .viz-stage {
+  position: relative;
+  height: 60vw;
+  min-height: 340px;
+  max-height: 480px;
+  padding: 0;
+}
+.mv3d-legend {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  pointer-events: none;
+}
+.mv3d-legend .mv3d-phase { white-space: nowrap; }
+.mv3d-legend .mv3d-phase::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem; height: 0.55rem;
+  border-radius: 2px;
+  margin-right: 0.3rem;
+  vertical-align: baseline;
+  background: var(--cyan);
+}
+.mv3d-legend .mv3d-phase--q1::before { background: var(--violet); }
+.mv3d-legend .mv3d-phase--c::before  { background: var(--cyan); }
+.mv3d-legend .mv3d-phase--q2::before { background: var(--violet); }
+.mv3d-badge {
+  position: absolute;
+  bottom: 0.7rem; left: 0.7rem;
+  z-index: 2;
+}
+.mv3d-axis {
+  position: absolute;
+  bottom: 0.7rem; right: 0.9rem;
+  z-index: 2;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+/* keep wide formula blocks scrollable on narrow screens */
+.formula-block .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+
+@media (max-width: 640px) {
+  .viz-slider { width: 8rem; }
+  .fungible-stage { height: 18rem; }
+  .viz-controls .ctl-group { flex-wrap: wrap; white-space: normal; }
+}

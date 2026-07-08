@@ -1,0 +1,224 @@
+/* Compare-with-original: side-by-side original PDF pane with two-way linking.
+ * Loaded only on paper pages that have data (dh / mv / rs). Uses the shared
+ * palette + DNA (hairlines, additive glow, semantic accents; no box-shadows).
+ *
+ * Semantics:  cyan  = the actively-linked passage (matches "active" elsewhere)
+ *             amber = information/records — the original-text highlight blocks
+ */
+
+:root {
+  --pdfc-w: min(46vw, 660px);
+}
+
+/* ---------- Floating toggle ---------- */
+.pdfc-toggle {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
+  padding: 0.62rem 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  background: var(--bg-2);
+  border: 1px solid var(--cyan-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.pdfc-toggle:hover {
+  color: #fff;
+  background: var(--cyan-wash);
+  box-shadow: 0 0 0 1px var(--cyan-border), 0 0 22px -6px var(--cyan);
+}
+.pdfc-toggle .pdfc-ico {
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--cyan);
+}
+body.pdfc-open .pdfc-toggle { display: none; }
+
+/* ---------- The pane ---------- */
+.pdfc-pane {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--pdfc-w);
+  height: 100vh;
+  height: 100dvh;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-1);
+  border-left: 1px solid var(--edge-strong);
+  transform: translateX(101%);
+  transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+body.pdfc-open .pdfc-pane { transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .pdfc-pane { transition: none; }
+}
+
+/* On desktop, shrink the page so nothing hides behind the pane. The sticky nav
+ * is in normal flow, so this padding also keeps it clear of the pane. */
+@media (min-width: 921px) {
+  body.pdfc-open { padding-right: var(--pdfc-w); }
+}
+
+.pdfc-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--edge);
+  background: linear-gradient(var(--bg-2), var(--bg-1));
+}
+.pdfc-head .pdfc-titles { min-width: 0; flex: 1 1 auto; }
+.pdfc-head .pdfc-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.pdfc-head .pdfc-doc {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pdfc-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45ch;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  color: var(--ink-dim);
+  cursor: pointer;
+  user-select: none;
+}
+.pdfc-follow input { accent-color: var(--cyan); cursor: pointer; }
+.pdfc-close {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--ink-dim);
+  background: transparent;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.pdfc-close:hover { color: var(--ink); border-color: var(--cyan-border); }
+
+.pdfc-hint {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.9rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  border-bottom: 1px solid var(--edge);
+}
+
+.pdfc-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.9rem;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdfc-scroll { scroll-behavior: auto; }
+}
+
+/* ---------- Page frames ---------- */
+.pdfc-page {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--pdfc-ar, 1240 / 1755);
+  margin: 0 auto 0.9rem;
+  background: #fff;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: crosshair;
+}
+.pdfc-page > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pdfc-pagenum {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  color: #9aa;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0 0.4ch;
+  border-radius: 3px;
+  pointer-events: none;
+}
+.pdfc-ov {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Highlight blocks drawn over original text lines (amber = information). */
+.pdfc-hl {
+  position: absolute;
+  background: rgba(255, 195, 107, 0.30);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 195, 107, 0.55);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.pdfc-hl.on { opacity: 1; }
+/* A brief pulse when a passage is jumped to. */
+@keyframes pdfc-pulse {
+  0%   { background: rgba(111, 211, 255, 0.55); box-shadow: 0 0 0 2px rgba(111,211,255,0.8); }
+  100% { background: rgba(255, 195, 107, 0.30); box-shadow: 0 0 0 1px rgba(255,195,107,0.55); }
+}
+.pdfc-hl.pulse { animation: pdfc-pulse 0.9s ease-out; }
+
+/* ---------- Prose-side link state ---------- */
+.paper .para,
+.paper h1,
+.paper h2,
+.paper h3 { scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
+
+body.pdfc-open .paper [id].pdfc-linkable {
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+body.pdfc-open .paper [id].pdfc-linkable:hover {
+  background: var(--cyan-wash);
+  box-shadow: -0.7rem 0 0 var(--cyan-wash);
+}
+.paper [id].pdfc-active-src {
+  background: var(--cyan-wash);
+  box-shadow: inset 3px 0 0 var(--cyan), -0.7rem 0 0 var(--cyan-wash);
+  border-radius: 2px;
+}
+
+/* ---------- Mobile: full-screen overlay ---------- */
+@media (max-width: 920px) {
+  :root { --pdfc-w: 100vw; }
+  .pdfc-pane { border-left: none; }
+}

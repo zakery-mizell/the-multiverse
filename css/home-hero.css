@@ -1,0 +1,156 @@
+/* Home hero — ported verbatim from the reference "Structure of the Multiverse"
+ * site so the opening shot matches exactly. Loaded only on index.html, after
+ * site.css, so its .hero rules win over the generic ones on this page.
+ *
+ * The reference spacing/size tokens differ from v2's scale, so they are scoped
+ * to .hero here (as --hs-*) to preserve the original proportions. Colour and
+ * font tokens are identical to v2's, so those are used directly. */
+
+.hero {
+  --hs-1: 0.5rem;
+  --hs-2: 1rem;
+  --hs-3: 2rem;
+  --hs-4: 4rem;
+  --hs-small: 0.875rem;
+
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 10%, var(--bg-1) 0%, var(--bg-0) 70%);
+}
+
+.hero-scene, .hero-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: var(--hs-4) var(--hs-3);
+  max-width: 56rem;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: var(--hs-2);
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 9vw, 6.5rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  background: linear-gradient(115deg, var(--ink) 55%, var(--cyan) 85%, var(--violet) 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.hero-thesis {
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  color: var(--ink-dim);
+  margin: var(--hs-3) auto 0.4em;
+  max-width: 34em;
+}
+.hero-thesis em { color: var(--amber); font-style: italic; }
+
+.hero-attrib {
+  font-family: var(--font-ui);
+  font-size: var(--hs-small);
+  color: var(--ink-faint);
+}
+
+.hero-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: var(--hs-4);
+  font-family: var(--font-ui);
+  font-size: var(--hs-small);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.7em 1.4em;
+  transition: color 200ms, border-color 200ms;
+}
+.hero-scroll:hover { color: var(--cyan); border-color: rgba(111, 211, 255, 0.4); }
+.hero-scroll-arrow { animation: hero-bob 2.4s ease-in-out infinite; }
+@keyframes hero-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+.hero-fallback {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 1;
+}
+.hero-fallback-art {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 45% at 30% 60%, rgba(111, 211, 255, 0.14), transparent 65%),
+    radial-gradient(50% 40% at 70% 40%, rgba(255, 195, 107, 0.12), transparent 65%),
+    radial-gradient(40% 35% at 55% 70%, rgba(180, 140, 255, 0.10), transparent 65%);
+}
+.hero-fallback figcaption {
+  position: absolute;
+  bottom: var(--hs-3);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 40em);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--hs-small);
+  color: var(--ink-faint);
+}
+
+/* Grounding cite — reference styling, extended to list all three papers. */
+.chapter-cite {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  line-height: 1.7;
+}
+.hero-cite {
+  position: absolute;
+  bottom: var(--hs-2);
+  right: var(--hs-3);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.15rem 1.1rem;
+  max-width: min(92vw, 44rem);
+  text-align: right;
+}
+.hero-cite > span { color: var(--ink-faint); }
+.hero-cite a { color: var(--ink-dim); text-decoration: none; white-space: nowrap; }
+.hero-cite a:hover { color: var(--cyan); }
+
+@media (max-width: 640px) {
+  .hero-cite {
+    left: var(--hs-2);
+    right: var(--hs-2);
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-arrow { animation: none; }
+}

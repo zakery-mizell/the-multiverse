@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2305060a%22/%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M7%2016%20H15%22%20stroke%3D%22%23e8eaf2%22/%3E%3Cpath%20d%3D%22M15%2016%20C21%2016%2022%207%2027%206%22%20stroke%3D%22%236fd3ff%22/%3E%3Cpath%20d%3D%22M15%2016%20H27%22%20stroke%3D%22%23ffc36b%22/%3E%3Cpath%20d%3D%22M15%2016%20C21%2016%2022%2025%2027%2026%22%20stroke%3D%22%23b48cff%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2216%22%20r%3D%222.1%22%20fill%3D%22%23ffc36b%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everettian Relative States in the Heisenberg Picture — The Multiverse</title>
+<meta name="description" content="Kuypers & Deutsch 2020: Everett's relative-state construction carried into the Heisenberg picture, where universes and quasi-classical branches emerge locally.">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/rs.css">
+<script defer src="vendor/katex.min.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site">
+  <a class="brand" href="index.html"><span class="spark">&#9670;</span>&nbsp;The Multiverse</a>
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="information-flow.html">Information Flow</a></li>
+    <li><a href="structure-of-multiverse.html">Structure of the Multiverse</a></li>
+    <li><a href="relative-states.html">Relative States</a></li>
+    <li><a href="foundations.html">Foundations</a></li>
+    <li><a href="big-picture.html">Big Picture</a></li>
+  </ul>
+</nav>
+
+<div class="layout">
+  <nav class="toc" aria-label="Paper sections">
+    <p class="toc-title">Sections</p>
+    <!-- gen:toc rs -->
+<ol>
+<li><a href="#rs-s0">Title and Abstract</a></li>
+<li><a href="#rs-s1">Introduction</a></li>
+<li><a href="#rs-s2">Relative States in the Schrodinger Picture</a></li>
+<li><a href="#rs-s3">Quantum Computation in the Heisenberg Picture</a></li>
+<li><a href="#rs-s4">The Heisenberg Relative State Construction</a></li>
+<li><a href="#rs-s5">Everett Universes</a></li>
+<li><a href="#rs-s6">Quasi-Classical Universes</a></li>
+<li><a href="#rs-s7">Conclusions</a></li>
+</ol>
+<!-- /gen:toc rs -->
+  </nav>
+
+  <main class="content">
+    <article class="paper" data-paper="rs">
+      <!-- gen:paper rs -->
+<section class="paper-section" id="rs-s0" data-sec="0">
+<!-- gen:unit rs-0-0 -->
+<header class="paper-head">
+<h1 id="rs-0-0">Everettian Relative States in the Heisenberg Picture</h1>
+<p class="byline">By Samuel Kuypers and David Deutsch, of the Clarendon Laboratory, University of Oxford. September, twenty twenty.</p>
+</header>
+<!-- /gen:unit rs-0-0 -->
+<!-- gen:unit rs-0-abs -->
+<h2 class="abstract-head">Abstract</h2>
+<!-- /gen:unit rs-0-abs -->
+<!-- gen:unit rs-0-1 -->
+<p class="para" id="rs-0-1">The Abstract.</p>
+<!-- /gen:unit rs-0-1 -->
+<!-- gen:unit rs-0-2 -->
+<p class="para" id="rs-0-2">Everett's relative-state construction is the technical core of the many-universes understanding of quantum theory, the procedure by which, after a measurement, the combined system of measurer and measured is decomposed into the several simultaneously existing versions of itself, one for each outcome. That construction has never been satisfactorily expressed in the Heisenberg picture, the formulation in which the observables evolve and the state stays fixed, the formulation in which all the earlier results about information flow and the structure of the multiverse were obtained. What one might have expected to be a straightforward process of translation was impeded by conceptual and technical problems, and those problems are solved here. The result is a construction which, unlike Everett's own construction in the Schrödinger picture, makes four things manifest. It makes manifest the locality of Everettian multiplicity, the fact that splitting happens to particular systems in particular places and spreads no faster than light. It makes manifest the inherently approximative nature of that multiplicity, the fact that the division into universes is never mathematically exact. It makes manifest its origin in certain kinds of entanglement. And it makes manifest its connection with locally inaccessible information, the kind of information, familiar from the earlier work, that is present in a system yet undetectable by any measurement on that system alone. The construction also allows a more precise definition of an Everett universe, and under that definition a universe is a fully quantum system, not a quasi-classical one. Finally, the Everettian decomposition of a quantum state is compared with the foliation of a spacetime, the slicing of spacetime into moments, continuing the comparison drawn in the earlier work on the structure of the multiverse.</p>
+<!-- /gen:unit rs-0-2 -->
+</section>
+
+<section class="paper-section" id="rs-s1" data-sec="1">
+<!-- gen:unit rs-1-0 -->
+<h2 id="rs-1-0"><span class="sec-title">The Introduction</span></h2>
+<!-- /gen:unit rs-1-0 -->
+<!-- gen:unit rs-1-1 -->
+<p class="para" id="rs-1-1">The dynamical evolution of all quantum systems is unitary at all times, except, according to most traditional interpretations of quantum theory, during measurements. Unitary, recall, names the smooth, reversible, information-preserving kind of change that quantum law prescribes. The traditional interpretations carve out one exception to it, the moment of measurement, at which the state is supposed to collapse abruptly onto a single outcome. The arbitrariness, the non-locality, the vagueness, the inelegance, and the anthropocentricity of this supposed exception have caused many misconceptions and confusions, both in theoretical physics and in philosophy. Arbitrary, because nothing in the theory says exactly when or where the exception applies. Non-local, because a collapse would have to happen everywhere at once. Vague, because measurement is never precisely defined. Inelegant, because it bolts a second, incompatible law onto a perfect first one. And anthropocentric, because it appears to give human observers a special role in fundamental physics. All of this persisted despite the work of Hugh Everett, including his relative-state construction, which eliminated the exception entirely.</p>
+<!-- /gen:unit rs-1-1 -->
+<!-- gen:unit rs-1-2 -->
+<p class="para" id="rs-1-2">Everett's primary technical innovation was to analyze quantum measurement processes by treating not only the system being measured, but also the measuring apparatus or instrument, the measurer for short, jointly, as a single unitarily evolving quantum system. As a consequence of that unitarity, when a measurer has measured an observable of another system, both the system and the measurer then exist in multiple instances, such that every possible measurement outcome is observed in reality, but in autonomously evolving parts of reality, parts often called parallel universes. A side note belongs here. Despite the name, an Everettian parallel universe only ever has a finite spatial extent, because the Everettian multiplicity arises from, and spreads through, local interactions, exactly as was argued in the earlier work on the structure of the multiverse.</p>
+<!-- /gen:unit rs-1-2 -->
+<!-- gen:unit rs-1-3 -->
+<p class="para" id="rs-1-3">Everett formulated his construction in the Schrödinger picture, in which the parallel universes are described by autonomously evolving components of the universal state vector, the single quantum state describing everything. But the construction has never been satisfactorily expressed in the Heisenberg picture. This is potentially problematic for Everettian quantum theory. If, for some reason, relative states could not be formulated in the Heisenberg picture, that might indicate that Everettian quantum theory itself is not viable, since the two pictures are supposed to be equivalent and a physical truth ought to be expressible in both. Or, if a successor theory to quantum theory, such as the still-unknown theory of quantum gravity, were to lack a Schrödinger picture altogether, it would then be impossible to construct an Everettian interpretation for that successor theory, and all the traditional problems of the collapse would reappear. The worry about a successor theory is not idle. Dirac, in nineteen sixty five, cast doubt on the universal validity of the Schrödinger picture, arguing that there exist reasonable field theories in the Heisenberg picture which do not allow solutions of the wave equation to represent physical states in the Schrödinger picture. Furthermore, the theory of relative states, whether called by that name or not, is central to all versions of the quantum theory of measurement, because the relative states are where the outcomes of measurements appear explicitly. Whatever one's interpretation, the mathematics of outcomes is the mathematics of relative states, so expressing it in the Heisenberg picture matters to everyone.</p>
+<!-- /gen:unit rs-1-3 -->
+</section>
+
+<section class="paper-section" id="rs-s2" data-sec="2">
+<!-- gen:unit rs-2-0 -->
+<h2 id="rs-2-0"><span class="sec-eyebrow">Section One</span><span class="sec-title">Relative States in the Schrödinger Picture</span></h2>
+<!-- /gen:unit rs-2-0 -->
+<!-- gen:unit rs-2-1 -->
+<p class="para" id="rs-2-1">In the Schrödinger picture, dynamical evolution is described by the motion of the universal state vector in Hilbert space, the abstract arena of quantum states, while the observables are fixed, unchanging mathematical operators. So, in the Schrödinger picture version of the relative-state construction, every possible outcome of the measurement of an observable appears, after the measurement, in a component of the universal state vector, and each such component consists of a product of two factors. One factor is an eigenstate of the measured observable, the state in which the measured quantity has the definite value belonging to that outcome. The other factor is a state of the measurer in which there is a record of that value. When these components do not subsequently undergo quantum interference with one another, the linearity of quantum dynamics, the mathematical property that the evolution of a sum is the sum of the evolutions, ensures that each component evolves independently, exactly as it would if the others were not there. That independence is what entitles each component to be called a universe.</p>
+<!-- /gen:unit rs-2-1 -->
+<!-- gen:unit rs-2-2 -->
+<p class="para" id="rs-2-2">A worked example makes all of this concrete, and the same example will be carried through the entire argument. Consider a model quantum measurement in which a measurer, itself modeled as a simple quantum system and initially in some state called M, measures the computational variable of a qubit, the qubit's z observable, the stored-bit quantity familiar from the earlier work, whose two possible values here are written as one and minus one. The qubit starts in an equal superposition of the two eigenstates of that variable, the perfectly balanced blend of value-one and value-minus-one. At the initial time, the combined system of measurer and qubit is therefore in a state that reads, the measurer in its ready state, alongside the balanced blend of the qubit's two values. The measurement, taking one tick of time, effects the following transformation. The starting state, measurer ready alongside the blend of one and minus one, becomes an equal blend of two products. The first product is, the measurer in a state called M one, alongside the qubit holding the value one. The second product is, the measurer in a state called M minus one, alongside the qubit holding the value minus one.</p>
+<!-- /gen:unit rs-2-2 -->
+<div class="formula-block">
+<p class="formula-label">The model measurement, as a unitary interaction — eq. (1.1)</p>
+<div class="tex tex-display" data-tex="\tfrac{1}{\sqrt2}\,|M\rangle\bigl(|1\rangle + |{-1}\rangle\bigr) \;\xrightarrow{\ \text{measurement}\ }\; \tfrac{1}{\sqrt2}\bigl(|M_1\rangle|1\rangle + |M_{-1}\rangle|{-1}\rangle\bigr)"></div>
+</div>
+<!-- gen:unit rs-2-3 -->
+<p class="para" id="rs-2-3">Here M one and M minus one, which need not be distinct from the original ready state or perpendicular to it, are orthonormal eigenstates of a suitable pointer observable of the measurer. A pointer observable is the quantity that plays the role of the position of a needle on a dial, the measurer's outward record, and orthonormal means the two record states are perfectly distinguishable from each other. The two values of the pointer observable are assigned the meanings, it was a one, and, it was a minus one, respectively. The fact that the two record states are perfectly distinguishable, and that the final state has no cross terms, no component in which the record says one while the qubit holds minus one or the reverse, is a token of the idealized accuracy of the measurement. A perfect measurement never misreports.</p>
+<!-- /gen:unit rs-2-3 -->
+<!-- gen:unit rs-2-4 -->
+<p class="para" id="rs-2-4">Provided there is no subsequent interference between the two components, for instance if either the system or the measurer decoheres, the two instances of the combined system described by those two components will evolve independently from then on. Each instance carries on as if it were the whole world.</p>
+<!-- /gen:unit rs-2-4 -->
+<!-- gen:unit rs-2-5 -->
+<p class="para" id="rs-2-5">The term relative state can be used in three ways, all referring to pieces of this final state. First, the record state M one is the relative state of the measurer, relative to the value one of the qubit's measured observable, and likewise M minus one relative to minus one. Second, the qubit state holding one is the relative state of the qubit, relative to the record value meaning it was a one, and likewise for minus one. Third, the whole product, record-says-one alongside qubit-holding-one, is the relative state of the combined system in which the outcome of the measurement was one, relative to the pair of values together, and likewise for the minus one pair.</p>
+<!-- /gen:unit rs-2-5 -->
+<!-- gen:unit rs-2-6 -->
+<p class="para" id="rs-2-6">Since the measurer measured the qubit's z observable, the two relative states of the combined system are eigenstates of that observable, and each eigenstate has an associated projector, a yes or no observable of the familiar kind. The projector for the value one is one half times the identity plus the z observable, and the projector for the value minus one is one half times the identity minus the z observable, precisely the readout questions from the earlier work, one for each value. A side note for completeness. When several different states share the same measured value, the case called a degenerate eigenvalue, the projector projects onto the whole family of such states, and measurements of that kind are described by a straightforward generalization of this model. Note that the two projectors here add up to the identity, the certain yes. A complete family of projectors summing to the identity is called a projection-valued measure, a phrase worth remembering since it recurs throughout, and it simply means an exhaustive menu of yes or no questions, exactly one of which comes out yes.</p>
+<!-- /gen:unit rs-2-6 -->
+<div class="formula-block">
+<p class="formula-label">The two outcomes' projectors — a projection-valued measure summing to the identity, eq. (1.2)</p>
+<div class="tex tex-display" data-tex="\hat P_{1}(\hat q_z) \;\overset{\text{def}}{=}\; \tfrac12\bigl(\hat 1 + \hat q_z\bigr), \qquad \hat P_{-1}(\hat q_z) \;\overset{\text{def}}{=}\; \tfrac12\bigl(\hat 1 - \hat q_z\bigr), \qquad \hat P_{1} + \hat P_{-1} = \hat 1"></div>
+</div>
+<!-- gen:unit rs-2-7 -->
+<p class="para" id="rs-2-7">The relative states can now be extracted from the final state vector by a simple recipe. Apply the projector for a given outcome to the full state vector, and rescale the result to standard length. Applying the value-one projector to the post-measurement state, and rescaling, yields exactly the product, record-says-one alongside qubit-holding-one. Since the projectors of the menu sum to the identity, the state vector after a quantum measurement can invariably be expressed as a sum of relative states, each multiplied by a complex coefficient. And it is a general feature of Everett's construction that the relative states after any perfect measurement of a computational variable can always be defined by such a projector menu in this manner. A further side note. Imperfect measurements are handled similarly by a generalization called a positive operator valued measure, a menu of gentler operators that likewise sum to the identity.</p>
+<!-- /gen:unit rs-2-7 -->
+<div class="formula-block">
+<p class="formula-label">Extracting a relative state: apply a projector to the full state vector and rescale — eq. (1.3)</p>
+<div class="tex tex-display" data-tex="\frac{\hat P_{1}(\hat q_z)\,|\Psi(t{+}1)\rangle}{\bigl\lvert\,\hat P_{1}(\hat q_z)\,|\Psi(t{+}1)\rangle\,\bigr\rvert} \;=\; |M_1\rangle|1\rangle"></div>
+</div>
+<figure class="viz" id="fig-rs-schrodinger">
+<div class="viz-panel" data-viz="rs-schrodinger-relative"></div>
+<figcaption class="viz-caption"><strong>Interactive 1 — Everett's relative-state construction, in the Schrödinger picture.</strong> Run the model measurement to entangle measurer and qubit into two components (eq. 1.1), then apply a projector of the PVM (eq. 1.2) to the full state vector: it extracts and renormalises the relative state of one outcome (eq. 1.3). Both universes remain; the projector merely selects which one we describe.</figcaption>
+</figure>
+<!-- gen:unit rs-2-8 -->
+<p class="para" id="rs-2-8">Now comes the difficulty that motivates everything in the sections ahead. The projectors have to act on the full state vector of the combined system in order to define the relative states. And in situations where the multiverse consists of more than just one measurer and one measured observable, where there are other systems too, distant galaxies included, the multiverse is again decomposed into relative states by projectors acting on the full state vector of everything. Thus, seemingly, the relative-state construction is non-local. A measurement of one system by another appears to slice up the entire multiverse, instead of only the subsystems that participated in the measurement. Indeed, some authors, for example Vaidman in two thousand two, have been led by this to conclude that an Everett universe must be spatially unbounded, that every split splits everything everywhere. But this is merely a shortcoming of the Schrödinger picture, the same shortcoming exposed in the earlier work on information flow, where the Schrödinger state was found to be a holistic compressed encoding that misrepresents where things are located. As section three will show, the Heisenberg relative-state construction is in every respect local, and its universes are always spatially bounded. Incidentally, this conclusion agrees with Everett's own understanding of his construction. Everett wrote that it is not so much the system which is affected by an observation as the observer, who becomes correlated with the system, and by correlated he meant entangled. Only the observer's state changes, becoming correlated with the nearby system, and thence, naturally, with remote systems too, but nothing happens to the remote systems themselves.</p>
+<!-- /gen:unit rs-2-8 -->
+<figure class="viz" id="fig-rs-nonlocal">
+<div class="viz-panel" data-viz="rs-nonlocal-slice"></div>
+<figcaption class="viz-caption"><strong>Interactive 2 — The Schrödinger picture's false non-locality, and its cure.</strong> Watch the same measurement in each picture. In the Schrödinger picture the projector acts on the state vector of <em>everything</em>, so the description appears to slice the Moon and a distant galaxy in two at once — the defect that led some to think a universe must be spatially unbounded. In the Heisenberg picture only the two systems that actually became entangled are foliated, and the multiplicity spreads outward no faster than light. The non-locality was never in the physics; it was an artefact of the Schrödinger description.</figcaption>
+</figure>
+<!-- gen:unit rs-2-9 -->
+<p class="para" id="rs-2-9">The present task, then, is to formulate Everett's construction within the Heisenberg picture. This is important because, for instance, information flow in quantum systems can only be analyzed transparently in the Heisenberg picture, as the earlier work established. A construction similar to the one given here was created by Horsman and Vedral in two thousand seven. However, they did not draw the conclusion that the Heisenberg relative states are states of fully quantum systems, with their own algebras of observables, identical in structure to those of the original system. Nor did they explain that these systems are always local in space, and are therefore not literally universes. Those two conclusions are exactly what the present construction delivers.</p>
+<!-- /gen:unit rs-2-9 -->
+</section>
+
+<section class="paper-section" id="rs-s3" data-sec="3">
+<!-- gen:unit rs-3-0 -->
+<h2 id="rs-3-0"><span class="sec-eyebrow">Section Two</span><span class="sec-title">Quantum Computation in the Heisenberg Picture</span></h2>
+<!-- /gen:unit rs-3-0 -->
+<!-- gen:unit rs-3-1 -->
+<p class="para" id="rs-3-1">In contrast to the formalism of the Schrödinger picture, the formalism of the Heisenberg picture consists of evolving observables, the q-numbers, together with a fixed state vector, or, in the case of subsystems, a fixed density operator, the standard tool for describing a part of a larger whole. Because of this difference, certain important properties of quantum systems are transparent in the Heisenberg picture but opaque in the Schrödinger picture. In particular, in the Heisenberg picture, the time-varying entities, the Heisenberg observables, are local, and affect each other only locally, just as in classical physics, unlike the time-varying state vector of the Schrödinger picture, which is non-local. This implies that in the Heisenberg picture all physical information is assigned a location, even in entangled systems, as established in the earlier work on information flow.</p>
+<!-- /gen:unit rs-3-1 -->
+<!-- gen:unit rs-3-2 -->
+<p class="para" id="rs-3-2">The Heisenberg relative states will be constructed for a quantum computational network, the technique used throughout the earlier work, which ensures that the results generalize to all quantum systems. This is not because quantum computational networks are the most general kind of system, for a network consists exclusively of qubits. It is because such networks are universal in their capacity to simulate, with arbitrary accuracy, any other physical system, so any result obtained about relative states in these networks must be a general feature of quantum theory.</p>
+<!-- /gen:unit rs-3-2 -->
+<!-- gen:unit rs-3-3 -->
+<p class="para" id="rs-3-3">Accordingly, consider a quantum computational network consisting of some number n of interacting qubits. Following Gottesman, and Deutsch and Hayden, each qubit at the initial time is represented by the triple of its three observables, the x, y, and z components, here given the name the descriptors of the qubit. Descriptor is the word this construction uses, from here on, for the evolving Heisenberg observables that completely describe a system.</p>
+<!-- /gen:unit rs-3-3 -->
+<!-- gen:unit rs-3-4 -->
+<p class="para" id="rs-3-4">The descriptors satisfy the familiar algebraic relations, here written in a compact professional notation. The product of any two components of one qubit's triple equals, if the two components are the same one, the identity, and, if they are different, the imaginary number i times the third component, with a plus or minus sign according to the cyclic order of the three letters. The notation in print uses two standard devices for saying this in one line, the Kronecker delta, a symbol equal to one when its two indices match and zero otherwise, and the epsilon symbol, equal to plus one or minus one according to whether its three indices are an even or odd shuffling of x, y, z, and zero if any repeat. The same line uses the Einstein summation convention, the convention that an index letter appearing twice in a product is automatically summed over all its values. None of this machinery says anything new. It is the spin multiplication pattern and the squares-to-identity rule from the earlier work, packed into one line. The second relation is also familiar, namely that descriptors belonging to two different qubits always commute.</p>
+<!-- /gen:unit rs-3-4 -->
+<div class="formula-block">
+<p class="formula-label">The descriptor algebra: the spin-multiplication pattern, and locality between qubits — eq. (2.2)</p>
+<div class="tex tex-display" data-tex="\hat q_{ai}^{(t)}\,\hat q_{aj}^{(t)} \;=\; \delta_{ij}\,\hat 1 \;+\; i\,\epsilon_{ij}{}^{k}\,\hat q_{ak}^{(t)} \quad (i,j,k\in\{x,y,z\}), \qquad\qquad \bigl[\,\hat{\boldsymbol q}_a^{(t)},\ \hat{\boldsymbol q}_b^{(t)}\,\bigr] = 0 \quad (a\neq b)"></div>
+</div>
+<!-- gen:unit rs-3-5 -->
+<p class="para" id="rs-3-5">From these relations it follows that for a network of n qubits, each descriptor can be expressed as a Hermitian matrix of size two to the power n on each side. For instance, the descriptors of a network consisting of a single qubit can be given, as their initial matrix representation, exactly the three Pauli matrices, the standard little two-by-two grids. For the n qubit network, the initial representation generalizes to the clean slot form, identity matrices in every slot except the qubit's own, where the Pauli triple sits. The initial matrix representation of the descriptors is altered by the subsequent evolution of the network, but since the descriptors evolve unitarily, the defining algebra is a constant of the motion, preserved forever.</p>
+<!-- /gen:unit rs-3-5 -->
+<div class="formula-block">
+<p class="formula-label">A single qubit's descriptors start as the Pauli triple; in an n-qubit network, the clean slot form — eqs. (2.3)–(2.4)</p>
+<div class="tex tex-display" data-tex="\hat q_{1x}^{(0)}=\hat\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\ \ \hat q_{1y}^{(0)}=\hat\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\ \ \hat q_{1z}^{(0)}=\hat\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix} \qquad\Longrightarrow\qquad \hat{\boldsymbol q}_a^{(0)} = \hat 1^{\,a-1}\otimes\hat{\boldsymbol\sigma}\otimes\hat 1^{\,n-a}"></div>
+</div>
+<!-- gen:unit rs-3-6 -->
+<p class="para" id="rs-3-6">It is convenient and conventional, and loses no generality, to assume that each gate in a network requires exactly one unit of time to act, so that the computational state of the network need only be specified at whole-number times. The effect of a general quantum gate on a qubit, after one such period, is the gate rule of the earlier work. The qubit's descriptors at the next tick equal the sandwich of the gate's unitary around the current descriptors, where the gate's unitary is a function of the current descriptors of the network. Note that in the Heisenberg picture this unitary generally varies with time, and therefore its matrix representation changes with time as well, but it is a fixed function, characteristic of the gate, of the time-dependent descriptors. For example, the not gate is the single qubit gate which toggles the value of the qubit's z observable whenever that value is sharp, and its definition in terms of descriptors is simply that its unitary is the qubit's own x descriptor, the striking little identity already met in the earlier work. The only gate whose matrix representation is time-independent is the unit wire, the do-nothing gate, whose effect is to leave all descriptors unchanged and whose matrix is the identity.</p>
+<!-- /gen:unit rs-3-6 -->
+<!-- gen:unit rs-3-7 -->
+<p class="para" id="rs-3-7">Since the unitary of a gate is a characteristic function of the descriptors, a gate also has a characteristic effect on those descriptors, which can be written out algebraically, and this provides a complementary way of defining a gate. For example, working the not gate's unitary through the gate rule, the descriptors of the affected qubit at the next tick are, the x descriptor unchanged, the y descriptor with flipped sign, and the z descriptor with flipped sign, while all other qubits in the network are unaffected. Expressing gates this way often makes their effect more transparent. In this form it is manifest that the not gate toggles the value of the z observable, since the new z descriptor is minus the old one.</p>
+<!-- /gen:unit rs-3-7 -->
+<!-- gen:unit rs-3-8 -->
+<p class="para" id="rs-3-8">The network is fully specified by its time-dependent descriptors together with its constant Heisenberg state. The Heisenberg state will be fixed as a standard constant, this time the state in which every qubit's z observable reads one at time zero, using the basis of instantaneous eigenstates of the z descriptors. The expectation value of any observable then means its average computed against that fixed all-ones state, and angled brackets in print abbreviate exactly that. Since the Heisenberg state is a fixed constant, it contains no information about the physical state of the network. All such information resides in the Heisenberg observables, exactly as in the earlier work.</p>
+<!-- /gen:unit rs-3-8 -->
+<div class="formula-block">
+<p class="formula-label">The fixed Heisenberg state enters only through expectation values — eq. (2.8)</p>
+<div class="tex tex-display" data-tex="\bigl\langle \hat A(t)\bigr\rangle \;\overset{\text{def}}{=}\; \langle\Psi|\,\hat A(t)\,|\Psi\rangle \;=\; \langle 1,\dots,1;0|\,\hat A(t)\,|1,\dots,1;0\rangle"></div>
+</div>
+<figure class="viz" id="fig-rs-heisenberg">
+<div class="viz-panel" data-viz="rs-heisenberg-network"></div>
+<figcaption class="viz-caption"><strong>Interactive 3 — Quantum computation in the Heisenberg picture.</strong> Step through the two-qubit network (Hadamard on the system, then the cnot measurement, then a gate of your choice). The <em>descriptors</em> move — shown both as symbolic triples and as live 4&times;4 matrices — while the Heisenberg state on the right never changes. Expectation-value meters read out sharpness and the record correlation that is the entanglement out of which the two universes are made.</figcaption>
+</figure>
+<!-- gen:unit rs-3-9 -->
+<p class="para" id="rs-3-9">One new piece of vocabulary, used constantly from here on, must be defined with care. Whenever the expectation value of an observable has the property that its square equals the expectation value of the observable's square, the Heisenberg state is an eigenstate of that observable, and the observable is then said to be sharp at that time, with its average as its value. Sharp means definite, certain, dispersion-free, the same answer every time. In Everettian terms, a sharp observable is one that has the same value in all universes at that time, that value being one of its eigenvalues. A non-sharp observable is one whose value differs from universe to universe.</p>
+<!-- /gen:unit rs-3-9 -->
+<div class="formula-block">
+<p class="formula-label">Sharpness: dispersion-free, the same value in every universe</p>
+<div class="tex tex-display" data-tex="\bigl\langle \hat A(t)\bigr\rangle^{2} \;=\; \bigl\langle \hat A(t)^{2}\bigr\rangle \qquad\Longleftrightarrow\qquad \hat A(t)\ \text{is \textit{sharp}, with value}\ \bigl\langle \hat A(t)\bigr\rangle"></div>
+</div>
+<!-- gen:unit rs-3-10 -->
+<p class="para" id="rs-3-10">Entanglement also gets a crisp Heisenberg definition. Two qubits are entangled at a given time if there exists a pair of their descriptors, one from each, whose product has an expectation value different from the product of their separate expectation values, following Horsman and Vedral. Correlation between the parts, over and above what the parts separately show.</p>
+<!-- /gen:unit rs-3-10 -->
+<!-- gen:unit rs-3-11 -->
+<p class="para" id="rs-3-11">An entangled quantum system is capable of storing locally inaccessible information, information that cannot be recovered through any measurement on that system alone, the central concept of the earlier work on information flow. This fact is transparent in the Heisenberg picture, since the Heisenberg picture makes the location of all physical information explicit, and one example displays it perfectly. Consider two qubits that are entangled in the maximal way, in what is called a Bell state, set up so that each qubit's triple has all three average values equal to zero, while the product of their two z descriptors is sharp with the value one, meaning their stored bits are perfectly correlated even though neither bit separately has a definite value. Now let a rotation gate act on the first qubit, turning it through some angle theta. The first qubit's new descriptors carry the angle openly, cosines and sines of theta woven through two of the three components, with the third unchanged. The information about theta is manifestly located in those descriptors. Yet not one of the expectation values of that qubit's observables reflects the fact that it contains this information, since all three averages are still exactly zero, whatever theta is. Thus the angle theta is locally inaccessible. The results of measurements made on the first qubit alone, by measurers with no prior knowledge of theta, reveal nothing about theta, not even statistically, no matter how many times the whole preparation is repeated. This is the same phenomenon traced through the Einstein Podolsky Rosen and teleportation experiments in the earlier work, and as section four will show, instances of a system in a relative state, the inhabitants of single Everett universes, are also capable of storing locally inaccessible information, thanks to entanglement.</p>
+<!-- /gen:unit rs-3-11 -->
+<div class="formula-block">
+<p class="formula-label">A rotation by θ writes information into qubit a's descriptors (eq. 2.9), yet no local average changes (eq. 2.10)</p>
+<div class="tex tex-display" data-tex="\hat{\boldsymbol q}_a^{(t+1)} = \bigl(\cos\theta\,\hat q_{ax}^{(t)}-\sin\theta\,\hat q_{ay}^{(t)},\ \ \cos\theta\,\hat q_{ay}^{(t)}+\sin\theta\,\hat q_{ax}^{(t)},\ \ \hat q_{az}^{(t)}\bigr) \qquad\text{but}\qquad \bigl\langle\hat{\boldsymbol q}_a^{(t+1)}\bigr\rangle = (0,0,0)"></div>
+</div>
+<figure class="viz" id="fig-rs-inaccessible">
+<div class="viz-panel" data-viz="rs-inaccessible-theta"></div>
+<figcaption class="viz-caption"><strong>Interactive 4 — Locally inaccessible information in a Bell pair.</strong> Rotate qubit a of a maximally entangled pair by θ. The angle is manifestly present, located in the qubit's x and y descriptors (left) — yet every local expectation value stays pinned at zero and the simulated measurement record stays 50/50 for every θ (right). The information is real and in the qubit, but no measurement on that qubit alone can reveal it; only an interference experiment involving both qubits could.</figcaption>
+</figure>
+</section>
+
+<section class="paper-section" id="rs-s4" data-sec="4">
+<!-- gen:unit rs-4-0 -->
+<h2 id="rs-4-0"><span class="sec-eyebrow">Section Three</span><span class="sec-title">The Heisenberg Picture Relative-State Construction</span></h2>
+<!-- /gen:unit rs-4-0 -->
+<!-- gen:unit rs-4-1 -->
+<p class="para" id="rs-4-1">When Everett's construction is formulated in the Schrödinger picture, the joint state vector of the observed system and the measurer is decomposed into relative state vectors, each describing a universe. A side note about that word. The term universe is used here to match the terminology of DeWitt and Graham, and of Everett himself. Other authors have used different terms for these Everettian entities, such as worlds, branches, or histories. The differing metaphysical connotations of those terms do not matter here, since the construction would apply to any of them. And the Heisenberg picture makes explicit that these universes, worlds, branches, or histories are local. As will be shown, after a measurement, the entities that exist in multiple relative states are precisely the system and the measuring instrument, and nothing beyond them.</p>
+<!-- /gen:unit rs-4-1 -->
+<!-- gen:unit rs-4-2 -->
+<p class="para" id="rs-4-2">Though translating between the Schrödinger and Heisenberg pictures is usually a straightforward process, doing it for the relative-state construction brings a genuine conceptual difficulty, namely how to decompose the Heisenberg descriptors into relative descriptors. A relative descriptor would have to be an evolving observable-like object which, following a measurement, represents one individual instance of the combined quantum system, and which corresponds to a Schrödinger picture relative state vector. The construction that follows resolves that difficulty.</p>
+<!-- /gen:unit rs-4-2 -->
+<!-- gen:unit rs-4-3 -->
+<p class="para" id="rs-4-3">Consider a measurement performed within a network consisting of just two qubits. The first qubit represents an idealized measurer, programmed to measure the z observable of the second qubit, the system under study. Call them the measurer qubit and the system qubit. They start at time zero in the clean slot form, the system qubit's Pauli triple in the first slot alongside an identity, and the measurer qubit's Pauli triple in the second slot behind an identity. To reduce clutter, their descriptors are abbreviated as simply the system triple and the measurer triple, each with its x, y, and z components.</p>
+<!-- /gen:unit rs-4-3 -->
+<div class="formula-block">
+<p class="formula-label">The two-qubit measurement network at time zero, in clean slot form — eqs. (3.1)–(3.2)</p>
+<div class="tex tex-display" data-tex="\hat{\boldsymbol q}_S^{(0)} = \bigl(\hat\sigma_x\otimes\hat 1,\ \hat\sigma_y\otimes\hat 1,\ \hat\sigma_z\otimes\hat 1\bigr) \equiv (\hat q_{Sx},\hat q_{Sy},\hat q_{Sz}), \qquad \hat{\boldsymbol q}_M^{(0)} = \bigl(\hat 1\otimes\hat\sigma_x,\ \hat 1\otimes\hat\sigma_y,\ \hat 1\otimes\hat\sigma_z\bigr) \equiv (\hat q_{Mx},\hat q_{My},\hat q_{Mz})"></div>
+</div>
+<!-- gen:unit rs-4-4 -->
+<p class="para" id="rs-4-4">The Heisenberg state of this network is the all-ones state, so at time zero the z observables of both the measurer and the system are sharp, each definitely holding the value one. Everett's relative-state construction explains why a unitarily evolving measurer appears to observe only one of the eigenvalues of an observable that is not sharp. The other eigenvalues occurred too, in different universes. To set up that situation, a Hadamard gate is applied to the system qubit before the measurement begins. The Hadamard gate, recall, is the single qubit gate that rotates a qubit halfway around the axis lying exactly between the x and z axes, and its effect on the system qubit's triple is to swap the x and z descriptors while flipping the sign of the y descriptor, leaving the measurer qubit untouched. After this, at time one, the Heisenberg state is no longer an eigenstate of the system qubit's z descriptor, so that descriptor has no sharp value. The system's stored bit is now genuinely indefinite, holding different values in different universes, and the stage is set.</p>
+<!-- /gen:unit rs-4-4 -->
+<div class="formula-block">
+<p class="formula-label">The Hadamard on the system, before the measurement — eq. (3.3)</p>
+<div class="tex tex-display" data-tex="\hat{\boldsymbol q}_S^{(1)} = \bigl(\hat q_{Sz},\ -\hat q_{Sy},\ \hat q_{Sx}\bigr), \qquad \hat{\boldsymbol q}_M^{(1)} = \bigl(\hat q_{Mx},\ \hat q_{My},\ \hat q_{Mz}\bigr)"></div>
+</div>
+<!-- gen:unit rs-4-5 -->
+<p class="para" id="rs-4-5">Next, between time one and time two, the measurer qubit performs an idealized measurement of the system qubit's z observable. This is implemented by the controlled-not gate, the perfect measurement gate, with the system qubit as control and the measurer qubit as target. Its defining behavior, in the present plus-and-minus-one conventions, is that it leaves the target unchanged if the control's z observable is sharp with value one, and performs a not operation on the target if the control's z observable is sharp with value minus one. Its unitary can be written as a sum of two pieces, and this expression repays attention. The first piece is the projector asking whether the control holds one. The second piece is the not operation on the target, multiplied by the projector asking whether the control holds minus one. The projectors appearing here are the Heisenberg equivalents of the projectors used in the Schrödinger construction of section one, one half of identity plus the z descriptor, and one half of identity minus it, and their appearance makes explicit that the controlled-not is a conditional not operation. If this, do nothing. If that, flip.</p>
+<!-- /gen:unit rs-4-5 -->
+<div class="formula-block">
+<p class="formula-label">The cnot unitary as a conditional not — the Heisenberg-picture projectors appear explicitly, eq. (3.4)</p>
+<div class="tex tex-display" data-tex="U_{\text{cnot}}\bigl(\hat{\boldsymbol q}_S^{(t)},\hat{\boldsymbol q}_M^{(t)}\bigr) \;=\; \hat P_{1}\bigl(\hat q_{Sz}^{(t)}\bigr) \;+\; U_{\text{not},M}\bigl(\hat{\boldsymbol q}_M^{(t)}\bigr)\,\hat P_{-1}\bigl(\hat q_{Sz}^{(t)}\bigr)"></div>
+</div>
+<!-- gen:unit rs-4-6 -->
+<p class="para" id="rs-4-6">Running that unitary through the gate rule gives the effect of the controlled-not on the two triples at a general time. The system qubit's new x and y descriptors each pick up a factor of the measurer's x descriptor, while the system's z descriptor passes through unchanged. The measurer's x descriptor passes through unchanged, while its new y and z descriptors each pick up a factor of the system's z descriptor. If both z descriptors are initially sharp, and in particular if the measurer's z reads one, then the gate evolves the measurer's z value into a copy of the system's z value. After the gate, the measurer's z descriptor being sharp at one or at minus one has the unequivocal physical meaning, the control was a one, or, the control was a minus one. And if the system's z descriptor is not sharp, while the measurer's is sharp at one, a controlled-not still copies the value of the superposed control onto the measurer, by evolving the target into a mixed state, and the combined system is then entangled. That is the quantum measurement situation in its purest form.</p>
+<!-- /gen:unit rs-4-6 -->
+<!-- gen:unit rs-4-7 -->
+<p class="para" id="rs-4-7">Note in passing a curious symmetry visible in the same equations. The controlled-not gate also effects a perfect measurement in the opposite direction, of the measurer's x observable, storing the result in the system's x observable, and under that reading of what the gate does, the roles of target and control are interchanged. In general, whether a system is measuring or being measured depends not only on the interaction between the two, but on how the information in them is subsequently used, and that use is generally not freely choosable. Decoherence, for example, is what would determine which of the two qubits can act as a measurer, as Zurek's analyses showed.</p>
+<!-- /gen:unit rs-4-7 -->
+<!-- gen:unit rs-4-8 -->
+<p class="para" id="rs-4-8">Combining the Hadamard step and the controlled-not step, the descriptors at time two can be written out in full. The system qubit's triple has become, the product of its old z descriptor with the measurer's x descriptor, then minus the product of its old y descriptor with the measurer's x descriptor, then its old x descriptor. The measurer's triple has become, its old x descriptor, then the product of the system's old x descriptor with its old y descriptor, then the product of the system's old x descriptor with its old z descriptor. The measurement is over, and everything that follows is the anatomy of its aftermath.</p>
+<!-- /gen:unit rs-4-8 -->
+<div class="formula-block">
+<p class="formula-label">The descriptors after Hadamard-then-cnot, at time two — eq. (3.6)</p>
+<div class="tex tex-display" data-tex="\hat{\boldsymbol q}_S^{(2)} = \bigl(\hat q_{Sz}\hat q_{Mx},\ -\hat q_{Sy}\hat q_{Mx},\ \hat q_{Sx}\bigr), \qquad \hat{\boldsymbol q}_M^{(2)} = \bigl(\hat q_{Mx},\ \hat q_{My}\hat q_{Sx},\ \hat q_{Mz}\hat q_{Sx}\bigr)"></div>
+</div>
+<!-- gen:unit rs-4-9 -->
+<p class="para" id="rs-4-9">For orientation, the Schrödinger state vector of the pair at time two would be the equal blend of, both reading one, and, both reading minus one, whose two components are the familiar relative states, record-one with value-one, and record-minus-one with value-minus-one. The task is to find the Heisenberg counterparts of those two components.</p>
+<!-- /gen:unit rs-4-9 -->
+<!-- gen:unit rs-4-10 -->
+<p class="para" id="rs-4-10">The key is to look again at the controlled-not unitary written as a conditional sum, and to express the measurer's descriptors at time two as the sandwich of that conditional unitary around the time-one descriptors. Expanding the sandwich, it splits cleanly into two terms. One term is the measurer's descriptors bracketed by the projector for the system holding one, inside which nothing happened to the measurer. The other term is the measurer's descriptors transformed by a not operation, bracketed by the projector for the system holding minus one. In other words, the algebra itself displays the controlled-not as splitting the measurer into two simultaneously existing instances. One instance participated in a not operation. The other was left unchanged. Both terms are there, on equal footing, in the one expression.</p>
+<!-- /gen:unit rs-4-10 -->
+<div class="formula-block">
+<p class="formula-label">The split sandwich: the algebra itself displays the cnot dividing the measurer into two instances — eq. (3.8)</p>
+<div class="tex tex-display" data-tex="\hat{\boldsymbol q}_M^{(2)} = U_{\text{cnot}}^{\dagger}\,\hat{\boldsymbol q}_M^{(1)}\,U_{\text{cnot}} = \underbrace{\hat{\boldsymbol q}_M^{(1)}\,\hat P_{1}\bigl(\hat q_{Sz}^{(1)}\bigr)}_{\text{left unchanged}} + \underbrace{\bigl[\,U_{\text{not},M}^{\dagger}\,\hat{\boldsymbol q}_M^{(1)}\,U_{\text{not},M}\,\bigr]\,\hat P_{-1}\bigl(\hat q_{Sz}^{(1)}\bigr)}_{\text{underwent a not}}"></div>
+</div>
+<!-- gen:unit rs-4-11 -->
+<p class="para" id="rs-4-11">Name those two instances, the measurer relative to the value one, and the measurer relative to the value minus one. Their descriptors, the relative descriptors, are defined as follows, and this is the central definition of the whole construction. The descriptors of the measurer-instance relative to value one are the measurer's full descriptors multiplied by the projector for the system's z observable holding one. The descriptors of the measurer-instance relative to value minus one are the measurer's full descriptors multiplied by the projector for the system's z observable holding minus one. An instance of a system, in other words, is described by the system's observables screened through the yes-or-no question that picks out its universe.</p>
+<!-- /gen:unit rs-4-11 -->
+<div class="formula-block">
+<p class="formula-label">The central definition: a relative descriptor is the absolute descriptor screened through the record's projector — eq. (3.9)</p>
+<div class="tex tex-display" data-tex="\hat{\boldsymbol q}_{M,1}^{(2)} \;\overset{\text{def}}{=}\; \hat{\boldsymbol q}_M^{(2)}\,\hat P_{1}\bigl(\hat q_{Sz}^{(2)}\bigr), \qquad\qquad \hat{\boldsymbol q}_{M,-1}^{(2)} \;\overset{\text{def}}{=}\; \hat{\boldsymbol q}_M^{(2)}\,\hat P_{-1}\bigl(\hat q_{Sz}^{(2)}\bigr)"></div>
+</div>
+<figure class="viz" id="fig-rs-relative-descriptors">
+<div class="viz-panel" data-viz="rs-relative-descriptors"></div>
+<figcaption class="viz-caption"><strong>Interactive 5 — The Heisenberg relative-state construction itself.</strong> Take a component of the measurer's descriptor triple at time two and multiply it by a projector of the measured observable's PVM. The live 4&times;4 matrices show the other universe's block screened to zero; "square it" verifies the defining property that the relative descriptor's square is the projector, the unit of that universe's own qubit algebra (so each instance is a fully-fledged quantum system); and the conditional expectation (eq. 3.12) shows the measurer's z becoming perfectly sharp inside each universe though its multiversal average is zero. This is the paper's core result — definiteness as a within-universe fact.</figcaption>
+</figure>
+<!-- gen:unit rs-4-12 -->
+<p class="para" id="rs-4-12">Three technical facts secure the definition. First, because descriptors of different qubits commute, each projector commutes with the measurer's descriptors, so the order of the factors makes no difference, and the relative descriptors are Hermitian, as descriptors must be. Second, the two relative descriptor triples add up exactly to the full descriptor triple, so the decomposition into the two terms of the split sandwich agrees perfectly with the definition by multiplication. And third, the two instances each hold a record of a different value of the measured observable, which is why they are in distinct histories of the measurer, just as in the Schrödinger picture relative states.</p>
+<!-- /gen:unit rs-4-12 -->
+<!-- gen:unit rs-4-13 -->
+<p class="para" id="rs-4-13">Now comes the result that elevates this from bookkeeping to physics. The relative descriptors satisfy the appropriate form of the full qubit algebra. Checking the products, the square of any relative descriptor component is not the identity of the full two-qubit algebra, but rather the projector that defines the instance. And multiplying any relative descriptor by that projector, on either side, gives the relative descriptor back unchanged. These are exactly the properties of an identity element. So the projector for value one is the unit observable of the relative algebra of the first instance, and the projector for value minus one is the unit observable of the relative algebra of the second instance. With those units in place, the relative descriptors of each instance obey the complete spin multiplication pattern among themselves, delta and epsilon and all, exactly as a free-standing qubit's descriptors do. Physically, this means each measurer-instance is a fully-fledged qubit. So, in each Everett universe, quantum theory holds in full. The instance is not a shadow, not a component, not a metaphor. It is a quantum system with its own complete algebra of observables, structurally identical to the original, merely represented inside a smaller block of the original matrices.</p>
+<!-- /gen:unit rs-4-13 -->
+<!-- gen:unit rs-4-14 -->
+<p class="para" id="rs-4-14">The system qubit foliates the same way. Because the system also carries a copy of the measured value, there is a parallel relative description of the system qubit, its instance relative to value one being its full descriptors times the value-one projector, and its instance relative to minus one likewise. The order of factors is again irrelevant, and the two system-instances again obey the full qubit algebra with their respective projectors as units.</p>
+<!-- /gen:unit rs-4-14 -->
+<!-- gen:unit rs-4-15 -->
+<p class="para" id="rs-4-15">The general pattern is now visible, and universality makes it a theorem about all of quantum theory. The two projectors of the measured observable form a projection-valued measure, an exhaustive menu of yes-or-no questions summing to the identity, and the relative descriptors of the measurer are its absolute descriptors projected through the elements of that menu. Since quantum computational networks can simulate any quantum system, this must be the general form of the Heisenberg relative-state construction. After any perfect measurement, the relative descriptors of any measurer are its absolute descriptors projected by the projection-valued measure of the measured observable. That resolves the conceptual difficulty this section opened with, and the resolution agrees with the parallel work of Horsman and Vedral.</p>
+<!-- /gen:unit rs-4-15 -->
+<!-- gen:unit rs-4-16 -->
+<p class="para" id="rs-4-16">Borrowing a term from differential geometry, entangled systems such as this measurer and this system are said to be foliated into relative states, sliced into leaves, one leaf per outcome, the same word used for slicing spacetime into moments. And in the Heisenberg picture, each relative state is always spatially local, because only those systems that became entangled through the measurement are foliated into relative states, while no other systems are affected in any way. This is evident from the construction itself. The foliation of the measurer and the foliation of the system are each specified individually, by their own separate definitions. The distant rest of the world never enters. Contrast the Schrödinger picture, which is not a local description, and which cannot foliate systems individually. There, a composite system can only be foliated jointly, by a projector acting on the full state vector of everything. A further corollary, in the Heisenberg picture, is that unentangled systems cannot be foliated into physically meaningful relative states at all. No measurement, no entanglement, no splitting. Multiplicity is not free-floating. It is created by, and only by, the measurement-like interactions that entangle.</p>
+<!-- /gen:unit rs-4-16 -->
+<figure class="viz" id="fig-rs-compare">
+<div class="viz-panel" data-viz="rs-picture-compare"></div>
+<figcaption class="viz-caption"><strong>Interactive 6 — The same branching experiment, in both pictures.</strong> Step through Hadamard-then-cnot side by side. On the left, the Schrödinger picture: one state vector for everything moves and forks, and to name a universe a projector must act on the state of the whole world. On the right, the Heisenberg picture: the state never budges while the descriptors of each system move, and the very same two universes appear as relative descriptors of S and of M <em>individually</em> — the foliation is local, and no other system's descriptors ever enter the definition.</figcaption>
+</figure>
+<!-- gen:unit rs-4-17 -->
+<p class="para" id="rs-4-17">Foliating changes the statistics, in just the way experience inside a universe demands. The expectation value of a measurer observable, taken inside the instance relative to value one, is defined as a conditional average, the average of the observable multiplied by the value-one projector, divided by the average of that projector. This is precisely the standard mathematics of conditional probability, the probability of something given that the outcome was one. So long as no further entangling or un-entangling interactions take place, the expectation values inside an instance are exactly the same as they would be if the Heisenberg state itself had changed during the measurement, collapsing from the fixed state onto the rescaled projected state, the projector applied to the fixed state and rescaled to standard length. That rescaled state is called the relative Heisenberg state, relative to the result one. The dividing factor is never zero, since the measured observable was not sharp. In other words, the infamous collapse of the state vector is recovered here, exactly, as a convenient description of what statistics look like relative to one outcome, while the underlying fixed state never changes and nothing collapses.</p>
+<!-- /gen:unit rs-4-17 -->
+<div class="formula-block">
+<p class="formula-label">Conditional statistics inside a universe (eq. 3.12), and the "collapse" recovered as the relative Heisenberg state (eq. 3.13)</p>
+<div class="tex tex-display" data-tex="\Bigl\langle \hat q_{Mi}^{(2)}\Bigr\rangle_{M,1} \;\overset{\text{def}}{=}\; \frac{\bigl\langle \hat q_{Mi}^{(2)}\,\hat P_{1}(\hat q_{Sz}^{(2)})\bigr\rangle}{\bigl\langle \hat P_{1}(\hat q_{Sz}^{(2)})\bigr\rangle} \qquad\Longleftrightarrow\qquad |\Psi\rangle \;\to\; |\Psi_{M,1}\rangle \overset{\text{def}}{=} \frac{\hat P_{1}(\hat q_{Sz}^{(2)})\,|\Psi\rangle}{\bigl\lvert\,\hat P_{1}(\hat q_{Sz}^{(2)})\,|\Psi\rangle\,\bigr\rvert}"></div>
+</div>
+<!-- gen:unit rs-4-18 -->
+<p class="para" id="rs-4-18">The closing observation of the construction ties the word sharp to the word universe. Because expectation values inside an instance differ from those of the absolute, multiversal network, it is possible for an observable, such as the measurer's z descriptor after the measurement, to be non-sharp with respect to the absolute network, its overall average being zero, while being perfectly sharp relative to each outcome, with value one in the instance relative to one, and value minus one in the instance relative to minus one. Informally, the observable has a sharp value in each universe, but not in the multiverse at large. Every quantum measurement ends this way. Definiteness is real, but it is a within-universe fact, not a multiverse fact.</p>
+<!-- /gen:unit rs-4-18 -->
+</section>
+
+<section class="paper-section" id="rs-s5" data-sec="5">
+<!-- gen:unit rs-5-0 -->
+<h2 id="rs-5-0"><span class="sec-eyebrow">Section Four</span><span class="sec-title">Everett Universes</span></h2>
+<!-- /gen:unit rs-5-0 -->
+<!-- gen:unit rs-5-1 -->
+<p class="para" id="rs-5-1">The relative-state construction, in whichever picture, is a calculus for expressing a quantum system in terms of the behavior of its constituent instances, in situations where some or all of those instances evolve autonomously, each unfolding under its own steam. In such situations, the system consists of parallel histories, or universes, each represented by a relative state. However, in generic situations, a foliation into such universes does not exist. Whether it exists depends on the dynamical evolution of the entangled system, on what the dynamics happens to be doing. This is the same lesson reached in the earlier work on the structure of the multiverse, where branches with identities over time existed during classical computation but dissolved during fully quantum motion, and here it gets its precise statement in terms of relative states.</p>
+<!-- /gen:unit rs-5-1 -->
+<!-- gen:unit rs-5-2 -->
+<p class="para" id="rs-5-2">To study which types of dynamical evolution permit an entangled system to be foliated into universes, return once more to the two-qubit network at time two, just after the measurement, when it stands foliated into two universes, the measurer-instance and system-instance relative to value one, and the measurer-instance and system-instance relative to value minus one. The classes of gates that keep these relative states evolving autonomously will, thanks to the universality of quantum computational networks, also characterize when a general quantum system can be foliated into universes.</p>
+<!-- /gen:unit rs-5-2 -->
+<figure class="viz" id="fig-rs-branches3d">
+<div class="viz-panel" data-viz="rs-branches3d"></div>
+<figcaption class="viz-caption"><strong>Interactive 7 — The relative-state branch tree, in 3D.</strong> A single trunk — the measurer before its z-observable is sharp — forks at the cnot into two autonomously evolving branches, the relative descriptors of the two universes. A Bloch sphere at each tip carries a solid arrow for that universe's sharp record (+1 up, &minus;1 down). Slide the later Rz(θ): it spins the faint equatorial arrow, writing information into the instance's own x&ndash;y descriptors (eq. 4.5) — real, local, yet invisible to any measurement of that qubit alone, since the solid z-arrow never moves. Drag to orbit. Each universe is a full quantum system, not a classical shadow.</figcaption>
+</figure>
+<!-- gen:unit rs-5-3 -->
+<p class="para" id="rs-5-3">First, how long does the foliation last? The measurer can be foliated into its two instances for exactly as long as it contains a copy of the measured value, and containing a copy means, at any later time, that the product of one of the measurer's components with the originally measured z descriptor is sharp, for instance that the product of the measurer's z descriptor with the system's measured z descriptor is sharp with value one, which says the record still matches what was recorded. Whenever that holds, the measurer at the later time decomposes into instances exactly as before, its full descriptors at that time multiplied by the value-one projector and the value-minus-one projector of the original measured observable, and the system qubit likewise. The universes persist as long as the entanglement-borne record persists, and not a moment longer.</p>
+<!-- /gen:unit rs-5-3 -->
+<!-- gen:unit rs-5-4 -->
+<p class="para" id="rs-5-4">Next, the dynamics. A qubit is said to evolve autonomously between one tick and the next if its descriptors at the later tick depend only on its own descriptors at the earlier tick. With this definition in hand, ask which gates, acting after the measurement, ensure that the relative states evolve autonomously. Evidently not all gates do. For instance, a second application of the controlled-not would erase the information about the system that is contained in the measurer, undoing the measurement, and that gate would therefore destroy the relative-state structure. The universes would merge back together, which is exactly what an interference experiment does.</p>
+<!-- /gen:unit rs-5-4 -->
+<!-- gen:unit rs-5-5 -->
+<p class="para" id="rs-5-5">On the other hand, consider any gate whose unitary commutes with the two recorded z descriptors, so that it leaves both records untouched. The most general unitary of that kind can be written as a sum of four terms, an ordinary number times the identity, plus a number times the measurer's z descriptor, plus a number times the system's z descriptor, plus a number times the product of the two, with the four coefficients constrained only by the requirement that the whole be unitary. Working any such gate through the relative descriptors, something elegant happens. The effect of the gate on the instance relative to value one is itself a sandwich, by a unitary built only from that instance's own relative descriptors, with coefficients formed by adding certain pairs of the original four numbers. And the effect on the instance relative to minus one is a sandwich by a different unitary, built only from that instance's own relative descriptors, with coefficients formed by subtracting the same pairs. The two instances evolve independently, each performing its own unconditional single qubit rotation, and in general the two rotations are different. One physical operation on the multiversal qubit is experienced as two different operations, one per universe. Each universe has, in effect, its own physics happening inside it, lawfully derived from the one multiversal evolution. Similar decompositions can be given for gates of this commuting form followed by further single qubit rotations of either or both qubits.</p>
+<!-- /gen:unit rs-5-5 -->
+<div class="formula-block">
+<p class="formula-label">The most general gate that keeps both records — leaving the universes autonomous, each with its own physics — eq. (4.3)</p>
+<div class="tex tex-display" data-tex="U_{\mathbf F}\bigl(\hat{\boldsymbol q}_S^{(2)},\hat{\boldsymbol q}_M^{(2)}\bigr) \;=\; \alpha\,\hat 1 \;+\; \beta\,\hat q_{Mz}^{(2)} \;+\; \gamma\,\hat q_{Sz}^{(2)} \;+\; \delta\,\hat q_{Mz}^{(2)}\hat q_{Sz}^{(2)}"></div>
+</div>
+<!-- gen:unit rs-5-6 -->
+<p class="para" id="rs-5-6">This calculation also makes evident the inherently approximative nature of the relative-state construction. The autonomy of the universes depended on the gate exactly commuting with the recorded descriptors, on the records being exactly preserved. In practice, descriptors will only ever be approximately aligned, and a system's dynamics will only approximately preserve that alignment. So a foliation into Everett universes is never exact. Universes are real, but their boundaries are like the boundaries of a bank of fog, perfectly serviceable, objectively there, and not infinitely precise. Nothing in physics draws them to infinite precision, and nothing needs to.</p>
+<!-- /gen:unit rs-5-6 -->
+<!-- gen:unit rs-5-7 -->
+<p class="para" id="rs-5-7">Finally, the promised point about hidden information. As noted in section two, the instances of both the measurer and the system can store locally inaccessible information. Consider the case in which a rotation gate, through some angle theta, acts on the measurer qubit after the measurement. Afterward, the relative descriptors of both measurer-instances carry the angle theta openly, cosines and sines of theta woven through their x and y components, with the z component and the defining projector unchanged. Yet the angle theta does not appear in any of the expectation values taken inside either instance. The conditional averages of the instance relative to one are zero, zero, one, and those of the instance relative to minus one are zero, zero, minus one, whatever theta may be. So both instances contain information that is not accessible through measurements on either qubit-instance alone. That information could, however, be retrieved through an interference experiment performed on both branches simultaneously, an experiment that brings the universes back into contact. So the qubit instances store locally inaccessible information, in precisely the sense defined in the earlier work on information flow. And this further exemplifies the central claim. A relative state represents a fully quantum system. A single Everett universe is not a little classical world. It is a quantum system in its own right, complete with superpositions, entanglement capacity, and hidden information of its own.</p>
+<!-- /gen:unit rs-5-7 -->
+<div class="formula-block">
+<p class="formula-label">A later Rz(θ) hides information inside each instance: θ rides the relative descriptors, but never the conditional averages — eq. (4.5)</p>
+<div class="tex tex-display" data-tex="\hat{\boldsymbol q}_{M,1}^{(3)} = \bigl(\cos\theta\,\hat q_{Mx}-\sin\theta\,\hat q_{My},\ \cos\theta\,\hat q_{My}+\sin\theta\,\hat q_{Mx},\ \hat q_{Mz}\bigr)\hat P_{1}(\hat q_{Sx}) \qquad\text{yet}\qquad \bigl\langle\hat{\boldsymbol q}_{M,1}^{(3)}\bigr\rangle_{M,1} = (0,0,1)"></div>
+</div>
+</section>
+
+<section class="paper-section" id="rs-s6" data-sec="6">
+<!-- gen:unit rs-6-0 -->
+<h2 id="rs-6-0"><span class="sec-eyebrow">Section Five</span><span class="sec-title">Quasi-Classical Universes</span></h2>
+<!-- /gen:unit rs-6-0 -->
+<!-- gen:unit rs-6-1 -->
+<p class="para" id="rs-6-1">An Everett universe is a quantum system. That was the conclusion of the previous section, and it bears repeating, because the popular image of an Everett universe is of something classical, a world of definite everyday facts. The relation between the two ideas is this. When some of the relative descriptors that represent an Everett universe are sharp, with respect to the relative Heisenberg state of that universe, and obey quasi-classical equations of motion, equations of the kind classical physics would prescribe, then that subset of descriptors represents a quasi-classical universe. The quasi-classical universe is a layer within the Everett universe, not the whole of it. An important example is when the relative states of a quantum computational network have sharp z observables and the network performs a classical computation, for then those z observables behave identically to the computational variables of a classical network, as was established in the earlier work on the structure of the multiverse. It is in this sense, and only in this sense, that Everett universes can resemble a collection of quasi-classical systems. Two cautions keep the resemblance honest. The spatial extent of these universes never grows faster than the speed of light, since the multiplicity spreads by local interactions. And the quasi-classical descriptors do not jointly specify all the degrees of freedom of the Everett universes, since each universe also has its non-sharp, fully quantum remainder.</p>
+<!-- /gen:unit rs-6-1 -->
+<!-- gen:unit rs-6-2 -->
+<p class="para" id="rs-6-2">To illustrate a foliation into quasi-classical systems, consider a quantum computational network consisting of twice n interacting qubits, treated as two sub-networks. The first sub-network, call it the memory side, consists of the first n qubits, and the second sub-network, call it the reference side, consists of the other n qubits. For the memory side, define a single collective descriptor as follows. Take, for each of its qubits, the projector asking whether that qubit's z observable holds the value minus one, and assemble these projectors with binary place values, the n'th qubit's projector weighted by two to the power n minus one, on down to the first qubit's projector weighted by one, all summed. Since each projector has eigenvalues zero and one, the eigenvalues of this collective descriptor are binary numbers of length n, that is, the whole numbers from zero up to two to the power n minus one, corresponding to the memory states of a classical computer. All these memory states, at a given time, are simultaneously represented by the one collective descriptor. So, when the network performs a classical computation, this descriptor represents the evolution of an ensemble of classical computations, in exactly the sense of the earlier work on the structure of the multiverse. This is the present construction's version of the overall z reading defined there.</p>
+<!-- /gen:unit rs-6-2 -->
+<div class="formula-block">
+<p class="formula-label">The collective descriptor: projectors weighted by binary place values, so its eigenvalues are the memory states 0 … 2ⁿ−1 — eq. (5.1)</p>
+<div class="tex tex-display" data-tex="\hat b_M^{(t)} \;\overset{\text{def}}{=}\; 2^{n-1}\,\hat P_{-1}\bigl(\hat q_{nz}^{(t)}\bigr) + \cdots + 2\,\hat P_{-1}\bigl(\hat q_{2z}^{(t)}\bigr) + \hat P_{-1}\bigl(\hat q_{1z}^{(t)}\bigr)"></div>
+</div>
+<!-- gen:unit rs-6-3 -->
+<p class="para" id="rs-6-3">Note that the collective descriptor does not specify the full state of the memory side, but only the state of its z observables. The remaining descriptors of the memory side could, for instance, store locally inaccessible information that is not present in the collective descriptor at all. So the fully multiversal memory side contains more structure than the ensemble of classical computers, the classical universes, that its collective descriptor represents. The same theme again, the classical worlds are a layer, and the quantum reality containing them is larger.</p>
+<!-- /gen:unit rs-6-3 -->
+<!-- gen:unit rs-6-4 -->
+<p class="para" id="rs-6-4">A similar collective descriptor is defined for the reference side, assembled from its n qubits' projectors with the same binary weighting, and it likewise has the whole numbers from zero to two to the power n minus one as its eigenvalues.</p>
+<!-- /gen:unit rs-6-4 -->
+<!-- gen:unit rs-6-5 -->
+<p class="para" id="rs-6-5">Now for the case in which the memory side can be foliated into an ensemble of classical computers. Assume that, at the initial time, the memory side is entangled with the reference side, in the specific way that mirrors the post-measurement situation of the earlier sections. In particular, assume that the product of the two collective descriptors is sharp, while each collective descriptor separately is not sharp. The memory and the reference agree with certainty, though neither has a definite value by itself, which is the many-bit version of the perfectly correlated pair. Then, following the construction of section three, the memory side's collective descriptor decomposes into relative descriptors, one for each possible value j of the reference side's descriptor, each being the memory descriptor multiplied by the projector asking whether the reference descriptor holds the value j. The projector for a value j projects onto the eigenstates belonging to that value, and the relative Heisenberg state associated with each relative descriptor is, as before, the rescaled product of that projector with the fixed Heisenberg state. Where the simple measurement of section three foliated one qubit into two universes, this foliates the memory side into as many as two to the power n relative instances, one per binary number.</p>
+<!-- /gen:unit rs-6-5 -->
+<div class="formula-block">
+<p class="formula-label">The memory foliates into as many as 2ⁿ relative descriptors, one per reference value j — eq. (5.3)</p>
+<div class="tex tex-display" data-tex="\hat b_{M,j}^{(t)} \;\overset{\text{def}}{=}\; \hat b_M^{(t)}\,\hat P_j\bigl(\hat b_S^{(t)}\bigr) \qquad (j\in\mathbb Z_{2^{n}})"></div>
+</div>
+<!-- gen:unit rs-6-6 -->
+<p class="para" id="rs-6-6">The memory side is said to perform a reversible classical computation, during a given step, if its collective descriptor at the next tick is some function of its collective descriptor at the current tick, a function mapping the binary numbers to themselves, exactly the criterion of the earlier work. A side note from the construction. Any such function can be implemented by a network consisting exclusively of Toffoli gates, the doubly controlled not, since that gate is universal for reversible classical computation. And now the payoff. If, between one tick and the next, the memory side effects a classical computation without interacting with the reference side, then the relative descriptors evolve autonomously, each one obeying, by itself, the very same classical law. The relative instance for the value j at the next tick equals the function applied to the relative instance for the value j at the current tick. Each relative descriptor's future depends exclusively on the function and on that same relative descriptor's present. Thus, whenever the projector average for a value j is non-zero, meaning the value j is actually present in the multiverse, the information contained in that relative descriptor is, during the step, processed by that relative descriptor alone. Moreover, each relative descriptor has a sharp value with respect to its own relative Heisenberg state, and has a unique history, defined by the succession of functions. Which is to say, the relative descriptors describe simultaneously existing classical systems. There they are, the parallel classical computations of the earlier work, the ensemble of classical universes, now derived rather than postulated, each one exhibited as a relative state of the one multiversal network, each with its definite memory contents, its own self-contained history, and its lawful classical evolution, all of them running at once.</p>
+<!-- /gen:unit rs-6-6 -->
+<div class="formula-block">
+<p class="formula-label">Under a classical step, each relative descriptor evolves autonomously — its own history, by the same law — eq. (5.4)</p>
+<div class="tex tex-display" data-tex="\hat b_{M,j}^{(t+1)} \;=\; f_t\bigl(\hat b_{M,j}^{(t)}\bigr) \qquad (j\in\mathbb Z_{2^{n}})"></div>
+</div>
+<figure class="viz" id="fig-rs-quasiclassical">
+<div class="viz-panel" data-viz="rs-quasiclassical"></div>
+<figcaption class="viz-caption"><strong>Interactive 8 — Quasi-classical universes as an ensemble of classical computers.</strong> The memory side's collective descriptor foliates into 2ⁿ relative descriptors (eq. 5.3), one per reference value. Choose a reversible classical step and run it: each row is a simultaneously existing classical computer, evolving its own register by the very same law (eq. 5.4), reading no other. Reveal the quantum remainder to see that the fully multiversal memory holds more than the classical ensemble — the classical worlds are one sharp layer inside a larger quantum reality.</figcaption>
+</figure>
+</section>
+
+<section class="paper-section" id="rs-s7" data-sec="7">
+<!-- gen:unit rs-7-0 -->
+<h2 id="rs-7-0"><span class="sec-eyebrow">Section Six</span><span class="sec-title">Conclusions</span></h2>
+<!-- /gen:unit rs-7-0 -->
+<!-- gen:unit rs-7-1 -->
+<p class="para" id="rs-7-1">The relative-state construction has now been formulated in the Heisenberg picture. Everett's procedure for exhibiting the multiple instances of measurers and measured systems, the procedure that eliminates the collapse of the state vector and with it the arbitrary, non-local, vague, inelegant, anthropocentric exception to unitary law, has been carried over, in full, into the formulation of quantum theory in which observables evolve and the state stands fixed, the formulation in which information flow is transparent and every piece of information has a location.</p>
+<!-- /gen:unit rs-7-1 -->
+<!-- gen:unit rs-7-2 -->
+<p class="para" id="rs-7-2">Three conclusions stand at the end of it. The relative-state foliation is necessarily local. Splitting happens to the systems that participate in a measurement, the system and the measurer and nothing beyond, each foliated individually by its own relative descriptors, with the rest of the world untouched. Physically, in consequence, the Everett multiplicity can only spread at the speed of light or less, carried outward from the measurement event by ordinary local interactions, so that an Everett universe is always a spatially finite, growing region, not an unbounded duplicate of the cosmos. And the spatially finite Everett universes are fully quantum. Each instance carries a complete algebra of observables with the same structure as the original system's, obeys quantum theory in full, can harbor superpositions and locally inaccessible information of its own, and supports, as one layer within itself, the sharp, classically evolving descriptors that constitute the quasi-classical world of everyday experience.</p>
+<!-- /gen:unit rs-7-2 -->
+</section>
+<!-- /gen:paper rs -->
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p>The Multiverse &mdash; full plain-language texts with interactive figures. Everything on this site is served locally; no network access is required.</p>
+</footer>
+
+</body>
+</html>

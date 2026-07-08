@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%2305060a%22/%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M7%2016%20H15%22%20stroke%3D%22%23e8eaf2%22/%3E%3Cpath%20d%3D%22M15%2016%20C21%2016%2022%207%2027%206%22%20stroke%3D%22%236fd3ff%22/%3E%3Cpath%20d%3D%22M15%2016%20H27%22%20stroke%3D%22%23ffc36b%22/%3E%3Cpath%20d%3D%22M15%2016%20C21%2016%2022%2025%2027%2026%22%20stroke%3D%22%23b48cff%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2216%22%20r%3D%222.1%22%20fill%3D%22%23ffc36b%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations — The Multiverse</title>
+<meta name="description" content="Supplemental background for the multiverse papers: qubits, observables, Heisenberg vs Schrödinger pictures, Everett's relative states, descriptors, superdense coding, shadow photons, and fungibility.">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/supp.css">
+<link rel="stylesheet" href="css/reference.css">
+<script defer src="vendor/katex.min.js"></script>
+<script type="module" src="js/site.js"></script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Site">
+  <a class="brand" href="index.html"><span class="spark">&#9670;</span>&nbsp;The Multiverse</a>
+  <ul>
+    <li><a href="index.html">Overview</a></li>
+    <li><a href="information-flow.html">Information Flow</a></li>
+    <li><a href="structure-of-multiverse.html">Structure of the Multiverse</a></li>
+    <li><a href="relative-states.html">Relative States</a></li>
+    <li><a href="foundations.html">Foundations</a></li>
+    <li><a href="big-picture.html">Big Picture</a></li>
+  </ul>
+</nav>
+
+<main class="reffmt">
+  <header class="page-intro">
+    <p class="chapter-eyebrow">Supplemental background &middot; not one of the three papers</p>
+    <h1 class="page-title">Foundations</h1>
+    <p class="page-lede">Context for reading the three papers: the formal tools, Everett&rsquo;s idea, and the multiverse worldview they belong to.</p>
+  </header>
+
+<section class="chapter" id="fd-s0">
+  <div class="chapter-head">
+    <p class="chapter-eyebrow">Orientation</p>
+    <h2 class="chapter-title">What this page is for</h2>
+  </div>
+  <div class="prose">
+<p>
+          This page is <strong>supplemental</strong>. It reproduces no paper; it supplies
+          what the three papers on this site presuppose. The quantum-mechanical
+          prerequisites &mdash; qubits, observables, the two pictures, and the
+          Deutsch&ndash;Hayden descriptor formalism &mdash; follow the pedagogical
+          treatment in Charles B&eacute;dard&rsquo;s <em>The ABC of Deutsch&ndash;Hayden
+          Descriptors</em> (2021), including its worked remake of superdense coding.
+          The conceptual background &mdash; Everett&rsquo;s 1957 relative-state
+          construction, the &ldquo;shadow photons&rdquo; argument of
+          <em>The Fabric of Reality</em> chapter&nbsp;2, and fungibility and
+          differentiation from <em>The Beginning of Infinity</em> chapter&nbsp;11 &mdash;
+          is presented from the same standpoint the papers take throughout: the
+          multiverse is not a manner of speaking but the literal referent of quantum
+          theory, and measurement is ordinary unitary physics.
+        </p>
+        <p>
+          A taste of the notation this site uses everywhere &mdash; the expectation
+          value of an observable <span class="tex">\hat{O}</span> in the Heisenberg
+          picture, where the fixed reference vector enters only at the very end:
+        </p>
+        <div class="formula-block" role="img" aria-label="Expectation value formula">
+          <p class="formula-label">Expectation values &mdash; the only place the fixed reference vector enters</p>
+          <div class="tex tex-display" data-tex="\langle \hat{O}(t) \rangle \;=\; \langle 0\cdots 0 |\, U^{\dagger}(t)\, \hat{O}\, U(t)\, | 0\cdots 0 \rangle"></div>
+        </div>
+        <p>
+          Read the sections in order, or jump to whatever a paper page sent you here
+          for. Every technical idea comes with a figure you can operate.
+        </p>
+  </div>
+</section>
+
+<section class="chapter" id="fd-s1">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">01</span>
+    <p class="chapter-eyebrow">Prerequisites</p>
+    <h2 class="chapter-title">Qubits, observables, expectation values</h2>
+  </div>
+  <div class="prose">
+<p>
+          A <strong>qubit</strong> is the smallest quantum system: any physical thing
+          with two perfectly distinguishable configurations &mdash; a photon&rsquo;s
+          polarization, an atom&rsquo;s two energy levels, one memory cell of a quantum
+          computer. Call the two configurations <span class="tex">|0\rangle</span> and
+          <span class="tex">|1\rangle</span>. What makes the qubit quantum is that
+          these are not its only physical states: within each universe&rsquo;s worth of
+          description, the qubit&rsquo;s state can be any superposition
+        </p>
+        <div class="formula-block">
+          <p class="formula-label">A qubit state on the x&ndash;z great circle of the Bloch sphere</p>
+          <div class="tex tex-display" data-tex="|\psi\rangle \;=\; \cos\tfrac{\theta}{2}\,|0\rangle \;+\; \sin\tfrac{\theta}{2}\,|1\rangle"></div>
+        </div>
+        <p>
+          An <strong>observable</strong> is a measurable quantity, represented by a
+          Hermitian operator. Every observable has a spectral decomposition: a menu of
+          allowed measurement values, each with a projector that asks &ldquo;is the
+          system in the family of states belonging to this value?&rdquo;
+        </p>
+        <div class="formula-block">
+          <p class="formula-label">Spectral decomposition, and what an expectation value unpacks to</p>
+          <div class="tex tex-display" data-tex="\hat{O} \;=\; \sum_{k} o_k\, P_k \qquad\Longrightarrow\qquad \langle\psi|\hat{O}|\psi\rangle \;=\; \sum_{k} \Pr(o_k)\; o_k"></div>
+        </div>
+        <p>
+          For one qubit, the fundamental observables are the three Pauli operators
+          <span class="tex">\sigma_x,\ \sigma_y,\ \sigma_z</span>. Together with the
+          identity they form a basis of <em>all</em> one-qubit operators, so every
+          question you can put to a qubit is a combination of these three. The entire
+          empirical content of quantum theory &mdash; every probability, every
+          statistic any experiment can ever collect &mdash; is carried by expectation
+          values of observables. That is why the papers on this site can afford to make
+          observables, rather than state vectors, the primary description of a system:
+          nothing measurable is lost. Drag the state below and watch the observables
+          respond.
+        </p>
+  </div>
+  <figure class="viz" id="fig-qubit">
+          <div class="viz-panel" data-viz="supp-qubit"></div>
+          <figcaption><strong>Interactive 1 &mdash; One qubit, its observables, its statistics.</strong>
+            Drag the state arrow around the x&ndash;z great circle of the Bloch sphere (or use the slider).
+            The bars show the expectation values <span class="tex">\langle\sigma_x\rangle=\sin\theta</span> and
+            <span class="tex">\langle\sigma_z\rangle=\cos\theta</span>, and the readout probabilities
+            <span class="tex">\Pr(0)=\cos^2\tfrac{\theta}{2}</span>. Every empirical fact about the qubit
+            is some combination of numbers like these.</figcaption>
+        </figure>
+  <div class="prose">
+<p>
+          Notice what the figure demonstrates: knowing
+          <span class="tex">\langle\sigma_x\rangle</span> and
+          <span class="tex">\langle\sigma_z\rangle</span> pins down the state
+          completely. The observables are not a lossy summary of the state &mdash; they
+          <em>are</em> a complete description. The descriptor formalism in
+          <a href="#fd-s4">section&nbsp;5</a> is this observation, industrialized.
+        </p>
+  </div>
+</section>
+<section class="chapter" id="fd-s2">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">02</span>
+    <p class="chapter-eyebrow">Prerequisites</p>
+    <h2 class="chapter-title">Schr&ouml;dinger vs Heisenberg pictures</h2>
+  </div>
+  <div class="prose">
+<p>
+          Every prediction in quantum theory has the same shape: a bracket with a state
+          on the left, a state on the right, and an evolved observable in the middle.
+          If the system starts in the all-zeros configuration and evolves by a unitary
+          <span class="tex">U</span>, every measurable quantity is
+        </p>
+        <div class="formula-block">
+          <p class="formula-label">The sandwich every prediction is made of</p>
+          <div class="tex tex-display" data-tex="\langle 0\cdots 0|\; U^{\dagger}\, \hat{O}\, U \;|0\cdots 0\rangle"></div>
+        </div>
+        <p>
+          The two pictures are two ways of reading this one sandwich. The
+          <strong>Schr&ouml;dinger picture</strong> groups the outer pieces with the
+          states: the bread evolves
+          (<span class="tex">|\psi(t)\rangle = U|0\cdots 0\rangle</span>) and the meat
+          <span class="tex">\hat O</span> stays put. The <strong>Heisenberg
+          picture</strong> keeps the bread fixed and evolves the meat:
+          <span class="tex" data-tex="\hat O(t) = U^{\dagger}\hat O\, U">\hat O(t) = U^\dagger \hat O U</span>,
+          while the vector stays pinned at <span class="tex">|0\cdots 0\rangle</span>
+          forever. Since that vector never changes, calling it the &ldquo;state&rdquo;
+          becomes a misnomer &mdash; the papers call it the <strong>reference
+          vector</strong>. The numbers that come out are identical, always. But the
+          <em>accounting</em> is radically different, and the papers show the
+          accounting matters: in the Heisenberg picture, what changes when a gate acts
+          is attached to the systems the gate touches &mdash; and to nothing else. That
+          is what makes information flow traceable, and locality provable.
+        </p>
+  </div>
+  <figure class="viz" id="fig-pictures">
+          <div class="viz-panel" data-viz="supp-pictures"></div>
+          <figcaption><strong>Interactive 2 &mdash; The same experiment in both pictures.</strong>
+            One qubit starts in <span class="tex">|0\rangle</span> and passes through a Hadamard gate.
+            Step the circuit: on the Schr&ouml;dinger side the state arrow moves while the observable
+            stands still; on the Heisenberg side the reference vector stays pinned while the observables
+            swap (<span class="tex">\sigma_x \leftrightarrow \sigma_z</span>). Both sides compute
+            <span class="tex">\Pr(0)=\tfrac12</span> &mdash; the same sandwich, cut two ways.</figcaption>
+        </figure>
+  <div class="prose">
+<p>
+          The worked example in the figure is the first calculation in B&eacute;dard&rsquo;s
+          guide: the probability of reading <span class="tex">0</span> after a Hadamard
+          is the expectation of the projector
+          <span class="tex" data-tex="|0\rangle\langle 0| = \tfrac12(\mathbb{1}+\sigma_z)">|0><0| = (1+&sigma;_z)/2</span>.
+          In the Heisenberg picture the Hadamard swaps
+          <span class="tex">\sigma_z</span> for <span class="tex">\sigma_x</span>, whose
+          expectation in <span class="tex">|0\rangle</span> is zero &mdash; so the answer is
+          <span class="tex">\tfrac12</span>, computed with the state pinned in place and
+          the observables doing all the moving.
+        </p>
+  </div>
+</section>
+<section class="chapter" id="fd-s3">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">03</span>
+    <p class="chapter-eyebrow">Everett 1957</p>
+    <h2 class="chapter-title">Relative states</h2>
+  </div>
+  <div class="prose">
+<p>
+          In 1957 Hugh Everett III asked what happens if you refuse to mutilate quantum
+          theory &mdash; if the unitary equations of motion apply to <em>everything</em>,
+          measuring devices and observers included, with no special
+          &ldquo;collapse&rdquo; interrupting them at the moment of measurement.
+          Collapse was a postulate bolted onto the theory to force a single outcome;
+          Everett showed the theory needs no such amputation. Model the measurement
+          itself as physics: an apparatus interacts with a system so that its pointer
+          becomes correlated with the system&rsquo;s state. If the system starts in a
+          superposition, linearity gives the joint state after the interaction:
+        </p>
+        <div class="formula-block">
+          <p class="formula-label">Measurement as ordinary unitary interaction</p>
+          <div class="tex tex-display" data-tex="\Bigl(\alpha|0\rangle+\beta|1\rangle\Bigr)\otimes|A_{\text{ready}}\rangle \;\longrightarrow\; \alpha\,|0\rangle|A_{\text{``0''}}\rangle \;+\; \beta\,|1\rangle|A_{\text{``1''}}\rangle"></div>
+        </div>
+        <p>
+          No term has vanished. Instead, the system no longer has a state of its own
+          &mdash; only a state <strong>relative to</strong> each configuration of the
+          apparatus. Relative to the record &ldquo;0&rdquo;, the system is in
+          <span class="tex">|0\rangle</span>; relative to the record &ldquo;1&rdquo;, it
+          is in <span class="tex">|1\rangle</span>. Add an observer who reads the
+          pointer and the chain simply extends: the observer&rsquo;s memory joins the
+          correlation, and relative to each memory state there is a definite,
+          self-consistent experimental record. Each branch contains an observer who saw
+          exactly one outcome, whose memories obey the usual quantum statistics, and
+          who is entirely unaware of the other branches. <strong>All outcomes are
+          realized.</strong> Nothing collapses; the appearance of a single random
+          result is what being <em>inside one branch of the wave function</em> feels
+          like.
+        </p>
+  </div>
+  <figure class="viz" id="fig-relative">
+          <div class="viz-panel" data-viz="supp-relative-state"></div>
+          <figcaption><strong>Interactive 3 &mdash; Everett&rsquo;s measurement chain.</strong>
+            Step through: a qubit in superposition, an apparatus that measures it, an observer who reads
+            the apparatus. The global state stays unitary the whole way &mdash; both terms survive. Then
+            select a branch to extract the <em>relative state</em>: what the system is, relative to that
+            observer&rsquo;s record.</figcaption>
+        </figure>
+  <div class="prose">
+<p>
+          Everett called this the &ldquo;relative state&rdquo; formulation; its content
+          is that quantum theory, taken literally, describes a reality containing all
+          measurement outcomes, organized by correlation. The third paper on this site
+          &mdash; Kuypers and Deutsch&rsquo;s <a href="relative-states.html">Everettian
+          relative states in the Heisenberg picture</a> &mdash; rebuilds this
+          construction with the local tools introduced next, so that a branch is
+          something you can point to in the descriptors of the systems involved rather
+          than only in the global vector.
+        </p>
+  </div>
+</section>
+<section class="chapter" id="fd-s4">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">04</span>
+    <p class="chapter-eyebrow">Clarifications</p>
+    <h2 class="chapter-title">The ABC of descriptors</h2>
+  </div>
+  <div class="prose">
+<p>
+          The Heisenberg picture seems to demand the impossible: tracking every evolved
+          observable, and there are uncountably many. B&eacute;dard&rsquo;s guide
+          dissolves the worry in two steps. First, observables form a vector space, and
+          evolution is linear &mdash; so it suffices to track a <em>basis</em>. Second,
+          the basis itself is generated by products of a tiny set: for each qubit, its
+          own Pauli triple, sitting in its own slot of the network. That per-qubit
+          object is the <strong>descriptor</strong>:
+        </p>
+        <div class="formula-block">
+          <p class="formula-label">The descriptor of qubit <em>i</em> at time <em>t</em> &mdash; its evolved Pauli triple</p>
+          <div class="tex tex-display" data-tex="\boldsymbol{q}_i(t) \;=\; U^{\dagger}(t)\,\bigl(\mathbb{1}^{\otimes (i-1)} \otimes \boldsymbol{\sigma} \otimes \mathbb{1}^{\otimes (n-i)}\bigr)\,U(t)"></div>
+        </div>
+        <p>
+          Better still, the spin algebra the components satisfy
+          (<span class="tex" data-tex="q_{ix}q_{iy} = i\,q_{iz}">q_x q_y = i q_z</span>, squares giving the
+          identity, different qubits commuting) is preserved by every unitary, so the
+          <span class="tex">y</span> component is redundant: <strong>two operators per
+          qubit</strong> &mdash; <span class="tex">q_{ix}</span> and
+          <span class="tex">q_{iz}</span> &mdash; generate, by sums and products,
+          every observable of the whole network at that time. Two little operators per
+          qubit, and the system&rsquo;s future in every measurable respect follows.
+        </p>
+        <p>
+          Descriptors evolve forward in time, gate by gate: each gate has a
+          <em>functional representation</em> &mdash; a fixed recipe of sums and
+          products of descriptor components &mdash; and a qubit&rsquo;s next descriptor
+          is the sandwich of its present one by that recipe evaluated on the present
+          descriptors. The recipe is the gate; the matrix it produces changes with
+          time. Two properties, proved in a few lines each, are the twin pillars the
+          three papers stand on:
+        </p>
+        <p>
+          <strong>Locality.</strong> A gate&rsquo;s recipe depends only on the
+          descriptors of the qubits it acts on, so it commutes with every other
+          qubit&rsquo;s descriptor and leaves it exactly invariant. Whatever is done to
+          any system that does not concern qubit <span class="tex">i</span> cannot
+          change qubit <span class="tex">i</span>&rsquo;s description. That is
+          Einstein&rsquo;s criterion &mdash; the real factual situation of one system
+          independent of what is done to a spatially separated one &mdash; satisfied
+          inside quantum theory, entanglement and all.
+          <strong>Completeness.</strong> The expectation value of any observable on any
+          set of qubits is computable from those qubits&rsquo; descriptors alone.
+          Reduced density matrices are local but incomplete; the universal wave
+          function is complete but non-local; descriptors are both at once, which is
+          the false dichotomy the formalism was built to break.
+        </p>
+  </div>
+  <figure class="viz" id="fig-descriptors">
+          <div class="viz-panel" data-viz="supp-descriptors"></div>
+          <figcaption><strong>Interactive 4 &mdash; What gates do to descriptors.</strong>
+            Pick a gate from the catalog. The panel shows its functional representation (the fixed recipe)
+            and its action on each affected qubit&rsquo;s tracked pair
+            <span class="tex">(q_x,\, q_z)</span> &mdash; and that a bystander qubit&rsquo;s descriptor
+            is untouched: locality, falling out of the algebra. The cnot&rsquo;s mutual imprinting
+            (each qubit carrying away a factor of the other) is how entanglement looks when described locally.</figcaption>
+        </figure>
+  <div class="prose">
+<p>
+          The cnot deserves its own sentence, because it is both a perfect measurement
+          and (with one-qubit gates) universal for all quantum computation. Its action
+          is a <em>mutual imprinting</em>: the control&rsquo;s
+          <span class="tex">z</span> passes into the target&rsquo;s
+          <span class="tex">z</span> slot as a factor, and the target&rsquo;s
+          <span class="tex">x</span> passes into the control&rsquo;s
+          <span class="tex">x</span> slot. Each qubit carries away a piece of the
+          other &mdash; information moving <em>locally, in the systems themselves</em>.
+          Watching those factors travel is how every entanglement phenomenon on this
+          site is explained, starting with the protocol below.
+        </p>
+  </div>
+</section>
+<section class="chapter" id="fd-s5">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">05</span>
+    <p class="chapter-eyebrow">Worked example</p>
+    <h2 class="chapter-title">Superdense coding</h2>
+  </div>
+  <div class="prose">
+<p>
+          Superdense coding (Bennett &amp; Wiesner, 1992) sends <strong>two classical
+          bits</strong> by transmitting <strong>one qubit</strong>, provided the
+          parties share entanglement in advance. In the Schr&ouml;dinger picture the
+          protocol can seem to hinge on non-local properties of the wave function:
+          Alice&rsquo;s two local flips steer the <em>global</em> two-qubit state among
+          the four Bell states, starting from
+        </p>
+        <div class="formula-block">
+          <p class="formula-label">The shared Bell state after the entangling steps</p>
+          <div class="tex tex-display" data-tex="|\Phi^{+}\rangle \;=\; \frac{|00\rangle + |11\rangle}{\sqrt{2}}"></div>
+        </div>
+        <p>
+          Revisited with descriptors, the protocol looks natural instead of magical.
+          Alice&rsquo;s qubit&rsquo;s descriptor has exactly two tracked slots
+          (<span class="tex">q_{1x}</span> and <span class="tex">q_{1z}</span>) &mdash;
+          precisely two places to park a bit each. Her flips
+          <span class="tex">\sigma_x^{\,j}</span> and
+          <span class="tex">\sigma_z^{\,i}</span> stamp the signs
+          <span class="tex">(-1)^{j}</span> and <span class="tex">(-1)^{i}</span> onto
+          those two slots, and <em>only her qubit&rsquo;s descriptor changes</em> while
+          she encodes and transmits &mdash; which by itself refutes the idea that the
+          protocol relies on non-locality. Step through the remade network below (this
+          is Figure&nbsp;1 of the ABC paper, made operable) and watch the two signs
+          ride the travelling qubit.
+        </p>
+  </div>
+  <figure class="viz" id="fig-superdense">
+          <div class="viz-panel" data-viz="supp-superdense"></div>
+          <figcaption><strong>Interactive 5 &mdash; Superdense coding, remade from Figure&nbsp;1 of the ABC paper.</strong>
+            Choose the two bits <span class="tex">i</span> and <span class="tex">j</span>, then step time
+            0&nbsp;&rarr;&nbsp;6. The table tracks both descriptors through the exact cascade of the paper.
+            While qubit&nbsp;1 crosses to Bob it carries both bits as signs, yet every local observable on it
+            has expectation zero &mdash; the bits are <em>locally inaccessible</em> (violet). Bob&rsquo;s cnot and
+            Hadamard unlock them onto the two <span class="tex">z</span> slots (amber), exactly where readout
+            finds them.</figcaption>
+        </figure>
+  <div class="prose">
+<p>
+          The end state of the cascade tells the whole story: the two classical bits
+          sit, as <span class="tex">\pm</span> signs, on the <span class="tex">z</span>
+          components of the two qubits &mdash; qubit&nbsp;1 carries
+          <span class="tex">(-1)^{i}q_{1z}</span>, qubit&nbsp;2 carries
+          <span class="tex">(-1)^{j}q_{2z}</span> &mdash; and a readout deterministically
+          returns <span class="tex">i</span> and <span class="tex">j</span>. Meanwhile,
+          at the moment of transmission, any observable on Alice&rsquo;s qubit alone has
+          an expectation value independent of both bits: the channel looks, locally,
+          like pure noise. Information that is present in a system but unretrievable by
+          measurements on that system alone is what Deutsch and Hayden call
+          <strong>locally inaccessible information</strong> &mdash; here carrying two
+          whole classical bits. Bob&rsquo;s half of the entangled pair acts as the
+          <em>key</em> (it strips the obfuscating factor off one slot) and as extra
+          capacity (it receives a copy of <span class="tex">j</span> in its own
+          <span class="tex">z</span> slot): the cyphertext-and-key structure of the
+          <a href="information-flow.html">Information Flow</a> paper, played out in the
+          smallest possible example.
+        </p>
+        <p>
+          One asymmetry is worth underlining, because it recurs across this site. The
+          existence of a local explanation of a phenomenon makes the phenomenon local.
+          The corresponding move does not work for &ldquo;non-local&rdquo;: otherwise
+          every phenomenon would qualify, via some ad&nbsp;hoc non-local account of it.
+          Locality is an achievement of explanation; non-locality would require an
+          impossibility proof &mdash; and the descriptor construction is precisely the
+          demonstration that no such impossibility exists.
+        </p>
+  </div>
+</section>
+
+<section class="chapter" id="ch-shadows" data-chapter="shadows" data-viz="ref-shadows">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">06</span>
+    <p class="chapter-eyebrow">The Fabric of Reality, ch. 2</p>
+    <h2 class="chapter-title">Shadows</h2>
+  </div>
+  <div class="prose">
+    <p>In <em>The Fabric of Reality</em>, David Deutsch opens his case for the multiverse with an apparatus barely more elaborate than Faraday&rsquo;s candle: an electric torch in a dark room. There is no controversy about the results of the experiments it makes possible &mdash; yet some are still hard to believe, and they involve nothing but casting shadows. The patterns an ordinary torch can cast are very strange, and explaining them, Deutsch argues, first reveals the existence of parallel universes.</p>
+    <p>Move far enough from the torch and its beam does not fade smoothly to nothing &mdash; it breaks up. A frog&rsquo;s eye, or a photomultiplier, would register not uniform dimness but flickers at irregular intervals, each flicker exactly as bright as any other. Light is not infinitely malleable: there is an ultimate lump, the <strong>photon</strong>. A faint beam is not a weaker beam but a sparser one &mdash; the same photons, farther apart, with empty space between them.</p>
+    <p>Now pass light of a single colour through narrow slits in an opaque barrier. If light travelled only in straight lines, its shadow would be a silhouette: bright slit-images, sharp edges, darkness everywhere else. Instead, the light spreads out after each slit and &ldquo;frays&rdquo;, and the shadow becomes an intricate pattern of bright and dark bands with no sharp edges at all.</p>
+    <p>Here is the hinge of the argument. With one slit open, a broad, smooth band of light falls on the screen, and the location marked <span class="mark-x">&times;</span> in the demonstration below sits comfortably inside it, receiving photons steadily. Open a second slit &mdash; admit <em>more</em> light &mdash; and &times; goes dark. (Deutsch runs the same argument from two slits to four; the structure is identical.) Opening new slits has <em>removed</em> light from places that previously received it. Something coming through the second slit must be interfering with the light from the first.</p>
+  </div>
+
+  <div class="viz-panel">
+    <div class="viz-stage">
+      <canvas id="sh-canvas" role="img" aria-label="Single-photon two-slit experiment: a lamp fires photons one at a time through a barrier with one or two slits; each photon lands as one amber dot on a screen, and the dots accumulate into a diffraction pattern. A location marked with a cross is bright with one slit open and dark with two."></canvas>
+    </div>
+    <p class="viz-hint">Let the dots accumulate, then switch between one and two slits and watch the spot marked &times;.</p>
+    <div class="viz-controls">
+      <span class="ctl-group" role="group" aria-label="Number of open slits">
+        <button type="button" id="sh-one" aria-pressed="false">One slit</button>
+        <button type="button" id="sh-two" aria-pressed="true">Two slits</button>
+      </span>
+      <label for="sh-sep">Slit separation
+        <input type="range" id="sh-sep" min="6" max="18" step="0.5" value="10" aria-label="Slit separation">
+      </label>
+      <label for="sh-rate">Emission rate
+        <input type="range" id="sh-rate" min="1" max="300" step="1" value="90" aria-label="Photon emission rate">
+      </label>
+      <button type="button" id="sh-reveal" aria-pressed="false">Reveal shadow photons</button>
+      <button type="button" id="sh-reset">Reset screen</button>
+    </div>
+    <p class="viz-caption">Each amber dot is one photon; its landing position is sampled from the intensity computed for the current geometry &mdash; a single-slit diffraction envelope, multiplied by cos&sup2; fringes when both slits are open. The location marked &times; receives photons with one slit open and goes dark when the second slit opens; the violet paths are the unobservable partners passing through the other slit.</p>
+    <figure class="viz-fallback" hidden>
+      <p>A lamp on the left fires photons one at a time toward a barrier containing one or two narrow slits; each photon lands as a single amber dot on a screen at the right, and a histogram tallies the landings. With one slit open, the dots build a single broad, smooth band. With two slits open, the same accumulation develops regularly spaced dark gaps &mdash; interference fringes &mdash; including at a marked location &times; that received photons steadily when only one slit was open. In &ldquo;reveal&rdquo; mode, violet ghost-paths through the other slit show the unobservable partners that Deutsch names shadow photons.</p>
+      <figcaption>Static description: the interactive single-photon two-slit experiment could not be started in this browser.</figcaption>
+    </figure>
+  </div>
+
+  <div class="prose">
+    <p>The natural suspicion is that photons deflect one another, like colliding billiard balls. So dim the source until only one photon is in the apparatus at a time. However sparse the photons are, the pattern is unchanged: with both slits open, no photon is <em>ever</em> observed to arrive at &times;; close one slit, and the flickering there resumes. Nor do photons split: place a detector at each slit and at most one ever registers. Each photon passes through a single slit &mdash; and yet where it may land depends on which <em>other</em> slits are open.</p>
+    <p>Take stock, as Deutsch does. Each photon passes through one of the slits, and then something interferes with it, deflecting it in a way that depends on what other slits are open; the interfering entities have passed through the other slits; and they behave exactly like photons &mdash; obstructed by whatever obstructs light, transmitted by whatever passes it &mdash; <em>except that they cannot be seen</em>. Deutsch calls them <strong>shadow photons</strong>. Each tangible photon travels with a retinue of them &mdash; the experiments bound it below at a trillion per tangible one. The &ldquo;reveal&rdquo; toggle above draws these partners in violet, on the paths through the slit the tangible photon did not take; when that slit is blocked, they are stopped, and the interference disappears with them.</p>
+    <p>The argument does not stop at photons. Shadow photons are stopped by opaque barriers, yet the tangible atoms of the barrier are not what stops them: measured, those atoms neither absorb energy nor change state unless struck by tangible photons. So there must be shadow barriers, made of shadow atoms. And the shadow particles turn out to be partitioned among themselves exactly as tangible matter is partitioned from them: grouped into <strong>parallel universes</strong>, within each of which particles interact just as they do in ours, while each universe affects the others only weakly, through interference. Tangible particles, collectively, are what we have been calling the universe. The whole of physical reality &mdash; of which interference gives us the first glimpse &mdash; is the <strong>multiverse</strong>.</p>
+    <p>Notice what this account never needed: no observer, and no collapse. Deutsch is explicit that the phrase &ldquo;observation destroys interference&rdquo; misleads three times over &mdash; there is no psychokinetic effect of consciousness; the interference is not destroyed, only made much harder to detect; and it is not observation but <em>any</em> path-dependent effect of the photon on its surroundings that does it. And &ldquo;tangible&rdquo; turns out to be a word like &ldquo;here&rdquo;: each photon is tangible in one universe and a shadow in all the others. Hosts of shadow Davids, Deutsch notes, were writing that very sentence too.</p>
+  </div>
+
+  <div class="chapter-cite">
+    David Deutsch, <a href="https://en.wikipedia.org/wiki/The_Fabric_of_Reality" rel="external"><em>The Fabric of Reality</em></a> (Penguin, 1997), ch.&nbsp;2, &ldquo;Shadows&rdquo;. All experimental claims &mdash; single-photon interference, the darkening of previously bright locations when slits are opened, the properties and count of the interfering entities &mdash; follow Deutsch&rsquo;s argument in that chapter.
+  </div>
+</section>
+<section class="chapter" id="ch-differentiation" data-chapter="differentiation" data-viz="ref-differentiation">
+  <div class="chapter-head">
+    <span class="chapter-numeral" aria-hidden="true">07</span>
+    <p class="chapter-eyebrow">The Beginning of Infinity, ch. 11</p>
+    <h2 class="chapter-title">The Wave of Differentiation</h2>
+  </div>
+  <div class="prose">
+    <p>Two things can be exact copies of each other — same mass, same shape, same history — and still be two things. Deutsch asks us to entertain something stranger: entities that are <em class="term-branch">fungible</em>, identical in literally every way except that there are two of them. The word is borrowed from law, where dollar bills are merely <em>deemed</em> interchangeable; physical fungibility is not about deeming. If your electronic bank account holds one dollar and the bank adds a second as a loyalty bonus, then later withdraws one in charges, there is no such thing as <em>which</em> dollar was withdrawn — not merely no way to know, but nothing to know. Photons in a laser cavity are fungible in exactly this sense. And so, in the quantum multiverse, are entire universes.</p>
+
+    <p>Fungibility matters because of a counter-intuitive fact: objects that are merely identical, obeying deterministic laws that make no distinction between them, can never become different. Fungible objects can. A law of physics may say that a tiny voltage surge occurs <em>in half the universes</em> without saying which half — precisely because, the instances being fungible, there is no “which”. When such an event happens, previously identical instances acquire different attributes. Deutsch calls this <em class="term">differentiation</em>, and it is what a quantum event is.</p>
+
+    <p>Differentiation is local. The surge happens in one transporter room, not everywhere at once. But the region of difference grows. People move differently in the differentiated universes; light bounces off them differently and escapes through the portholes; heat radiates from every point of the hull. A <em class="term">wave of differentiation</em> spreads outward in all directions — and since information travelling in any universe cannot exceed the speed of light, neither can the wave. At its leading edge it moves at nearly that speed, so the farther it travels the more nearly spherical it becomes: Deutsch calls it a <em>sphere of differentiation</em>. A measurement here does not instantly split distant galaxies. Beyond the front, the instances of every object remain strictly fungible — not approximately alike, but identical.</p>
+
+    <p>Even inside the sphere, differentiation is sparse. Quantum theory adjudicates in favour of the discrete: each physical quantity has a smallest possible change it can undergo, so the typical response of a large object to a very small influence is that most of its atoms remain <em>strictly unchanged</em> while a few make a relatively large jump of one whole quantum. The stars still shine; the planets keep the same continents.</p>
+
+    <p>And the waves compound. Trigger a second event far from the first, and a second sphere expands. Where the two spheres overlap, universes that had differentiated into two kinds differentiate again into four — the surge happened in the first event only, in the second only, in both, or in neither. Four histories, each occupying a definite proportion of the multiverse. This is what the multiverse’s history-structure is made of: not one grand bifurcation of everything at once, but countless finite-speed waves of differentiation — spreading, crossing, compounding.</p>
+
+    <p>In the lattice below, every site is a stack of four fungible instances drawn in perfect coincidence — you see one object because they differ in nothing. Set off an event and watch the difference travel.</p>
+  </div>
+
+  <div class="viz-panel">
+    <div class="viz-stage" data-diff-stage></div>
+    <p class="viz-hint">Click any site (or press “Trigger event” — the amber marker shows where it will fire) to differentiate it, then watch the front expand. Drag to rotate. Fire a second event elsewhere and look for the region where the fronts cross.</p>
+    <div class="viz-controls">
+      <button type="button" data-diff-trigger>Trigger event</button>
+      <label>Wavefront speed
+        <input type="range" data-diff-speed min="0.5" max="6" step="0.1" value="2" aria-label="Wavefront speed in lattice cells per second">
+      </label>
+      <button type="button" data-diff-reset>Reset to fungible</button>
+    </div>
+    <p class="viz-caption">A field of systems whose instances are fungible — literally identical, shown coinciding as one cyan object per site. A triggered event differentiates its site into distinct variants, and the differentiation spreads as a wavefront at the finite speed you set; sites beyond the front stay identical, and where two fronts overlap the variants split again, into four.</p>
+    <figure class="viz-fallback" hidden>
+      <div class="diff-fallback-art" aria-hidden="true"></div>
+      <figcaption>Static impression of the scene: a uniform cyan lattice of fungible instances, with one amber-rimmed sphere of differentiation expanding around a triggered event — split, two-toned sites inside the front, untouched identical sites beyond it. Interactive 3D requires WebGL, which is unavailable here.</figcaption>
+    </figure>
+  </div>
+
+  <div class="chapter-cite">
+    Source: David Deutsch, <a href="https://en.wikipedia.org/wiki/The_Beginning_of_Infinity" rel="external"><cite>The Beginning of Infinity</cite></a>, ch. 11, “The Multiverse” — fungibility, differentiation, and waves (spheres) of differentiation, including the bank-account model of fungible dollars and the overlap of two spheres yielding four histories.
+  </div>
+</section>
+</main>
+
+<nav class="progress-nav" id="progress-nav" aria-label="Sections"></nav>
+
+<footer class="site-footer">
+  <p>The Multiverse &mdash; full plain-language texts with interactive figures. Everything on this site is served locally; no network access is required.</p>
+</footer>
+
+</body>
+</html>

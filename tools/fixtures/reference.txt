@@ -1,0 +1,7 @@
+Section Nine. A Sample Section for the Self-Test.
+
+This fixture section exists so that the coverage checker can demonstrate its own honesty. It contains exactly the kind of prose that the real paper sections contain, rendered in plain spoken language. A qubit carries a triple of observables, and that triple constitutes its complete local description at any time.
+
+Suppose two qubits interact through a controlled-not gate at time one, and are then separated by a distance of thirty kilometers. On the standard view nothing local could account for their correlations. But the descriptors tell a different story, because each qubit carries with it, locally, everything needed to predict every future measurement.
+
+The information travels in the qubits themselves, not through any instantaneous action at a distance. When the two qubits are finally compared, at time two, the correlations are explained by information that flowed locally from the gate to the meeting point. Nothing in this account requires abandoning locality, and nothing in it requires a preferred universe. That is the whole point of the exercise, stated in nineteen ninety nine and still true today.

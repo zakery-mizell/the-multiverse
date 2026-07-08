@@ -1,0 +1,257 @@
+/* ==========================================================================
+   dh.css — page-specific styles for information-flow.html (Deutsch–Hayden).
+   Retuned to the reference DESIGN DNA:
+     · ONE dark observatory palette, THREE fixed-meaning accents
+         --amber  information / records / locally accessible
+         --cyan   qubits / observers / active / branches
+         --violet entanglement / interference / locally inaccessible
+     · depth = translucency + additive glow + 1px hairlines. NO box-shadows.
+     · sans (font-ui) for every label/control; tabular-nums on live readouts.
+   Uses ONLY tokens from css/site.css.
+   ========================================================================== */
+
+/* ---------- shared controls ---------- */
+.dh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+  margin-bottom: var(--space-2);
+}
+.dh-controls label { display: inline-flex; align-items: center; gap: 0.45rem; }
+.dh-controls input[type="range"] { accent-color: var(--cyan); width: 9rem; max-width: 40vw; }
+
+.dh-btn {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 550;
+  color: var(--ink);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.32rem 0.8rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+.dh-btn:hover { border-color: var(--cyan-border); }
+/* active/selected state is CYAN (active), the semantic through-line */
+.dh-btn[aria-pressed="true"], .dh-btn.dh-btn-active {
+  background: var(--cyan-wash);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.dh-btn:disabled { opacity: 0.4; cursor: default; }
+
+.dh-value {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  color: var(--cyan);
+  min-width: 3.4em;
+  display: inline-block;
+}
+
+/* ---------- descriptor readout tables ---------- */
+.dh-readout {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.dh-qcard {
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--qc, var(--ink-faint));
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--ink-dim);
+  overflow-x: auto;
+}
+.dh-qcard .dh-qname {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--qc, var(--ink));
+  margin-right: 0.5rem;
+  display: inline-block;
+}
+.dh-qcard .dh-tag {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.05rem 0.55rem;
+  margin: 0 0.25rem 0.15rem 0;
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+  vertical-align: middle;
+}
+/* semantic tag colours: cyan carries θ / active, violet inaccessible / entangled,
+   amber accessible / records */
+.dh-tag.dh-tag-theta  { border-color: var(--cyan);   color: var(--cyan);   background: var(--cyan-wash); }
+.dh-tag.dh-tag-phi    { border-color: var(--violet); color: var(--violet); background: var(--violet-wash); }
+.dh-tag.dh-tag-hidden { border-color: var(--violet); color: var(--violet); background: var(--violet-wash); }
+.dh-tag.dh-tag-open   { border-color: var(--amber);  color: var(--amber);  background: var(--amber-wash); }
+.dh-tag.dh-tag-quiet  { opacity: 0.5; }
+.dh-comp-row { white-space: nowrap; }
+.dh-comp-row .dh-comp-name { color: var(--ink-faint); display: inline-block; min-width: 4.2em; }
+.dh-comp-row.dh-changed { color: var(--ink); }
+.dh-comp-row.dh-changed .dh-comp-name { color: var(--amber); }
+
+/* ---------- SVG network diagrams ---------- */
+.dh-net svg { width: 100%; height: auto; font-family: var(--font-ui); max-width: 100%; }
+.dh-net .wire { stroke: var(--ink-faint); stroke-width: 2; fill: none; }
+.dh-net .wire.q1 { stroke: var(--cyan); }
+.dh-net .wire.q2 { stroke: var(--violet); }
+.dh-net .wire.dim { opacity: 0.35; }
+.dh-net .tick-line { stroke: var(--line); stroke-dasharray: 4 5; stroke-width: 1; }
+.dh-net .tick-label { fill: var(--ink-faint); font-size: 12px; }
+.dh-net .gate-box { fill: var(--bg-2); stroke: var(--line); rx: 6; transition: stroke 200ms ease, fill 200ms ease; }
+.dh-net .gate-box.active { stroke: var(--cyan); fill: var(--cyan-wash); }
+.dh-net .gate-label { fill: var(--ink); font-size: 12.5px; font-weight: 600; text-anchor: middle; }
+.dh-net .qubit-label { fill: var(--ink-dim); font-size: 13px; font-weight: 600; text-anchor: middle; }
+.dh-net .region-label { fill: var(--ink-faint); font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-anchor: middle; }
+.dh-net .region-divider { stroke: var(--line); stroke-width: 4; opacity: 0.7; stroke-linecap: round; stroke-dasharray: 2 7; }
+.dh-net .cnot-dot { fill: var(--ink-dim); }
+.dh-net .cnot-line { stroke: var(--ink-dim); stroke-width: 2; }
+.dh-net .cnot-plus { stroke: var(--ink-dim); stroke-width: 2; fill: none; }
+/* the "now" sweep line glows amber (a record being written as time advances) */
+.dh-net .now-line { stroke: var(--amber); stroke-width: 2; opacity: 0.95; }
+.dh-net .now-glow { stroke: var(--amber); stroke-width: 6; opacity: 0.22; }
+.dh-net .info-dot-theta { fill: var(--cyan); }
+.dh-net .info-dot-phi { fill: var(--violet); }
+.dh-net .payload { fill: var(--violet); }
+.dh-net text { user-select: none; }
+.dh-clickable { cursor: pointer; }
+
+/* two-column layout: network + readout, stacking on narrow screens */
+.dh-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+@media (max-width: 760px) { .dh-split { grid-template-columns: 1fr; } }
+
+/* ---------- 3D panel ---------- */
+.dh-3d-stage { position: relative; border-radius: var(--radius-lg); overflow: hidden; }
+.dh-3d-stage canvas { border-radius: var(--radius-lg); display: block; }
+
+/* ---------- status / verdict lines ---------- */
+.dh-verdict {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  margin-top: var(--space-2);
+  color: var(--ink-dim);
+}
+.dh-verdict .ok { color: var(--cyan); font-weight: 600; }
+.dh-verdict .bad { color: var(--bad); font-weight: 600; }
+.dh-verdict .num { font-family: var(--font-ui); font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* ---------- the provable "money shot": char-level descriptor diff ---------- */
+.dh-diff {
+  background: var(--bg-0);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  margin-top: var(--space-2);
+  overflow-x: auto;
+}
+.dh-diff .diff-row { font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.7; white-space: pre-wrap; display: block; word-break: break-word; }
+.dh-diff .diff-verdict { margin: 0.5em 0 0; font-family: var(--font-ui); font-size: 0.8rem; }
+
+/* ---------- bell trap meters ---------- */
+.dh-meter { display: grid; grid-template-columns: 11.5em 1fr 6.2em; align-items: center; gap: 0.6rem; font-family: var(--font-ui); font-size: 0.8rem; color: var(--ink-dim); margin: 0.3rem 0; }
+.dh-meter .bar { position: relative; height: 0.72rem; background: var(--bg-0); border: 1px solid var(--line); border-radius: 999px; overflow: visible; }
+/* failing = violet (bad slicing / re-mixing), passing target = cyan */
+.dh-meter .fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--violet); opacity: 0.85; transition: width 200ms ease; }
+.dh-meter .fill.ok { background: var(--cyan); }
+.dh-meter .target { position: absolute; top: -0.25rem; bottom: -0.25rem; width: 2px; background: var(--amber); }
+.dh-meter .req { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+
+.dh-strategy-table { border-collapse: collapse; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim); margin: var(--space-2) 0; width: 100%; }
+.dh-strategy-table th { font-family: var(--font-ui); font-weight: 600; color: var(--ink-faint); font-size: 0.72rem; text-align: center; padding: 0.15rem 0.3rem; }
+.dh-strategy-table td { text-align: center; padding: 0.12rem 0.3rem; border-top: 1px solid var(--line); }
+.dh-strategy-table input[type="range"] { width: 100%; min-width: 4rem; accent-color: var(--cyan); }
+
+/* ---------- one-time pad ---------- */
+.dh-bits { display: flex; flex-wrap: wrap; gap: 3px; font-family: var(--font-mono); font-size: 0.78rem; }
+.dh-bits .bit {
+  width: 1.35rem; height: 1.35rem; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 4px; border: 1px solid var(--line); background: var(--bg-0); color: var(--ink-dim);
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.dh-bits .bit.on { background: var(--amber-wash); border-color: var(--amber); color: var(--amber); }
+.dh-region-card {
+  background: var(--bg-0); border: 1px solid var(--line);
+  border-left: 3px solid var(--qc, var(--ink-faint));
+  border-radius: var(--radius);
+  padding: var(--space-2); flex: 1 1 16rem; min-width: 0;
+}
+.dh-region-card h4 { margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--ink); font-family: var(--font-ui); font-weight: 600; }
+.dh-region-card .hint { font-family: var(--font-ui); font-size: 0.75rem; color: var(--ink-faint); margin-top: 0.35rem; }
+
+/* ---------- compression aid ---------- */
+.dh-pixgrid { display: grid; grid-template-columns: repeat(8, 1.35rem); gap: 3px; }
+.dh-pixgrid .px { width: 1.35rem; height: 1.35rem; border-radius: 3px; border: 1px solid var(--line); background: var(--bg-0); cursor: pointer; transition: background 150ms ease, border-color 150ms ease; }
+.dh-pixgrid .px.on { background: var(--cyan-wash); border-color: var(--cyan); }
+.dh-bytes { display: flex; flex-wrap: wrap; gap: 3px; font-family: var(--font-mono); font-size: 0.72rem; }
+.dh-bytes .byte {
+  padding: 0.1rem 0.35rem; border-radius: 4px; border: 1px solid var(--line); background: var(--bg-0); color: var(--ink-dim);
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+.dh-bytes .byte.changed { border-color: var(--violet); color: var(--violet); background: var(--violet-wash); }
+
+/* ---------- schrödinger defect ---------- */
+.dh-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+@media (max-width: 700px) { .dh-two-col { grid-template-columns: 1fr; } }
+.dh-panel-title { font-family: var(--font-ui); font-size: 0.8rem; font-weight: 650; color: var(--ink); margin: 0 0 0.4rem; }
+/* NO box-shadow: the "flash" is a brief additive violet border-wash pulse */
+.dh-flash { animation: dh-flash-anim 700ms ease-out; }
+@keyframes dh-flash-anim {
+  0%   { border-color: var(--violet); background: var(--violet-wash); }
+  100% { border-color: var(--line); background: var(--bg-0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dh-flash { animation: none; }
+}
+
+/* ---------- katex live slots ---------- */
+.dh-live-tex { min-height: 1.6em; overflow-x: auto; }
+.dh-live-tex .katex { font-size: 0.94em; }
+
+/* ---------- legend + badges ---------- */
+.dh-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-family: var(--font-ui); font-size: 0.78rem; color: var(--ink-dim); margin-top: var(--space-2); }
+.dh-legend .chip { display: inline-flex; align-items: center; gap: 0.4rem; }
+.dh-legend .chip::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 3px; background: var(--chip, var(--ink-faint)); }
+.dh-legend .chip--info { --chip: var(--amber); }
+.dh-legend .chip--active { --chip: var(--cyan); }
+.dh-legend .chip--ent { --chip: var(--violet); }
+/* badge row spacing when placed inline with a verdict */
+.dh-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: var(--space-2); }
+
+/* misc */
+.dh-note { font-family: var(--font-ui); font-size: 0.78rem; color: var(--ink-faint); margin-top: var(--space-1); line-height: 1.6; }
+figure.viz .formula-block { max-width: none; }
+.dh-select {
+  font-family: var(--font-ui); font-size: 0.82rem; color: var(--ink);
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 0.2rem 0.4rem;
+}
+.dh-tags { display: inline-flex; flex-wrap: wrap; gap: 0.2rem; vertical-align: middle; }
+.dh-pick { display: inline-flex; gap: 0.3rem; }
+.dh-comp-body { color: var(--ink); }
+.dh-comp-body .katex { font-size: 0.9em; }
+.dh-dial { width: 132px; max-width: 45%; height: auto; }
+figure.viz .viz-panel > div { max-width: 100%; }
+
+/* keep the two-panel readout legible on narrow screens */
+@media (max-width: 520px) {
+  .dh-meter { grid-template-columns: 8.5em 1fr 3.4em; font-size: 0.72rem; }
+  .dh-pixgrid { grid-template-columns: repeat(8, 1.1rem); }
+  .dh-pixgrid .px { width: 1.1rem; height: 1.1rem; }
+}
